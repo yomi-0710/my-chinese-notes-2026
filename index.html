@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#8f2924"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="중국어 단어장"><meta name="apple-mobile-web-app-status-bar-style" content="default"><title>我的中文词笺</title>
+<style>
+:root{--bg:#f4eadb;--paper:#fffaf1;--ink:#35251e;--muted:#887363;--line:#e5d2b7;--red:#a8322b;--deep:#78221e;--gold:#c69a4b;--jade:#49685a;--soft:#f3e5d1}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#fff9ed,#f2e6d5 70%);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}main{max-width:820px;margin:auto;padding:18px 14px 45px}header{background:linear-gradient(135deg,#a8322b,#70201c);color:#fff8eb;border:1px solid #c69a4b;border-radius:17px;padding:17px 19px;margin:3px 0 16px;box-shadow:0 8px 22px #70231d20}h1{font:700 27px Georgia,"Noto Serif SC",serif;letter-spacing:1px;margin:0}h2{font:700 19px Georgia,"Noto Serif KR",serif;color:var(--deep);margin:0 0 13px}h3{font-size:15px;color:var(--deep)}p{line-height:1.6}.panel,.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:13px;box-shadow:0 7px 22px #6e32120a}.panel{border-top:3px solid var(--gold)}.tabs{display:grid;gap:6px;margin-bottom:13px}.primary-tabs{grid-template-columns:repeat(3,1fr)}.secondary-tabs{grid-template-columns:repeat(3,1fr);margin-top:16px}.tabs button{min-width:0}.tabs button{padding:10px 3px;font-size:12px;background:#eadbc5;color:#775c4b;border:1px solid #dfc9a9;box-shadow:none}.tabs button.active{background:var(--red);color:white;border-color:var(--deep)}button,input,textarea,select{font:inherit}button{border:1px solid transparent;border-radius:10px;padding:10px 13px;background:var(--red);color:#fff9ef;font-weight:650;cursor:pointer}button.secondary{background:var(--jade)}button.ghost{background:transparent;color:var(--deep);border-color:#d9c3a6;box-shadow:none}button:disabled{opacity:.5;cursor:not-allowed}input,textarea,select{width:100%;border:1px solid #dfcbb2;border-radius:10px;padding:11px;background:#fffdf8;color:var(--ink);margin:5px 0 11px;outline-color:var(--gold)}textarea{min-height:88px;resize:vertical}label{font-size:13px;color:#80695a;font-weight:650}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row .fit{flex:0 0 auto}.muted,.notice,small{color:var(--muted)}.notice{font-size:12px;line-height:1.55}.center{text-align:center}.hidden{display:none!important}.cn{font:750 36px "Noto Serif SC","Songti SC",serif;text-align:center;color:var(--deep);margin:12px 0 5px}.py{text-align:center;color:var(--jade);font-size:18px;margin:7px}.meaning{text-align:center;font-size:17px;margin:8px}.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{padding:11px;border-radius:11px;background:var(--soft);border:1px solid var(--line)}.stat b{font-size:22px;display:block;color:var(--deep)}.status{min-height:21px;font-size:12px;color:var(--muted);line-height:1.5}.result{background:#f8efdf;border:1px dashed #caa66b;border-radius:12px;padding:12px;margin:10px 0}.toggleline{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}.toggleline button{font-size:12px;padding:7px 11px}.wordrow{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.word-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;flex:0 0 176px}.word-actions button{width:100%;min-width:0;padding:9px 5px;white-space:nowrap;font-size:12px}.wordrow:last-child{border:0}.wordrow strong{display:block;font-size:20px;color:var(--deep)}.tag{display:inline-block;background:#efe1cb;border-radius:20px;padding:3px 8px;font-size:11px;color:#735944;margin:2px}.feedback{white-space:pre-wrap;padding:12px;border-radius:11px;background:#f3e8d8;border:1px solid #e6d3b8;margin-top:10px;line-height:1.65}.progress{height:9px;border-radius:10px;background:#eadbc5;overflow:hidden;margin:8px 0}.progress>i{display:block;height:100%;width:0;background:var(--jade)}.filtergrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.filtergrid select{margin-bottom:4px}.sample{padding:12px;background:#f8efdf;border-radius:10px;margin:8px 0}.danger{background:#8b3430}.downloadbox{background:#f8efdf;border:1px solid #dfc69f;border-radius:12px;padding:13px}.pill{display:inline-block;padding:4px 8px;background:#e6eddf;color:#42634d;border-radius:20px;font-size:11px}@media(max-width:560px){main{padding:12px 10px 35px}.tabs button{font-size:12px;padding:10px 4px}.filtergrid{grid-template-columns:1fr 1fr}.cn{font-size:32px}.wordrow{align-items:center}.word-actions{flex-basis:142px;gap:5px}.word-actions button{font-size:11px;padding:8px 3px}}
+.tok{cursor:pointer;border-bottom:1px dotted var(--gold);padding:0 1px}.tok:hover{background:#f3e5d1}.exitem{text-align:left;padding:10px 0;border-top:1px solid var(--line)}.exzh{font:600 19px "Noto Serif SC","Songti SC",serif;line-height:1.9}.exko{color:var(--muted);font-size:13px}.wordpop{text-align:left;background:#f8efdf;border:1px dashed #caa66b;border-radius:12px;padding:12px;margin-top:10px}
+.toggleline{flex-wrap:nowrap}.toggleline button{white-space:nowrap;padding:7px 10px;font-size:12px}#foundCands{flex-wrap:wrap}#dailyPy,#flashPy,#quizPy{display:none!important}.cn{line-height:1.5}.cn ruby{ruby-position:over;ruby-align:center}.cn rt{font:500 11px system-ui,-apple-system,"Noto Sans KR",sans-serif;color:var(--jade);letter-spacing:0}.cn.hidepy rt{visibility:hidden}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;transition:background .2s,border-color .2s,color .2s}.opt.wrong{background:#f8d7d3;border-color:#c0392b;color:#8b1a10;animation:shake .45s}.opt.right{background:#d6ecd8;border-color:#2e7d4f;color:#1f5a36;animation:pop .4s}.opt.wrong:disabled,.opt.right:disabled{opacity:1}@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}30%{transform:translateX(8px)}45%{transform:translateX(-6px)}60%{transform:translateX(5px)}75%{transform:translateX(-3px)}}@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}.pyset{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:12px}.pyset button{padding:4px 12px;font-size:12px;background:transparent;border:1px solid #e6c98f;color:#fff8eb}.pyset button.on{background:#fff8eb;color:var(--deep)}.bad{background:#f8d7d3;color:#a8322b;text-decoration:line-through;border-radius:3px}.miss{background:#d6ecd8;color:#1f5a36;font-weight:700;border-radius:3px}.cmp{font:600 20px "Noto Serif SC","Songti SC",serif;line-height:1.8;margin:2px 0 8px}
+</style></head><body><main>
+<header><h1>我的中文词笺</h1><div class="pyset"><span>병음</span><button data-pm="show">표시</button><button data-pm="hide">숨김</button></div></header>
+<section class="panel"><div class="card center" style="margin:0"><small>오늘의 단어</small><div class="toggleline"><button class="ghost" id="dailyPyToggle">병음 보기</button><button class="ghost" id="dailyKoToggle">뜻 보기</button><button class="ghost" id="dailyExToggle">예문 보기</button></div><div class="cn" id="dailyCn">단어를 등록해 주세요</div><div id="dailyPy" class="py hidden"></div><div id="dailyKo" class="meaning hidden"></div><div id="dailyEx" class="hidden"></div><div id="wordPop" class="wordpop hidden"></div></div></section>
+<nav class="tabs primary-tabs"><button class="active" data-tab="cards">플래시카드</button><button data-tab="quiz" class="">객관식</button><button data-tab="practice" class="">작문 연습</button></nav>
+<section id="add" class="panel hidden"><h2>단어 등록</h2><label>중국어 한자</label><input id="cn" placeholder="예: 喜欢" autocomplete="off"><div id="dictStatus" class="status">한자를 입력하면 온라인 사전에서 자동 조회합니다.</div>
+<div id="lookupResult" class="result hidden"><div class="cn" id="foundCn"></div><div class="py" id="foundPy"></div><div class="meaning" id="foundKo"></div><div id="foundCands" class="toggleline"></div><div class="notice center" id="foundMeta"></div></div>
+<label>병음</label><input id="py" placeholder="사전에서 자동 입력"><label>한국어 뜻</label><input id="ko" placeholder="사전에서 자동 입력"><div class="row"><div><label>품사</label><select id="pos"><option>기타</option><option>동사</option><option>명사</option><option>형용사</option><option>부사</option><option>대명사</option><option>양사</option><option>개사</option><option>조사</option><option>접속사</option><option>수사</option></select></div><div><label>HSK 급수</label><select id="hsk"><option>미분류</option><option>1급</option><option>2급</option><option>3급</option><option>4급</option><option>5급</option><option>6급</option></select></div></div><button id="addWord" style="width:100%">단어 등록 완료</button><details style="margin:12px 0"><summary class="notice" style="cursor:pointer">🔑 AI 사전 설정 (선택 · 정확도 가장 높음)</summary><p class="notice">Anthropic API 키를 입력하면 뜻·품사·급수·HSK형 예문을 AI가 한국어로 만들어 줍니다. 키는 이 브라우저에만 저장되고, 조회할 때마다 소액의 API 요금이 듭니다.</p><input id="aiKey" type="password" placeholder="sk-ant-..." autocomplete="off"><div class="row"><button class="secondary" id="aiSave">저장</button><button class="ghost" id="aiClear">삭제</button></div><div id="aiStatus" class="status"></div></details><p class="notice">한자를 입력하면 온라인 번역 사전과 병음 변환기를 통해 자동 조회합니다. 자동 조회 결과는 문맥에 따라 다를 수 있으므로 등록 전에 확인해 주세요.</p></section>
+<section id="list" class="panel hidden"><div class="row"><h2 style="margin:0">단어 관리</h2><button id="exportBtn" class="ghost fit">백업</button></div><p id="wordCount" class="notice" style="margin:7px 0 12px">현재 등록된 단어 : 0개</p><div class="filtergrid"><div><label>암기 상태</label><select id="fKnown"><option value="all">전체</option><option value="known">암기 완료</option><option value="unknown">미암기</option></select></div><div><label>품사</label><select id="fPos"><option value="all">전체 품사</option><option>명사</option><option>동사</option><option>형용사</option><option>부사</option><option>대명사</option><option>양사</option><option>개사</option><option>조사</option><option>접속사</option><option>수사</option><option>기타</option></select></div><div><label>HSK</label><select id="fHsk"><option value="all">전체 급수</option><option>1급</option><option>2급</option><option>3급</option><option>4급</option><option>5급</option><option>6급</option><option>미분류</option></select></div></div><div class="row"><div><label>정렬</label><select id="fSort"><option value="new">최근 등록순</option><option value="cn">한자순</option><option value="hsk">급수순</option><option value="pos">품사순</option></select></div><div><label>백업 불러오기</label><input type="file" id="importFile" accept="application/json"></div></div><div id="wordList"><p class="muted">조건에 맞는 단어가 없습니다.</p></div></section>
+<section id="cards" class="panel"><h2>플래시카드</h2><div class="center muted" id="cardProgress">먼저 단어를 등록해 주세요</div><div class="card center"><div class="toggleline"><button class="ghost" id="flashPyBtn">병음 보기</button><button class="ghost" id="flashKoBtn">뜻 보기</button></div><div class="cn" id="flashCn">단어가 없습니다</div><div class="py hidden" id="flashPy"></div><div class="meaning hidden" id="flashKo"></div></div><div class="row"><button class="secondary" id="prevCard">이전</button><button id="nextCard">다음</button></div><div class="row" style="margin-top:8px"><button class="ghost" id="markUnknown">아직 헷갈려요</button><button class="secondary" id="markKnown">암기 완료 ✓</button></div></section>
+<section id="quiz" class="panel hidden"><h2>객관식 테스트</h2><div class="center muted" id="quizCount"></div><div class="card center"><div class="toggleline"><button class="ghost" id="quizPyBtn">병음 보기</button></div><div class="cn" id="quizCn">단어를 등록해 주세요</div><div class="py hidden" id="quizPy"></div></div><div id="quizOptions" class="options"></div><button id="nextQuiz" style="width:100%;margin-top:10px">다음 문제</button></section>
+<section id="practice" class="panel hidden"><h2>한국어 → 중국어 작문</h2><div class="row"><div><label>목표 HSK</label><select id="practiceHsk"><option>1급</option><option>2급</option><option>3급</option><option>4급</option><option>5급</option><option>6급</option></select></div><div><label>문제 유형</label><select id="practiceType"><option value="all">전체</option><option value="order">어순</option><option value="negative">부정문</option><option value="question">의문문</option><option value="particle">조사·양사</option></select></div></div><div class="sample"><small>한국어 작문 문제</small><div id="promptKo" style="font-weight:700;margin-top:6px">문제를 불러오는 중…</div></div><textarea id="answerInput" placeholder="중국어로 문장을 작성하세요"></textarea><div class="row"><button id="newPrompt" class="ghost">다른 문제</button><button id="checkAnswer">답안 확인</button></div><div id="answerResult" class="feedback hidden"></div></section>
+<section id="account" class="panel hidden"><h2>계정</h2>
+<div id="acctOut"><p class="notice" id="acctInfo">로그인하면 단어장이 클라우드에 저장되어 기기를 바꿔도 이어서 쓸 수 있어요.</p><label>이메일</label><input id="acEmail" type="email" autocomplete="email" placeholder="you@example.com"><label>비밀번호 (6자 이상)</label><input id="acPw" type="password" autocomplete="current-password"><div class="row"><button id="acLogin">로그인</button><button id="acSignup" class="secondary">가입</button></div><button id="acReset" class="ghost" style="width:100%;margin-top:8px">비밀번호 재설정 메일 보내기</button></div>
+<div id="acctIn" class="hidden"><p>로그인 계정: <b id="acMail"></b></p><div class="row"><button id="acSync" class="secondary">지금 동기화</button><button id="acLogout" class="ghost">로그아웃</button></div></div>
+<div id="acStatus" class="status" style="margin-top:8px"></div>
+<p class="notice">저장되는 것: 단어, 품사·급수, 암기 상태. AI 사전 API 키와 병음 설정은 이 기기에만 저장돼요. 홈 화면에 설치한 앱과 브라우저는 저장소가 따로라서, 로그인하면 어디서든 같은 단어장이 나와요. 로그아웃하면 이 기기의 단어는 지워지고 클라우드에만 남아요.</p></section>
+<nav class="tabs secondary-tabs"><button data-tab="add" class="">단어 등록</button><button data-tab="list" class="">단어 관리</button><button data-tab="account" class="">계정</button></nav><p class="notice">단어장 데이터는 이 브라우저에 저장됩니다. 사전 조회에는 인터넷 연결이 필요합니다.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.18.2/dist/index.js"></script>
+<script>
+const $=id=>document.getElementById(id);let words=JSON.parse(localStorage.getItem('cnWords')||'[]'),idx=0,qIndex=0,lookupTimer=null,lookupSeq=0;
+const DICT_URL='https://api.mymemory.translated.net/get';
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function save(){localStorage.setItem('cnWords',JSON.stringify(words));markDirty();render()}
+function render(){renderDaily();renderList()}
+function openTab(id){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));['add','list','cards','quiz','practice','account'].forEach(x=>$(x).classList.toggle('hidden',x!==id));if(id==='cards')showCard();if(id==='quiz')showQuiz();if(id==='list')renderList();if(id==='practice'&&!currentPrompt)newPrompt()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+['dailyPyToggle','flashPyBtn','quizPyBtn'].forEach(id=>$(id).onclick=()=>{const el=$({dailyPyToggle:'dailyCn',flashPyBtn:'flashCn',quizPyBtn:'quizCn'}[id]);el.classList.toggle('hidepy');$(id).textContent=el.classList.contains('hidepy')?'병음 보기':'병음 숨기기'});
+['dailyKoToggle','flashKoBtn'].forEach(id=>$(id).onclick=()=>{const el=$({dailyKoToggle:'dailyKo',flashKoBtn:'flashKo'}[id]);el.classList.toggle('hidden');$(id).textContent=el.classList.contains('hidden')?'뜻 보기':'뜻 숨기기'});
+const hskWords={
+'1급':'爱 是 有 在 不 我 你 他 她 我们 你们 他们 好 大 小 多 少 人 中国 中文 学习 学生 老师 学校 家 水 茶 米饭 苹果 吃 喝 看 听 说 读 写 去 来 回 叫 名字 今天 明天 昨天 现在 时候 上午 下午 晚上 月 年 天 星期 工作 买 喜欢 认识 朋友 这 那 哪 谁 什么 怎么 几 多少 一 二 三 四 五 六 七 八 九 十 个 本 杯 张 很 都 也 还 再 就 想 会 能 做 坐 住 看见 睡觉 电视 电脑 电影 医生 医院 商店 飞机 出租车 天气 下雨 冷 热 漂亮 高兴 谢谢 对不起 再见 请 没关系'.split(' '),
+'2급':'觉得 希望 可能 需要 重要 容易 方便 便宜 贵 旅游 运动 休息 介绍 帮助 开始 完成 认为 早上 生日 颜色 快乐 忙 累 远 近 旁边 左边 右边 因为 所以 但是 如果 已经 正在 一起 还是 或者 比较 更 最 告诉 知道 问 回答 准备 打算 经常 注意 参加 要求 离开 到 过 进 出 站 跑 唱歌 跳舞 题 问题 事情 眼睛 身体 健康'.split(' '),
+'3급':'当然 其实 终于 认真 努力 习惯 选择 影响 关心 解决 发现 继续 结束 经过 以前 以后 机会 关系 环境 文化 练习 复习 记得 忘记 明白 清楚 主要 特别 变化 担心 帮忙 感动 感觉 得到 其他 突然 虽然 自己 办法'.split(' '),
+'4급':'按照 安排 保证 表示 标准 解释 结果 经验 适合 提高 提供 讨论 发展 发生 负责 复杂 直接 及时 坚持 既然 尽管 其中 于是 因此 甚至 目的 过程 吸引 允许 避免 打扰 否则 根据 成功 失败 观点 精彩 积极 肯定 理解 联系 满足'.split(' '),
+'5급':'爱护 安慰 把握 保持 表达 表现 创造 稳定 效果 优势 阶段 趋势 增长 缺乏 逐渐 尊重 承担 引起 意义 价值 实现 思考 感受 批评 鼓励'.split(' '),
+'6급':'奥秘 保障 崇拜 繁荣 肯定 范畴 弊端 恰当 衡量 渗透 把关 殿堂 诚恳 沉淀 协调 吞噬 追求 谦虚 迫切 磨合'.split(' ')};
+const posWords={동사:'喜欢 学习 工作 吃 喝 看 听 说 读 写 去 来 回 买 认识 介绍 帮助 开始 完成 旅游 运动 休息 参加 影响 关心 解决 发现 继续 结束 经过 选择 解释 提高 提供 讨论 发展 发生 安排 保证 表示 坚持 是 有 在 爱 想 会 能 做 坐 住 叫 告诉 知道 问 回答 准备 打算 觉得 认为 需要 希望 离开 到 过 进 出 站 跑',명사:'人 中国 中文 学生 老师 学校 家 水 茶 米饭 苹果 朋友 名字 今天 明天 昨天 时候 上午 下午 晚上 月 年 天 星期 生日 颜色 机会 关系 环境 文化 结果 经验 目的 过程 电视 电脑 电影 医生 医院 商店 飞机 天气 问题 事情 眼睛 身体 办法',형용사:'好 大 小 多 少 重要 容易 方便 便宜 贵 快乐 忙 累 远 近 认真 努力 清楚 特别 复杂 直接 及时 冷 热 漂亮 高兴 健康',부사:'不 很 都 也 还 再 就 才 已经 正在 终于 当然 其实 特别 比较 更 最 一起 经常 突然 逐渐',양사:'个 本 杯 张 条 只 件 位 封',대명사:'我 你 他 她 我们 你们 他们 这 那 哪 谁 什么 怎么 几 多少 自己',개사:'在 从 对 给 把 被 比 跟 和 向 往',조사:'的 了 吗 呢 吧 过 着 得 地'};
+function autoPos(term){const h=HSKINFO[term];if(h)return h.pos;for(const [p,ws] of Object.entries(posWords))if(ws.split(' ').includes(term))return p;return '기타'}
+function autoHsk(term){return HSKINFO[term]?.hsk||'미분류'}
+const POS_MAP={noun:'명사',verb:'동사',adjective:'형용사',adverb:'부사',pronoun:'대명사',preposition:'개사',particle:'조사',conjunction:'접속사',numeral:'수사','measure word':'양사',classifier:'양사'};
+const KO_POS=['명사','동사','형용사','부사','대명사','양사','개사','조사'];
+async function getJson(url){const c=new AbortController(),tm=setTimeout(()=>c.abort(),9000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error('서버 응답 오류 ('+r.status+')');return await r.json()}finally{clearTimeout(tm)}}
+async function lookupOnline(term){
+ let py='';try{py=window.pinyinPro.pinyin(term)}catch(e){}
+ const b=BUILTIN[term];if(b)return fixMeta(term,{py,ko:b.ko,pos:b.pos,hsk:b.hsk,src:'내장 사전'});
+ let warn='';
+ if(aiKey()){try{const a=await aiLookup(term);return fixMeta(term,{py,...a,src:'AI 사전'})}catch(e){warn='AI 사전 실패('+e.message+') → 번역 사전으로 대체'}}
+ const [pv,dk]=await Promise.allSettled([pivotLookup(term),directKo(term)]);
+ const P=pv.status==='fulfilled'?pv.value:{en:[],pos:'',cands:[]};
+ let cands=[...P.cands];if(dk.status==='fulfilled'&&dk.value&&!cands.includes(dk.value))cands.push(dk.value);
+ if(!cands.length){try{const d=await getJson(DICT_URL+'?q='+encodeURIComponent(term)+'&langpair=zh-CN|ko');const t=String(d?.responseData?.translatedText||'').replace(/<[^>]*>/g,'').trim();if(t&&t!==term)cands.push(t)}catch(x){}}
+ if(!cands.length)throw Error('뜻을 찾지 못했습니다. 인터넷 연결을 확인하거나 직접 입력해 주세요.');
+ return {py,ko:cands.slice(0,2).join(', '),pos:autoPos(term)!=='기타'?autoPos(term):(P.pos||'기타'),hsk:autoHsk(term),en:P.en,cands,warn,src:'번역 사전'}}
+let lastTerm='';$('cn').addEventListener('input',()=>{clearTimeout(lookupTimer);lastTerm='';$('lookupResult').classList.add('hidden');let t=$('cn').value.trim();if(!t){$('dictStatus').textContent='한자를 입력하면 온라인 사전에서 자동 조회합니다.';return}const seq=++lookupSeq;lookupTimer=setTimeout(async()=>{if(seq!==lookupSeq)return;$('dictStatus').textContent='온라인 사전 조회 중…';try{const d=await lookupOnline(t);if(seq!==lookupSeq||$('cn').value.trim()!==t)return;lastTerm=t;$('py').value=d.py;$('ko').value=d.ko;$('pos').value=d.pos;$('hsk').value=d.hsk;$('foundCn').textContent=t;$('foundPy').textContent=d.py||'병음 변환 결과 없음';$('foundKo').textContent=d.ko;$('foundMeta').textContent=d.pos+' · '+d.hsk+(d.en&&d.en.length?' · 영어: '+d.en.slice(0,3).join(', '):'');showCands(d);lastData={term:t,ex:d.ex};$('lookupResult').classList.remove('hidden');$('dictStatus').textContent=(d.py?'':'병음 변환기를 불러오지 못했습니다. 병음은 직접 입력해 주세요. ')+(d.warn?d.warn+' · ':'')+'조회 완료('+(d.src||'')+') · 뜻이 어색하면 아래 후보를 눌러 바꾸거나 직접 수정하세요.'}catch(e){if(seq===lookupSeq)$('dictStatus').textContent='자동 조회 실패: '+e.message+' (병음·뜻은 직접 입력할 수 있습니다.)'}},450)});
+$('addWord').onclick=async()=>{let cn=$('cn').value.trim(),py=$('py').value.trim(),ko=$('ko').value.trim();if(!cn||!py||!ko){alert('한자·병음·뜻을 확인해 주세요. 사전 조회가 안 된 단어는 직접 입력할 수 있습니다.');return}let old=words.find(w=>w.cn===cn);let w={cn,py,ko,pos:$('pos').value,hsk:$('hsk').value,known:old?.known||false,ex:old?.ex};if(w.ex===undefined&&lastData&&lastData.term===cn&&Array.isArray(lastData.ex))w.ex=lastData.ex;if(w.ex===undefined){$('dictStatus').textContent='예문 불러오는 중…';const x=await getExamples(cn);if(Array.isArray(x))w.ex=x}if(old)words[words.indexOf(old)]=w;else words.push(w);['cn','py','ko'].forEach(k=>$(k).value='');$('lookupResult').classList.add('hidden');$('dictStatus').textContent='한자를 입력하면 자동으로 조회합니다.';save();alert('단어를 등록했습니다.')};
+function renderList(){let f=words.filter(w=>($('fKnown')?.value==='all'||($('fKnown')?.value==='known'?w.known:!w.known))&&($('fPos')?.value==='all'||w.pos===$('fPos').value)&&($('fHsk')?.value==='all'||w.hsk===$('fHsk').value));let sort=$('fSort')?.value||'new';f.sort((a,b)=>sort==='cn'?a.cn.localeCompare(b.cn):sort==='pos'?a.pos.localeCompare(b.pos):sort==='hsk'?String(a.hsk).localeCompare(String(b.hsk)):words.indexOf(b)-words.indexOf(a));$('wordCount').textContent=`현재 등록된 단어 : ${words.length}개`;$('wordList').innerHTML=f.length?f.map(w=>`<div class="wordrow"><div style="min-width:0;flex:1"><strong>${esc(w.cn)}</strong><small>${esc(w.py)} · ${esc(w.ko)}</small><span class="tag">${esc(w.pos)}</span><span class="tag">${esc(w.hsk)}</span><span class="tag">${w.known?'암기 완료':'미암기'}</span></div><div class="word-actions"><button class="secondary" onclick="toggleKnown('${esc(w.cn)}')">${w.known?'암기 취소':'암기 완료'}</button><button class="ghost" onclick="deleteWord('${esc(w.cn)}')">삭제</button></div></div>`).join(''):'<p class="muted">조건에 맞는 단어가 없습니다.</p>'}
+['fKnown','fPos','fHsk','fSort'].forEach(id=>$(id).onchange=renderList);window.toggleKnown=cn=>{let w=words.find(x=>x.cn===cn);if(w)w.known=!w.known;save()};window.deleteWord=cn=>{if(confirm(cn+' 단어를 삭제할까요?')){words=words.filter(w=>w.cn!==cn);save()}};
+function showCard(){if(!words.length){$('flashCn').textContent='단어가 없습니다';$('cardProgress').textContent='먼저 단어를 등록해 주세요';return}idx=(idx+words.length)%words.length;let w=words[idx];$('cardProgress').textContent=`${idx+1} / ${words.length}`;setCn('flashCn',w,'flashPyBtn');$('flashPy').textContent=w.py;$('flashKo').textContent=w.ko;$('flashPy').classList.add('hidden');$('flashKo').classList.add('hidden');$('flashPyBtn').textContent='병음 보기';$('flashKoBtn').textContent='뜻 보기'}$('prevCard').onclick=()=>{idx--;showCard()};$('nextCard').onclick=()=>{idx++;showCard()};$('markKnown').onclick=()=>{if(words.length){words[idx%words.length].known=true;idx++;save();showCard()}};$('markUnknown').onclick=()=>{if(words.length){words[idx%words.length].known=false;idx++;save();showCard()}};
+function showQuiz(){if(words.length<2){$('quizCn').textContent=words.length?'단어를 2개 이상 등록해 주세요':'단어를 등록해 주세요';$('quizOptions').innerHTML='';$('quizCount').textContent='';return}
+ const w=words[qIndex%words.length],opts=[w,...words.filter(x=>x!==w).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+ setCn('quizCn',w,'quizPyBtn');$('quizCount').textContent='문제 '+(qIndex+1);
+ $('quizOptions').innerHTML=opts.map(o=>`<button class="ghost opt" data-ko="${esc(o.ko)}">${esc(o.ko)}</button>`).join('');
+ let solved=false;const bs=[...$('quizOptions').querySelectorAll('button')];
+ bs.forEach(b=>b.onclick=()=>{if(solved)return;
+  if(b.dataset.ko===w.ko){solved=true;b.classList.add('right');bs.forEach(x=>{if(x!==b)x.disabled=true});if(navigator.vibrate)navigator.vibrate(30)}
+  else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');b.disabled=true;if(navigator.vibrate)navigator.vibrate([60,40,60])}})}$('nextQuiz').onclick=()=>{qIndex++;showQuiz()};
+
+/* 작문 문제: 급수|유형|한국어|모범답안|문장 구조|문법 설명 */
+const RAW=`1|order|나는 중국어를 공부합니다.|我学习中文。|주어 + 동사 + 목적어|중국어의 기본 어순은 한국어와 달리 동사가 목적어 앞에 오는 SVO입니다. 조사(을/를)가 없으므로 어순이 문장 성분을 결정합니다.
+1|order|나는 학교에서 공부합니다.|我在学校学习。|주어 + 在 + 장소 + 동사|장소를 나타내는 전치사구(在学校)는 반드시 동사 앞에 놓입니다. 한국어처럼 '공부합니다 학교에서'로 뒤에 두지 않습니다.
+1|order|그는 내일 베이징에 갑니다.|他明天去北京。|주어 + 시간어 + 동사 + 장소|시간어는 주어 뒤(또는 문장 맨 앞), 동사 앞에 옵니다. 去 뒤에는 장소가 전치사 없이 바로 목적어로 옵니다.
+1|negative|나는 커피를 마시지 않습니다.|我不喝咖啡。|주어 + 不 + 동사|不는 현재·미래·습관·의지의 부정에 쓰이며 부정할 동사 바로 앞에 놓입니다.
+1|negative|나는 형이 없습니다.|我没有哥哥。|주어 + 没有 + 명사|有의 부정은 不有가 아니라 没有입니다. 이때 没는 有 전용 부정어입니다.
+1|negative|이것은 내 책이 아닙니다.|这不是我的书。|A + 不是 + B|是의 부정은 不是입니다. 我的书의 的는 소유를 나타냅니다.
+1|question|너는 학생입니까?|你是学生吗？|평서문 + 吗|평서문 끝에 吗를 붙이면 예/아니오로 답하는 의문문이 됩니다. 어순은 바뀌지 않습니다.
+1|question|이것은 무엇입니까?|这是什么？|这 + 是 + 什么|의문사는 문장 앞으로 이동하지 않고 답이 들어갈 자리에 그대로 둡니다. 의문사 의문문에는 吗를 함께 쓰지 않습니다.
+1|question|너는 어디에 삽니까?|你住在哪儿？|你 + 住在 + 哪儿|哪儿 자리에 답(我住在首尔)이 들어갑니다. 住在는 '~에 살다'로 동사 + 在 구조입니다.
+1|particle|나는 책이 두 권 있습니다.|我有两本书。|주어 + 有 + 수사 + 양사 + 명사|수사와 명사 사이에는 반드시 양사가 필요하고, 양사 앞에서 2는 二이 아니라 两을 씁니다. 책의 양사는 本입니다.
+1|particle|그는 내 친구입니다.|他是我的朋友。|수식어 + 的 + 명사|的는 소유·수식 관계를 연결합니다. 친밀한 관계에서는 我朋友처럼 的를 생략하기도 합니다.
+1|particle|나는 사과 세 개를 삽니다.|我买三个苹果。|동사 + 수사 + 양사 + 명사|个는 가장 폭넓게 쓰이는 양사입니다. 한국어의 '세 개'처럼 수 + 단위 + 명사 순서입니다.
+2|order|나는 매일 아침 일곱 시에 일어납니다.|我每天早上七点起床。|주어 + 큰 시간 + 작은 시간 + 동사|시간어가 여러 개일 때는 큰 단위에서 작은 단위로 나열하고, 모두 동사 앞에 놓습니다.
+2|order|그녀는 도서관에서 책을 봅니다.|她在图书馆看书。|주어 + 在 + 장소 + 동사 + 목적어|장소 전치사구는 동사 앞, 목적어는 동사 뒤입니다. 看书는 '책을 보다'라는 동사구입니다.
+2|negative|나는 어제 학교에 가지 않았습니다.|我昨天没去学校。|주어 + 没 + 동사|과거에 일어나지 않은 일은 没(有)로 부정합니다. 이때 了는 쓰지 않습니다.
+2|negative|내일은 비가 오지 않을 것입니다.|明天不会下雨。|주어 + 不会 + 동사|不会는 '~하지 않을 것이다'라는 가능성·추측의 부정입니다.
+2|negative|나는 아직 밥을 먹지 않았습니다.|我还没吃饭。|주어 + 还没 + 동사|还没(有)는 '아직 ~하지 않았다'는 뜻으로, 앞으로 할 것이라는 뉘앙스를 담습니다.
+2|question|너는 커피를 마실래, 차를 마실래?|你喝咖啡还是喝茶？|A + 还是 + B|선택을 묻는 의문문에서는 还是를 씁니다. 평서문에서 '또는'을 말할 때는 或者를 씁니다.
+2|question|너는 중국어를 할 줄 압니까?|你会不会说中文？|동사 + 不 + 동사|긍정과 부정을 나란히 놓는 정반의문문입니다. 이 형식에는 吗를 함께 쓰지 않습니다.
+2|question|지금 몇 시입니까?|现在几点？|几 + 양사|几는 10 이하의 비교적 작은 수를 물을 때 씁니다. 시각은 几点으로 묻습니다.
+2|particle|나는 사과를 두 개 먹었습니다.|我吃了两个苹果。|동사 + 了 + 수량 + 명사|동사 바로 뒤의 了는 동작의 완료를 나타냅니다. 수량어가 있는 목적어와 함께 쓰이면 문장이 자연스럽게 끝납니다.
+2|particle|그녀는 중국어를 아주 잘합니다.|她中文说得很好。|주어 + 목적어 + 동사 + 得 + 정도보어|得 뒤에는 동작의 정도·평가가 옵니다. 목적어가 있을 때는 她说中文说得很好처럼 동사를 반복하거나 목적어를 앞에 둡니다.
+2|particle|나는 지금 밥을 먹고 있습니다.|我正在吃饭。|주어 + 正在 + 동사|正在·在·正은 동작의 진행을 나타냅니다. 동사 앞에 놓입니다.
+3|order|나는 어제 친구와 함께 영화를 봤습니다.|我昨天和朋友一起看了电影。|주어 + 시간 + 和 + 사람 + 一起 + 동사|전치사구(和朋友)와 부사(一起)는 모두 동사 앞에 옵니다. 한국어의 '친구와 함께'가 동사 뒤로 가지 않도록 주의합니다.
+3|order|그는 나보다 키가 큽니다.|他比我高。|A + 比 + B + 형용사|비교문에서 比는 비교 대상 B 앞에 놓입니다. 비교문의 형용사 앞에는 很을 쓰지 않습니다.
+3|negative|이 옷은 저것만큼 예쁘지 않습니다.|这件衣服没有那件好看。|A + 没有 + B + 형용사|比 비교문의 부정은 不比가 아니라 没有를 써서 'A는 B만 못하다'를 나타냅니다.
+3|negative|나는 중국에 가 본 적이 없습니다.|我没去过中国。|주어 + 没 + 동사 + 过|경험의 부정은 没(有) + 동사 + 过입니다. 부정문에서도 过는 그대로 남습니다.
+3|question|너는 중국에 가 본 적이 있습니까?|你去过中国吗？|동사 + 过 + 吗|경험을 물을 때는 过 뒤에 吗를 붙이거나 你去过中国没有？처럼 문장 끝에 没有를 붙입니다.
+3|question|너는 오늘 왜 오지 않았습니까?|你今天为什么没来？|주어 + 시간 + 为什么 + 동사|为什么는 이유를 묻는 말로 동사 앞에 놓입니다.
+3|particle|나는 중국에 가 본 적이 있습니다.|我去过中国。|동사 + 过|동사 뒤의 过는 과거의 경험을 나타냅니다. 了와 달리 '그런 일이 있었다'는 사실에 초점을 둡니다.
+3|particle|그는 문을 열어 놓았습니다.|他开着门。|동사 + 着|동사 뒤의 着는 동작의 결과로 생긴 상태의 지속을 나타냅니다.
+3|particle|나는 이 책을 다 읽었습니다.|我看完了这本书。|동사 + 결과보어(完) + 了 + 목적어|完은 동작의 결과를 나타내는 결과보어이며, 그 뒤에 완료의 了가 붙습니다.
+3|particle|이것은 내가 산 책입니다.|这是我买的书。|수식절 + 的 + 명사|한국어처럼 수식하는 절이 명사 앞에 오고 그 사이에 的가 들어갑니다.
+4|order|비가 오기 때문에 나는 집에 있습니다.|因为下雨，所以我在家。|因为 + 원인，所以 + 결과|원인절이 앞, 결과절이 뒤에 옵니다. 한국어와 달리 因为와 所以를 짝으로 쓰는 것이 자연스럽습니다.
+4|order|비록 바쁘지만 나는 매일 중국어를 공부합니다.|虽然很忙，但是我每天学习中文。|虽然 + A，但是 + B|양보 관계를 나타냅니다. 虽然을 쓰면 뒷절에 但是(可是)를 생략하지 않는 편이 자연스럽습니다.
+4|negative|나는 그 책을 아직 다 읽지 못했습니다.|我还没看完那本书。|주어 + 还没 + 동사 + 결과보어|결과보어가 있는 문장을 부정할 때는 동사 앞에 没(有)를 붙이고 了는 없앱니다.
+4|negative|나는 이 문제를 설명할 수 없습니다.|这个问题我解释不了。|목적어(화제) + 주어 + 동사 + 不了|가능보어의 부정은 동사 + 不 + 보어입니다. 了(liǎo)는 '끝내다·할 수 있다'는 의미의 보어입니다.
+4|question|이 문제를 어떻게 해결해야 합니까?|这个问题应该怎么解决？|화제 + 应该 + 怎么 + 동사|怎么 + 동사는 방법을 묻습니다. 화제인 목적어를 문장 앞으로 빼는 것도 중국어에서 흔한 어순입니다.
+4|question|너는 숙제를 다 했습니까?|你作业做完了没有？|목적어 + 동사 + 보어 + 了没有|완료 여부를 물을 때는 문장 끝에 没有를 붙여 정반의문문을 만듭니다.
+4|particle|나는 그 책을 다 읽었습니다.|我把那本书看完了。|주어 + 把 + 목적어 + 동사 + 결과|把자문은 특정한 목적어를 동사 앞으로 가져와 그 대상이 어떻게 처리되었는지 강조합니다. 동사 뒤에는 결과·방향 등의 성분이 있어야 합니다.
+4|particle|그 컵은 그에 의해 깨졌습니다.|那个杯子被他打破了。|수동자 + 被 + 행위자 + 동사 + 결과|被는 수동문을 만듭니다. 주로 좋지 않은 일에 쓰이며 동사 뒤에는 결과 성분이 필요합니다.
+4|particle|그는 천천히 걸어갑니다.|他慢慢地走。|부사어 + 地 + 동사|형용사나 중첩 형용사가 동사를 수식할 때는 地를 붙입니다. 的(명사 수식)·地(동사 수식)·得(보어)를 구분하세요.
+5|order|그는 일을 잘할 뿐 아니라 책임감도 있습니다.|他不仅工作做得好，而且很有责任心。|不仅 A，而且 B|추가·점층 관계를 나타내는 접속 구조입니다. 뒷절의 而且 뒤에는 보통 也/还/很 등이 따라옵니다.
+5|order|네가 노력하기만 하면 반드시 성공할 것입니다.|只要你努力，就一定会成功。|只要 A，就 B|충분조건을 나타냅니다. 뒷절의 就는 필수적이며 '~하기만 하면 ~한다'로 해석합니다.
+5|negative|그는 지금까지 한 번도 포기한 적이 없습니다.|他从来没有放弃过。|从来 + 没(有) + 동사 + 过|从来는 부정문에서 '지금까지 한 번도'라는 뜻을 만들며 过와 함께 쓰는 경우가 많습니다.
+5|question|너는 이 일을 어떻게 생각합니까?|你觉得这件事怎么样？|你觉得 + 내용 + 怎么样|怎么样은 평가·의견을 묻는 의문사입니다. 觉得 뒤에는 절이 옵니다.
+5|particle|나는 그에게 편지를 한 통 보냈습니다.|我给他寄了一封信。|주어 + 给 + 대상 + 동사 + 了 + 수량 + 명사|给 전치사구는 동사 앞에 옵니다. 편지의 양사는 封입니다.
+5|particle|나는 중국 문화에 관심이 있습니다.|我对中国文化很感兴趣。|주어 + 对 + 대상 + 感兴趣|对는 '~에 대해'라는 전치사입니다. 对…感兴趣는 한 덩어리로 외워 두면 좋습니다.
+6|order|문제가 복잡하더라도 우리는 해결 방법을 찾아야 합니다.|即使问题很复杂，我们也应该找到解决办法。|即使 A，也 B|가정적 양보 관계입니다. 뒷절의 也는 필수적으로 따라옵니다.
+6|order|그는 집에 도착하자마자 나에게 전화했습니다.|他一到家就给我打了电话。|一 A 就 B|연속되는 두 동작 '~하자마자 ~하다'를 나타냅니다. 一와 就는 각각 동사 앞에 놓입니다.
+6|negative|그는 어떤 어려움도 두려워하지 않습니다.|他什么困难都不怕。|什么 + 명사 + 都 + 不 + 동사|의문사 + 都/也 + 부정 구조는 '어떤 ~도 ~않다'는 전체 부정입니다. 의문사가 동사 앞에 놓이는 점이 핵심입니다.
+6|question|너는 이 일을 모른단 말이야?|难道你不知道这件事吗？|难道 + 서술 + 吗|难道는 반문(설마 ~란 말인가)을 만들며 끝에 吗를 붙이는 경우가 많습니다.
+6|particle|나는 개 한 마리와 고양이 두 마리를 키웁니다.|我养了一条狗和两只猫。|수사 + 양사 + 명사|양사는 명사의 종류에 따라 달라집니다. 개는 条, 고양이는 只를 씁니다.`;
+const prompts={};RAW.trim().split('\n').forEach(l=>{const [lv,type,ko,ans,st,why]=l.split('|');(prompts[lv+'급']=prompts[lv+'급']||[]).push({type,ko,ans,st,why})});let currentPrompt=null;
+function newPrompt(){let lv=$('practiceHsk').value,type=$('practiceType').value,arr=(prompts[lv]||[]).filter(p=>type==='all'||p.type===type),note='';
+ if(!arr.length){arr=Object.values(prompts).flat().filter(p=>type==='all'||p.type===type);note=' (선택한 급수에 해당 유형 문제가 없어 다른 급수에서 출제했습니다)'}
+ if(arr.length>1)arr=arr.filter(p=>p!==currentPrompt);
+ currentPrompt=arr[Math.floor(Math.random()*arr.length)];$('promptKo').textContent=currentPrompt.ko+note;$('answerInput').value='';$('answerResult').classList.add('hidden')}
+$('newPrompt').onclick=newPrompt;$('practiceHsk').onchange=newPrompt;$('practiceType').onchange=newPrompt;
+$('checkAnswer').onclick=()=>{if(!currentPrompt)return;const mine=$('answerInput').value;if(!mine.trim()){$('answerResult').textContent='답안을 입력해 주세요.';$('answerResult').classList.remove('hidden');return}
+ const a=normCh(mine),b=normCh(currentPrompt.ans),{u,mo}=lcsDiff(a,b),ok=a.join('')===b.join('');
+ const span=(arr,cls)=>arr.map(([c,t])=>t==='ok'?esc(c):`<span class="${cls}">${esc(c)}</span>`).join('');
+ let h='';
+ if(ok)h+='<b>정답입니다! 🎉</b>\n\n';
+ else{const miss=mo.filter(x=>x[1]==='miss').map(x=>x[0]),extra=u.filter(x=>x[1]==='extra').map(x=>x[0]);
+  h+='<b>내 답안</b> (빨간 부분이 틀렸거나 불필요한 글자)\n<div class="cmp">'+span(u,'bad')+'</div>\n<b>모범 답안</b> (초록 부분이 빠진 글자)\n<div class="cmp">'+span(mo,'miss')+'</div>\n';
+  const notes=[];
+  if(!miss.length&&!extra.length)notes.push('');
+  if([...a].sort().join('')===[...b].sort().join(''))notes.push('글자는 모두 맞지만 <b>어순</b>이 달라요. 아래 문장 구조를 확인해 보세요.');
+  else{if(miss.length)notes.push('빠진 글자: <b>'+esc(miss.join(' '))+'</b>');if(extra.length)notes.push('틀렸거나 불필요한 글자: <b>'+esc(extra.join(' '))+'</b>');
+   new Set([...miss,...extra]).forEach(c=>{if(CH_HINT[c])notes.push('· '+esc(c)+' → '+esc(CH_HINT[c]))})}
+  h+='\n'+notes.filter(Boolean).join('\n')+'\n'}
+ h+='\n<b>문장 구조</b>: '+esc(currentPrompt.st)+'\n<b>문법 설명</b>: '+esc(currentPrompt.why);
+ if(!ok)h+='\n\n※ 뜻이 같은 다른 표현이라면 틀린 것이 아닐 수 있어요. 모범 답안과 글자를 비교한 결과입니다.';
+ $('answerResult').innerHTML=h;$('answerResult').classList.remove('hidden')};
+$('exportBtn').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(words,null,2)],{type:'application/json'}));a.href=u;a.download='my-chinese-words.json';a.click();URL.revokeObjectURL(u)};$('importFile').onchange=async e=>{try{let a=JSON.parse(await e.target.files[0].text());if(!Array.isArray(a))throw 0;words=a;save();alert('백업을 불러왔습니다.')}catch{alert('올바른 백업 파일이 아닙니다.')}};
+
+/* ===== 한국어 내장 사전 + 예문 ===== */
+const DICT_RAW=`我|나|대명사|1
+你|너, 당신|대명사|1
+他|그|대명사|1
+她|그녀|대명사|1
+我们|우리|대명사|1
+你们|너희|대명사|1
+他们|그들|대명사|1
+这|이, 이것|대명사|1
+那|저, 그것|대명사|1
+哪儿|어디|대명사|1
+什么|무엇, 무슨|대명사|1
+谁|누구|대명사|1
+几|몇|대명사|1
+怎么|어떻게|대명사|1
+的|~의, ~한 (수식 표지)|조사|1
+了|~했다 (완료·변화)|조사|1
+吗|~입니까? (의문)|조사|1
+呢|~는요? (의문·강조)|조사|1
+吧|~하자, ~일걸요|조사|2
+过|~한 적이 있다 (경험)|조사|3
+着|~해 있다 (지속)|조사|3
+得|~하는 정도가 (보어 표지)|조사|2
+是|~이다|동사|1
+有|있다, 가지고 있다|동사|1
+没有|없다, ~하지 않았다|동사|1
+没|~하지 않았다, 없다|부사|1
+不|~하지 않다, 아니다|부사|1
+很|매우|부사|1
+都|모두, 다|부사|1
+也|~도, 역시|부사|1
+还|아직, 또|부사|2
+就|바로, 곧|부사|2
+才|겨우, 비로소|부사|2
+太|너무|부사|1
+已经|이미|부사|2
+一起|함께|부사|2
+在|~에 있다, ~에서|개사|1
+给|~에게, 주다|개사|2
+对|~에 대해, 맞다|개사|3
+比|~보다|개사|3
+把|~을 (처치)|개사|3
+被|~에게 ~당하다|개사|3
+从|~에서, ~부터|개사|2
+和|~와, 그리고|접속사|1
+但是|그러나|접속사|2
+因为|왜냐하면, ~때문에|접속사|2
+所以|그래서|접속사|2
+如果|만약|접속사|2
+虽然|비록 ~이지만|접속사|3
+弟弟|남동생|명사|1
+哥哥|형, 오빠|명사|1
+姐姐|누나, 언니|명사|1
+妹妹|여동생|명사|1
+朋友|친구|명사|1
+学生|학생|명사|1
+老师|선생님|명사|1
+学校|학교|명사|1
+家|집|명사|1
+书|책|명사|1
+水|물|명사|1
+茶|차|명사|1
+咖啡|커피|명사|2
+苹果|사과|명사|1
+米饭|밥|명사|1
+早饭|아침 식사|명사|3
+电影|영화|명사|1
+电脑|컴퓨터|명사|1
+手机|휴대전화|명사|2
+医院|병원|명사|1
+公司|회사|명사|3
+中国|중국|명사|1
+北京|베이징|명사|1
+中文|중국어|명사|1
+时间|시간|명사|2
+天气|날씨|명사|1
+今天|오늘|명사|1
+明天|내일|명사|1
+昨天|어제|명사|1
+现在|지금|명사|1
+问题|문제, 질문|명사|2
+钱|돈|명사|1
+衣服|옷|명사|1
+学习|공부하다|동사|1
+喜欢|좋아하다|동사|1
+吃|먹다|동사|1
+喝|마시다|동사|1
+看|보다|동사|1
+听|듣다|동사|1
+说|말하다|동사|1
+去|가다|동사|1
+来|오다|동사|1
+回|돌아가다, 돌아오다|동사|1
+买|사다|동사|1
+想|~하고 싶다, 생각하다|동사|1
+会|~할 줄 알다, ~할 것이다|동사|1
+能|~할 수 있다|동사|2
+知道|알다|동사|2
+觉得|~라고 느끼다, 생각하다|동사|2
+工作|일하다, 일|동사|1
+下雨|비가 오다|동사|1
+好|좋다|형용사|1
+大|크다|형용사|1
+小|작다|형용사|1
+高|높다, 키가 크다|형용사|2
+多|많다|형용사|1
+少|적다|형용사|1
+忙|바쁘다|형용사|2
+贵|비싸다|형용사|2
+漂亮|예쁘다|형용사|1
+高兴|기쁘다|형용사|2
+个|개 (범용 양사)|양사|1
+本|권 (책의 양사)|양사|1
+杯|잔|양사|1
+件|벌, 건 (옷·일의 양사)|양사|2
+只|마리 (작은 동물)|양사|3
+条|줄기, 마리 (개·강 등)|양사|3
+一|일, 하나|수사|1
+二|이, 둘|수사|1
+两|둘 (양사 앞)|수사|1
+三|삼, 셋|수사|1
+四|사, 넷|수사|1
+五|오, 다섯|수사|1
+六|육, 여섯|수사|1
+七|칠, 일곱|수사|1
+八|팔, 여덟|수사|1
+九|구, 아홉|수사|1
+十|십, 열|수사|1
+百|백|수사|2
+千|천|수사|2
+万|만|수사|3`;
+const BUILTIN={};DICT_RAW.trim().split('\n').forEach(l=>{const [w,ko,pos,h]=l.split('|');BUILTIN[w]={ko,pos,hsk:h+'급'}});
+const EX_RAW=`有|我没有弟弟。|나는 남동생이 없어요.
+有|你明天有时间吗？|너는 내일 시간이 있니?
+没有|他没有手机。|그는 휴대전화가 없습니다.
+是|他不是老师，是学生。|그는 선생님이 아니라 학생입니다.
+不|我今天不去学校。|나는 오늘 학교에 가지 않습니다.
+没|昨天我没吃早饭。|어제 나는 아침을 먹지 않았습니다.
+在|他在家吗？|그는 집에 있습니까?
+喜欢|我喜欢喝茶，不喜欢喝咖啡。|나는 차 마시는 것을 좋아하고, 커피는 좋아하지 않습니다.
+学习|我每天学习中文。|나는 매일 중국어를 공부합니다.
+吃|你吃饭了吗？|너 밥 먹었니?
+喝|他喝了一杯水。|그는 물 한 잔을 마셨습니다.
+看|我昨天看了一个电影。|나는 어제 영화를 한 편 봤습니다.
+去|明天我们一起去北京。|내일 우리는 함께 베이징에 갑니다.
+来|他怎么还没来？|그는 왜 아직 안 왔지?
+买|我想买一件衣服。|나는 옷을 한 벌 사고 싶습니다.
+想|我想回家。|나는 집에 가고 싶습니다.
+会|她会说中文。|그녀는 중국어를 할 줄 압니다.
+能|你明天能来吗？|너는 내일 올 수 있니?
+好|今天天气很好。|오늘 날씨가 아주 좋습니다.
+大|这个苹果很大。|이 사과는 아주 큽니다.
+多|学校里学生很多。|학교에는 학생이 많습니다.
+贵|这件衣服太贵了。|이 옷은 너무 비쌉니다.
+忙|最近我很忙。|요즘 나는 아주 바쁩니다.
+漂亮|她今天很漂亮。|그녀는 오늘 아주 예쁩니다.
+和|我和朋友一起看电影。|나는 친구와 함께 영화를 봅니다.
+的|这是我的书。|이것은 내 책입니다.
+了|他已经回家了。|그는 이미 집에 갔습니다.
+吗|你是学生吗？|너는 학생이니?
+都|我们都是学生。|우리는 모두 학생입니다.
+也|我也喜欢中国菜。|나도 중국 음식을 좋아합니다.
+很|他很高兴。|그는 아주 기쁩니다.
+太|太好了！|너무 좋아요!
+个|我有三个朋友。|나는 친구가 세 명 있습니다.
+本|这本书很有意思。|이 책은 아주 재미있습니다.
+工作|他在医院工作。|그는 병원에서 일합니다.
+知道|我不知道他是谁。|나는 그가 누구인지 모릅니다.
+觉得|我觉得这个很好。|나는 이것이 좋다고 생각합니다.
+因为|因为下雨，所以我不去。|비가 오기 때문에 나는 가지 않습니다.
+但是|我很忙，但是很高兴。|나는 바쁘지만 기쁩니다.
+比|他比我高。|그는 나보다 키가 큽니다.
+把|请把书给我。|책을 저에게 주세요.
+被|我的手机被朋友拿走了。|내 휴대전화는 친구가 가져갔습니다.
+过|我去过北京。|나는 베이징에 가 본 적이 있습니다.
+给|我给朋友打电话。|나는 친구에게 전화를 합니다.
+对|我对中文很感兴趣。|나는 중국어에 관심이 많습니다.
+朋友|他是我最好的朋友。|그는 내 가장 좋은 친구입니다.
+老师|老师问了我们一个问题。|선생님이 우리에게 질문을 하나 하셨습니다.
+时间|你有时间吗？|너 시간 있어?
+问题|我有一个问题。|저는 질문이 하나 있습니다.
+钱|我没有钱。|나는 돈이 없습니다.`;
+const EX={};EX_RAW.trim().split('\n').forEach(l=>{const [w,zh,ko]=l.split('|');(EX[w]=EX[w]||[]).push({zh,ko})});
+const hasLocalEx=t=>!!(EX[t]||HSKEX[t]);
+async function getExamples(term){
+ if(EX[term])return EX[term].slice(0,3);
+ if(HSKEX[term])return HSKEX[term].map(e=>({...e}));
+ if(aiKey()){try{const a=await aiLookup(term);if(a.ex&&a.ex.length)return a.ex}catch(e){}}
+ try{const d=await getJson('https://tatoeba.org/en/api_v0/search?from=cmn&to=kor&orphans=no&unapproved=no&sort=relevance&query='+encodeURIComponent(term));
+  const out=[];for(const r of d.results||[]){const t=(r.translations||[]).flat().find(x=>x&&x.lang==='kor');if(t&&r.text.includes(term)&&r.text.length<=30)out.push({zh:r.text,ko:t.text})}
+  return out.sort((a,b)=>a.zh.length-b.zh.length).slice(0,3)}catch(e){return null}}
+function tokenize(s){const han=/[\u4e00-\u9fff]/;try{return [...new Intl.Segmenter('zh',{granularity:'word'}).segment(s)].map(x=>({t:x.segment,w:han.test(x.segment)}))}catch(e){return [...s].map(c=>({t:c,w:han.test(c)}))}}
+function exHtml(ex){return ex.map(e=>`<div class="exitem"><div class="exzh">${tokenize(e.zh).map(k=>k.w?`<span class="tok" data-w="${esc(k.t)}">${esc(k.t)}</span>`:esc(k.t)).join('')}</div><div class="exko">${esc(e.ko)}</div></div>`).join('')}
+let dailyWord=null;
+async function renderDaily(){
+ const d=words.length?words[(new Date().getDate()-1)%words.length]:null;dailyWord=d;
+ d?setCn('dailyCn',d,'dailyPyToggle'):($('dailyCn').textContent='단어를 등록해 주세요');$('dailyPy').textContent=d?.py||'';$('dailyKo').textContent=d?.ko||'';
+ const box=$('dailyEx');box.innerHTML='';$('wordPop').classList.add('hidden');
+ $('dailyExToggle').classList.toggle('hidden',!d);if(!d)return;
+ if(hasLocalEx(d.cn)){d.ex=await getExamples(d.cn)}else if(d.ex===undefined||d.ex.some(e=>!e.ko)){box.innerHTML='<p class="notice">예문 불러오는 중…</p>';const x=await getExamples(d.cn);if(dailyWord!==d)return;if(Array.isArray(x)){d.ex=x;localStorage.setItem('cnWords',JSON.stringify(words))}}
+ box.innerHTML=d.ex&&d.ex.length?exHtml(d.ex):'<p class="notice">등록된 예문이 없습니다.</p>'}
+$('dailyExToggle').onclick=()=>{const b=$('dailyEx');b.classList.toggle('hidden');const h=b.classList.contains('hidden');$('dailyExToggle').textContent=h?'예문 보기':'예문 숨기기';if(h)$('wordPop').classList.add('hidden')};
+const popCache={};let popSeq=0,hv=null;
+async function showPop(t){const p=$('wordPop'),seq=++popSeq;p.classList.remove('hidden');p.textContent='조회 중…';
+ let info=words.find(w=>w.cn===t),reg=!!info;
+ if(!info){info=popCache[t];if(!info)try{info=await lookupOnline(t);popCache[t]=info}catch(e){if(seq===popSeq)p.textContent=t+' · 조회 실패: '+e.message;return}}
+ if(seq!==popSeq)return;
+ p.innerHTML=`<strong style="font-size:20px;color:var(--deep)">${esc(t)}</strong> <span style="color:var(--jade)">${esc(info.py)}</span><div style="margin:6px 0">${esc(info.ko)}</div><span class="tag">${esc(info.pos)}</span><span class="tag">${esc(info.hsk)}</span> ${reg?'<span class="pill">단어장에 등록됨</span>':'<button id="popAdd" class="secondary" style="margin-left:6px;padding:6px 10px;font-size:12px">+ 단어장에 추가</button>'}`;
+ if(!reg)$('popAdd').onclick=()=>{if(words.some(w=>w.cn===t))return;words.push({cn:t,py:info.py,ko:info.ko,pos:info.pos,hsk:info.hsk,known:false,ex:info.ex});localStorage.setItem('cnWords',JSON.stringify(words));markDirty();renderList();showPop(t)}}
+$('dailyEx').addEventListener('click',e=>{const t=e.target.closest('.tok');if(t)showPop(t.dataset.w)});
+$('dailyEx').addEventListener('mouseover',e=>{const t=e.target.closest('.tok');clearTimeout(hv);if(t)hv=setTimeout(()=>showPop(t.dataset.w),350)});
+$('dailyEx').addEventListener('mouseout',()=>clearTimeout(hv));
+
+/* ===== 사전 조회 보강: AI 사전 / 영어 경유 번역 ===== */
+let lastData=null;
+const AI_MODEL='claude-haiku-5-5';
+const AI_PROMPT=`당신은 한국인 중국어 학습자를 위한 중한사전입니다. 아래 중국어 단어를 분석해 JSON 한 개만 출력하세요(설명·코드블록 금지).
+형식: {"ko":"자연스러운 한국어 뜻 1~3개를 쉼표로 구분. 숫자는 '넷, 사'처럼 수사 그대로, 양사는 '개 (범용 양사)'처럼 용법을 괄호로","pos":"명사|동사|형용사|부사|대명사|수사|양사|개사|조사|접속사|기타 중 하나","hsk":"1급~6급 또는 미분류","ex":[{"zh":"HSK 시험에 자주 나오는 스타일의 짧은 예문(해당 단어 포함, 부정문·의문문 등 시험 빈출 패턴 활용)","ko":"한국어 해석"},{"zh":"두 번째 예문","ko":"한국어 해석"}]}
+단어: `;
+function aiKey(){try{return localStorage.getItem('cnAiKey')||''}catch(e){return ''}}
+async function aiLookup(term){
+ const c=new AbortController(),tm=setTimeout(()=>c.abort(),25000);
+ try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:c.signal,headers:{'content-type':'application/json','x-api-key':aiKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:AI_MODEL,max_tokens:700,messages:[{role:'user',content:AI_PROMPT+term}]})});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const d=await r.json(),t=(d.content||[]).map(x=>x.text||'').join(''),j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+  const P=['명사','동사','형용사','부사','대명사','수사','양사','개사','조사','접속사','기타'];
+  if(!j.ko)throw Error('응답 형식 오류');
+  return {ko:String(j.ko),pos:P.includes(j.pos)?j.pos:'기타',hsk:/^[1-6]급$/.test(j.hsk)?j.hsk:'미분류',ex:(j.ex||[]).filter(e=>e&&e.zh&&e.ko).slice(0,3)}
+ }finally{clearTimeout(tm)}}
+const gUrl=(sl,tl,q)=>'https://translate.googleapis.com/translate_a/single?client=gtx&sl='+sl+'&tl='+tl+'&dt=t&dt=bd&q='+encodeURIComponent(q);
+const gText=d=>(d[0]||[]).map(x=>x&&x[0]||'').join('').trim();
+async function directKo(term){const d=await getJson(gUrl('zh-CN','ko',term));const t=gText(d);return t&&t!==term?t:''}
+async function pivotLookup(term){
+ let en=[],pos='';
+ try{const d=await getJson(gUrl('zh-CN','en',term));const main=gText(d).toLowerCase();
+  if(Array.isArray(d[1])&&d[1].length){pos=POS_MAP[String(d[1][0][0]).toLowerCase()]||'';d[1].forEach(e=>(e[1]||[]).forEach(w=>en.push(String(w).toLowerCase())))}
+  if(main)en.unshift(main)}catch(e){}
+ en=[...new Set(en)].slice(0,4);
+ const kos=await Promise.all(en.map(w=>getJson(gUrl('en','ko',w)).then(gText).catch(()=>'')));
+ return {en,pos,cands:[...new Set(kos.filter(Boolean))]}}
+function showCands(d){const box=$('foundCands');box.innerHTML=(d.cands||[]).map(c=>`<button class="ghost" data-c="${esc(c)}">${esc(c)}</button>`).join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('ko').value=b.dataset.c;$('foundKo').textContent=b.dataset.c})}
+$('aiKey').value=aiKey();$('aiStatus').textContent=aiKey()?'AI 사전 사용 중':'미사용 (내장 사전 + 번역 사전으로 조회)';
+$('aiSave').onclick=()=>{const v=$('aiKey').value.trim();try{localStorage.setItem('cnAiKey',v)}catch(e){}$('aiStatus').textContent=v?'저장됨 · 다음 조회부터 AI 사전 사용':'키를 입력해 주세요'};
+$('aiClear').onclick=()=>{try{localStorage.removeItem('cnAiKey')}catch(e){}$('aiKey').value='';$('aiStatus').textContent='삭제됨 · 번역 사전으로 조회'};
+
+/* ===== HSK 1~6급 공식 단어 목록(4,991개): 급수·품사 기준 데이터 ===== */
+const HSK_RAW=`1|동사|爱 吃 打电话 读 对不起 工作 回 会 叫 开 看 看见 来 买 没关系 能 请 去 认识 是 睡觉 说话 听 喂 喜欢 下 下雨 想 写 谢谢 学习 有 再见 住 坐 做
+1|수사|八 二 几 九 零 六 七 三 十 四 五 一
+1|명사|爸爸 杯子 北京 菜 茶 出租车 电脑 电视 电影 东西 儿子 饭馆 飞机 狗 汉语 后面 火车站 家 今天 老师 里 妈妈 猫 米饭 名字 明天 女儿 朋友 苹果 前面 钱 人 日 商店 上 上午 时候 书 水 水果 天气 同学 下午 先生 现在 小姐 星期 学生 学校 衣服 医生 医院 椅子 月 中国 中午 桌子 字 昨天
+1|대명사|本 多少 哪 那 你 什么 谁 他 她 我 我们 怎么 怎么样 这
+1|부사|不 都 很 没 太
+1|기타|不客气 喝
+1|형용사|大 多 高兴 好 冷 漂亮 热 少 小
+1|조사|的 了 吗 呢
+1|양사|点 分钟 个 块 年 岁 些
+1|접속사|和
+1|개사|在
+2|조사|吧 得 着
+2|형용사|白 便宜 高 贵 好吃 黑 红 近 快 快乐 累 慢 新 阴 远 长
+2|수사|百 第一 两 千
+2|동사|帮助 唱歌 出 穿 错 到 懂 告诉 欢迎 回答 介绍 进 觉得 开始 考试 可能 可以 离 旅游 卖 忙 跑步 起床 晴 让 上班 生病 送 踢 跳舞 完 玩 问 希望 洗 笑 姓 休息 要 游泳 运动 找 知道 准备 走
+2|명사|报纸 船 弟弟 房间 服务员 哥哥 公司 孩子 机场 鸡蛋 教室 姐姐 咖啡 课 路 妹妹 门 男人 牛奶 女人 旁边 票 妻子 去年 身体 生日 时间 事情 手表 手机 题 外 晚上 问题 西瓜 小时 雪 颜色 眼睛 羊肉 药 一起 意思 右边 鱼 早上 丈夫 自行车 左边
+2|개사|比 从 给 为 向 因为
+2|부사|别 非常 还 就 也 已经 再 真 正在 最
+2|양사|次 公斤 号 件 元 张
+2|기타|打篮球 公共汽车
+2|대명사|大家 每 您 它
+2|접속사|因为 但是 所以
+3|명사|阿姨 爱好 班 办法 办公室 北方 鼻子 宾馆 冰箱 菜单 草 超市 衬衫 成绩 城市 厨房 春 词语 蛋糕 地方 地铁 地图 灯 电梯 电子 东 冬 动物 耳朵 分 附近 刚才 公园 故事 关系 国家 果汁 河 黑板 护照 花园 画 环境 黄 会议 机会 季节 角 脚 街道 节目 节日 经理 句子 客人 空调 裤子 筷子 礼物 历史 脸 邻居 楼 马 帽子 米 面包 面条 奶奶 年级 鸟 盘子 啤酒 葡萄 普通话 铅笔 秋 裙子 伞 声音 世界 叔叔 树 数学 水平 司机 太阳 糖 体育 同事 头发 图书馆 腿 碗 文化 习惯 洗手间 西 夏 香蕉 校长 鞋 新闻 信 行李箱 兴趣 熊猫 眼镜 爷爷 以后 以前 音乐 银行 游戏 月亮 云 照片 照相机 中间 周末 字典 最近 作业 作用
+3|조사|啊 地 一样
+3|형용사|矮 安静 饱 差 聪明 低 短 干净 坏 简单 健康 久 旧 可爱 渴 蓝 老 绿 南 难过 年轻 胖 清楚 热情 认真 容易 生气 瘦 舒服 甜 相同 小心 新鲜 一般 有名 着急 重要 主要
+3|개사|把 被 除了 根据 跟 关于 经过 为了
+3|동사|搬 帮忙 包 比赛 变化 表示 表演 参加 迟到 出现 打扫 打算 带 担心 锻炼 饿 发烧 发现 方便 放 放心 复习 敢 感冒 刮 关 关心 过去 害怕 花 换 记得 检查 见面 讲 教 接 结婚 结束 解决 借 举行 决定 刻 哭 了解 离开 练习 满意 明白 拿 爬山 奇怪 骑 认为 上网 使 刷 疼 提高 同意 完成 忘记 洗澡 相信 像 需要 选择 要求 以为 应该 影响 用 遇到 愿意 站 照顾 注意 祝
+3|수사|半 双 万
+3|부사|比较 必须 才 当然 多么 更 极 几乎 经常 马上 难 努力 其实 特别 突然 先 一边 一定 一共 一直 又 越 只 终于 总是
+3|대명사|别人 其他 为什么 自己
+3|양사|层 段 口 辆 条 位 一会儿 种
+3|접속사|而且 还是 或者 然后 如果 虽然
+4|명사|爱情 笔记本 标准 表格 饼干 博士 部分 材料 传真 窗户 词典 答案 大夫 大使馆 代表 当地 当时 刀 导游 地球 地址 底 动作 肚子 对面 儿童 法律 范围 方法 方面 方向 风景 父亲 感觉 感情 个子 工具 工资 顾客 关键 观众 光 广告 规定 国际 过程 海洋 寒假 汗 航班 好处 号码 盒子 猴子 后来 护士 火 基础 计划 记者 技术 加油站 家具 价格 将来 奖金 交通 饺子 教授 结果 京剧 经济 经验 精神 警察 镜子 距离 看法 科学 空气 垃圾桶 老虎 理想 力气 律师 毛巾 梦 密码 民族 母亲 目的 内 内容 能力 年龄 农村 皮肤 脾气 乒乓球 平时 瓶子 气候 签证 墙 桥 巧克力 亲戚 情况 区别 缺点 人民币 任务 日记 入口 森林 沙发 社会 生命 省 师傅 狮子 实际 食品 世纪 市场 收入 首都 售货员 数量 数字 帅 顺序 硕士 速度 塑料袋 孙子 态度 汤 特点 条件 通知 袜子 网球 网站 味道 温度 文章 洗衣机 西红柿 现代 香 消息 小说 效果 笑话 心情 信心 信用卡 性别 性格 血 压力 牙膏 亚洲 研究生 盐 演员 阳光 样子 钥匙 叶子 艺术 意见 饮料 印象 优点 友谊 羽毛球 语法 语言 原因 杂志 责任 长城 长江 知识 职业 植物 质量 中文 重点 周围 猪 主意 专业 自然 组织 嘴 最后 作者 座位
+4|동사|安排 包括 保护 保证 报道 报名 抱 毕业 表达 表扬 擦 猜 参观 尝 超过 吵 成为 乘坐 抽烟 出差 出发 出生 打扮 打扰 打印 打折 打针 代替 戴 弹 道歉 等 调查 掉 丢 堵车 断 对话 发 发生 发展 反对 反映 访问 放弃 符合 负责 复印 改变 感动 感谢 干 干杯 购物 够 估计 鼓励 鼓掌 挂 管理 广播 逛 咳嗽 好像 合格 后悔 怀疑 回忆 活动 获得 积累 集合 继续 寄 加班 坚持 减肥 减少 降低 交 交流 教育 接受 节约 解释 进行 禁止 经历 竞争 举办 拒绝 开玩笑 考虑 可怜 可惜 困 扩大 拉 来不及 来得及 浪费 理发 理解 例如 联系 亮 聊天 流泪 流行 留 留学 免费 弄 排列 判断 陪 批评 骗 破 起飞 起来 敲 请假 请客 取 缺少 扔 散步 商量 申请 生活 剩 失败 使用 试 适合 适应 收 收拾 受到 输 熟悉 说明 死 算 抬 谈 躺 讨论 讨厌 提供 提前 提醒 填空 停止 同情 推 推迟 脱 握手 污染 无 误会 吸引 限制 羡慕 相反 响 信任 行 醒 兴奋 修 演出 养成 邀请 引起 赢 预习 原谅 约会 阅读 允许 增加 增长 招聘 整理 证明 支持 值得 指 制造 重视 祝贺 赚 撞 总结 租 组成 尊重
+4|형용사|安全 暗 抱歉 笨 成功 成熟 诚实 吃惊 粗心 得意 烦恼 丰富 复杂 干燥 高级 孤单 害羞 合适 厚 活泼 积极 激动 假 骄傲 紧张 精彩 苦 宽 困难 辣 懒 浪漫 冷静 礼貌 厉害 凉快 流利 麻烦 马虎 满 美丽 耐心 难受 暖和 普遍 轻 轻松 穷 热闹 软 伤心 深 失望 湿润 顺利 酸 所有 危险 无聊 咸 详细 辛苦 幸福 严格 严重 硬 勇敢 优秀 幽默 有趣 友好 愉快 脏 窄 真正 整齐 正常 正好 正确 准确
+4|부사|按时 本来 不得不 从来 大概 大约 到处 到底 刚刚 共同 故意 果然 忽然 互相 及时 极其 竟然 究竟 肯定 恐怕 乱 难道 偶尔 却 确实 仍然 稍微 甚至 十分 实在 首先 顺便 随便 挺 完全 往往 也许 永远 尤其 原来 暂时 正式 直接 只好 至少 重新 逐渐 主动 专门 准时 仔细 最好
+4|개사|按照 当 对 随着 通过 往 以 由 由于 与
+4|양사|倍 遍 场 顿 朵 份 公里 棵 篇 群 台 趟 页 座
+4|접속사|并且 不但 不管 不过 不仅 而 否则 即使 既然 尽管 可是 其次 然而 无论 因此 于是 只要
+4|기타|差不多 翻译 放暑假 富 受不了 圆 著名 做生意
+4|수사|分之 俩 千万 全部 许多 亿
+4|대명사|各 另外 其中 任何 一切 咱们
+4|조사|过 连 呀 之
+5|기타|唉 丙 不得了 导演 短信 横 壶 灰 克 铃 使劲儿 系领带 胸 油炸 阵
+5|동사|爱护 爱惜 安慰 安装 把握 摆 办理 包含 保持 保存 保留 背 比如 必需 避免 辩论 表明 表现 补充 不好意思 不如 不要紧 不足 采访 采取 踩 参考 参与 操心 测验 插 拆 产生 抄 吵架 炒 称呼 称赞 成立 成长 承担 承认 承受 乘 持续 充满 冲 出版 出口 出席 处理 传播 传递 传染 闯 创造 吹 辞职 刺激 从事 促进 促使 催 存 存在 达到 答应 打工 打交道 打喷嚏 打听 打招呼 呆 担任 耽误 挡 导致 到达 倒 登记 等待 等候 等于 滴 递 点头 钓 调整 顶 冻 逗 度过 对比 对待 蹲 多亏 躲藏 发表 发愁 发抖 发挥 发明 发言 罚款 翻 反应 妨碍 放松 分布 分配 分析 奋斗 讽刺 否定 否认 扶 服从 辅导 付款 复制 改革 改进 改善 改正 盖 概括 感激 感受 干活儿 搞 告别 革命 公布 公开 沟通 构成 鼓舞 雇佣 挂号 拐弯 关闭 关怀 观察 光临 滚 过敏 过期 喊 合作 恨 呼吸 忽视 胡说 滑冰 划船 怀念 缓解 恢复 挥 活跃 及格 集中 计算 纪念 假装 驾驶 嫁 煎 捡 建立 建设 讲究 降落 交换 交际 浇 接触 接待 接近 节省 结合 结账 解放 戒烟 进步 进口 经营 敬爱 救 举 具备 据说 聚会 捐 决赛 开发 开放 砍 看不起 看来 抗议 可见 克服 控制 夸 来自 拦 劳动 劳驾 离婚 利用 联合 恋爱 浏览 流传 漏 录取 录音 露 轮流 骂 满足 冒险 贸易 迷路 面对 面临 描写 摸 模仿 念 拍 排队 派 盼望 培养 赔偿 佩服 配合 碰见 批准 披 飘 评价 破产 破坏 期待 企图 启发 牵 签字 欠 强调 抢 瞧 切 侵略 轻视 请求 庆祝 取消 娶 去世 劝 缺乏 确定 确认 燃烧 嚷 绕 热爱 忍不住 融化 洒 杀 晒 删除 善于 上当 舍不得 设计 射击 摄影 伸 升 生产 省略 胜利 失眠 失去 失业 实践 实习 实现 实行 实验 是否 受伤 输入 属于 摔 甩 说不定 说服 思考 撕 缩短 缩小 所谓 锁 谈判 烫 逃 逃避 疼爱 提 提倡 提问 体会 体贴 体现 体验 挑战 统一 统治 投资 吐 推辞 推广 推荐 退 退步 退休 弯 完善 往返 危害 威胁 微笑 围绕 违反 维护 委托 闻 吻 问候 吸收 系 下载 吓 显得 显示 相处 相关 享受 想念 想象 消费 消化 消灭 消失 销售 孝顺 歇 协调 欣赏 行动 形成 形容 休闲 修改 叙述 宣布 宣传 选举 寻找 询问 训练 延长 摇 咬 移动 议论 应付 应聘 应用 迎接 营业 拥抱 优惠 游览 娱乐 预报 预订 预防 晕 运输 运用 赞成 赞美 造成 责备 摘 粘贴 展开 展览 占线 涨 掌握 招待 召开 照常 着凉 珍惜 诊断 振动 争论 争取 征求 挣钱 睁 执行 指导 指挥 制定 制作 治疗 重复 主持 主张 煮 嘱咐 注册 祝福 抓紧 转变 转告 装 追求 咨询 自信 自愿 综合 阻止 组合 醉 尊敬 遵守
+5|명사|爱心 岸 班主任 傍晚 包裹 包子 宝贝 保险 报告 背景 被子 本科 本领 本质 比例 编辑 鞭炮 标点 标志 表面 表情 病毒 玻璃 脖子 博物馆 布 步骤 部门 财产 彩虹 餐厅 残疾 操场 厕所 叉子 差别 产品 常识 朝代 车库 车厢 成分 成果 成就 成语 程度 程序 池子 尺子 翅膀 充电器 宠物 抽屉 除夕 传说 传统 窗帘 磁带 从前 醋 措施 错误 大象 待遇 贷款 单位 单元 胆小鬼 当代 岛 道德 道理 地理 地区 地毯 地位 地震 登机牌 敌人 点心 电池 电台 丁 动画片 洞 豆腐 对方 对手 对象 发票 法院 方案 方式 房东 肥皂 废话 肺 费用 风格 风俗 风险 服装 妇女 概念 感想 钢铁 胳膊 鸽子 隔壁 个人 个性 工厂 工程师 工人 工业 公寓 公元 公主 功夫 功能 贡献 姑姑 姑娘 古代 股票 骨头 固体 观点 观念 官 冠军 管子 罐头 光明 光盘 广场 规矩 规律 规模 规则 柜台 锅 国籍 国庆节 果实 海关 海鲜 合同 合影 和平 核心 后果 胡同 胡须 蝴蝶 花生 华裔 化学 话题 幻想 皇帝 皇后 黄瓜 黄金 灰尘 汇率 会计 婚礼 婚姻 火柴 伙伴 机器 肌肉 集体 记录 记忆 纪录 纪律 夹子 家庭 家务 家乡 嘉宾 甲 价值 肩膀 剪刀 简历 建议 建筑 健身房 键盘 讲座 酱油 郊区 胶水 角度 角色 教材 教练 教训 阶段 节 结构 结论 解说员 戒指 借口 金属 近代 经典 精力 景色 酒吧 救护车 舅舅 桔子 俱乐部 决心 军事 卡车 开幕式 烤鸭 客厅 课程 空间 空闲 口味 矿泉水 蜡烛 辣椒 狼 老百姓 老板 老鼠 姥姥 雷 梨 礼拜天 理论 理由 力量 利润 利息 利益 连续剧 粮食 零件 零钱 零食 领导 领域 龙 陆地 论文 逻辑 麦克风 馒头 毛 毛病 眉毛 煤炭 美术 魅力 谜语 秘密 秘书 蜜蜂 棉花 面积 秒 名牌 名片 名胜 明信片 明星 命令 命运 摩托车 木头 目标 目录 目前 脑袋 内科 能源 年代 年纪 牛仔裤 农民 农业 女士 排球 盆 皮鞋 频道 品种 期间 奇迹 企业 气氛 汽油 前途 枪 青春 青少年 情景 情绪 球迷 趋势 权力 权利 人才 人口 人类 人生 人事 人物 人员 日程 日历 日期 日用品 荣誉 如今 软件 嗓子 沙漠 沙滩 闪电 扇子 商品 商业 勺子 舌头 蛇 设备 设施 身材 身份 神话 神经 声调 绳子 诗 石头 时代 时刻 时期 时尚 实话 食物 士兵 事实 事物 试卷 收获 收据 手工 手术 手套 手续 手指 寿命 书架 梳子 蔬菜 鼠标 数据 数码 双方 税 丝绸 私人 思想 寺庙 宿舍 损失 塔 台阶 太极拳 太太 桃 特征 提纲 题目 体积 天空 田野 通讯 铜 土地 土豆 兔子 团 外交 玩具 王子 围巾 尾巴 卫生间 未来 位置 胃 文件 文具 文明 文学 卧室 屋子 武器 武术 物理 物质 雾 戏剧 系统 细节 县 现金 现实 现象 项链 项目 象棋 象征 橡皮 小吃 小伙子 小麦 小偷 效率 心理 心脏 信封 信号 信息 行人 行为 行业 形式 形势 形象 形状 性质 兄弟 学期 学术 学问 宴会 阳台 样式 腰 业务 夜 液体 移民 疑问 以来 义务 意义 因素 英雄 营养 影子 硬币 硬件 勇气 用途 优势 邮局 幼儿园 宇宙 语气 玉米 元旦 原料 原则 缘故 愿望 运气 灾害 战争 账户 哲学 真理 枕头 整体 证件 证据 政策 政府 政治 支票 执照 制度 秩序 智慧 中介 中心 中旬 钟 重量 竹子 主人 主席 专家 装饰 状况 状态 姿势 资格 资金 资料 资源 字幕 宗教 总裁 总理 总统 祖国 祖先 罪犯 作品 作文
+5|형용사|棒 薄 宝贵 悲观 必要 不安 不耐烦 惭愧 沉默 诚恳 吃亏 充分 抽象 丑 臭 出色 初级 次要 匆忙 大方 大型 单纯 单调 淡 倒霉 地道 调皮 独立 独特 多余 恶劣 发达 繁荣 非 愤怒 疯狂 高档 高速 个别 公平 古典 古老 固定 乖 光滑 光荣 广大 广泛 过分 哈 豪华 好奇 合法 合理 糊涂 慌张 灰心 基本 激烈 寂寞 尖锐 坚强 艰巨 艰苦 狡猾 结实 紧 紧急 谨慎 巨大 具体 均匀 开心 可靠 可怕 刻苦 客观 恐怖 烂 乐观 了不起 良好 临时 灵活 落后 矛盾 苗条 民主 明确 明显 模糊 陌生 难看 嫩 能干 浓 偶然 疲劳 片面 平 平常 平等 平衡 平静 平均 朴素 谦虚 浅 强烈 巧妙 亲爱 亲切 勤奋 勤劳 青 清淡 热烈 热心 日常 荣幸 弱 傻 善良 深刻 神秘 生动 时髦 实用 舒适 熟练 碎 坦率 特殊 天真 痛苦 痛快 透明 突出 歪 完美 完整 唯一 伟大 委屈 温暖 温柔 稳定 鲜艳 显然 相似 小气 幸运 雄伟 虚心 严肃 痒 业余 一致 遗憾 意外 银 英俊 拥挤 优美 悠久 犹豫 有利 糟糕 长途 真实 整个 重 周到 主观 紫 自豪 自觉 自私 自由 最初
+5|대명사|彼此 各自 某 其余 如何
+5|부사|必然 毕竟 便 不必 不断 不见得 不免 曾经 彻底 从此 单独 的确 凡是 反而 反复 反正 仿佛 分别 纷纷 赶紧 赶快 干脆 格外 根本 更加 怪不得 何必 急忙 坚决 简直 尽力 尽量 居然 绝对 老实 立即 立刻 连忙 陆续 密切 难怪 宁可 迫切 悄悄 亲自 全面 始终 似乎 事先 随时 特意 通常 未必 无奈 瞎 相当 相对 斜 幸亏 迅速 一旦 依然 再三 则 正 直 至今 逐步 专心 自动 总共 总算
+5|접속사|不然 除非 此外 从而 何况 假如 接着 哪怕 同时 万一 要不 要是 以及 因而 与其 总之
+5|양사|册 堆 吨 方 幅 根 届 卷 颗 类 厘米 立方 粒 批 匹 片 平方 圈 套 项 一辈子 一路 支
+5|개사|朝 趁 除 对于 凭 针对 至于 自从 作为
+5|조사|似的 所
+5|수사|丝毫 无数 乙
+6|조사|呵 而已 啦 嘛 哇
+6|기타|哎哟 拔苗助长 臂 波涛汹涌 不可思议 不择手段 橙 锤 丛 当务之急 得天独厚 丢三落四 断断续续 繁体字 飞禽走兽 风土人情 俯仰 罐 归根到底 嗨 捍卫 嘿 哼 后顾之忧 画蛇添足 简体字 津津有味 锦绣前程 举世瞩目 聚精会神 理所当然 理直气壮 力所能及 啰唆 莫名其妙 墨水儿 嗯 纳闷儿 纽扣儿 哦 畔 迫不及待 岂有此理 迄今为止 恰到好处 千方百计 轻而易举 犬 热泪盈眶 梢 哨 深情厚谊 师范 耸 算了 摊儿 天伦之乐 统筹兼顾 丸 玩意儿 无微不至 溪 喜闻乐见 霞 显著 想方设法 巷 小心翼翼 屑 心眼儿 兴高采烈 兴致勃勃 悬崖峭壁 压制 咬牙切齿 翼 有条不紊 元宵节 渣 斩钉截铁 招投标 著作 争先恐后 致力于
+6|동사|挨 爱不释手 爱戴 安居乐业 安置 按摩 暗示 熬 扒 把关 巴不得 巴结 罢工 掰 摆脱 败坏 拜访 拜年 拜托 颁布 颁发 半途而废 伴随 扮演 绑架 包庇 包围 饱和 饱经沧桑 保管 保密 保卫 保养 保障 保重 报仇 报答 报到 报复 报销 抱怨 暴露 爆发 爆炸 背叛 背诵 奔波 崩溃 甭 迸发 蹦 逼迫 比方 编织 鞭策 贬低 变迁 变质 便于 遍布 辨认 辩护 辩解 飙升 表决 表态 表彰 憋 濒临 并存 并非 并列 拨打 剥削 播放 播种 博大精深 搏斗 补偿 补救 哺乳 捕捉 不敢当 不顾 不堪 不惜 不相上下 不屑一顾 不言而喻 不止 布置 部署 裁员 采购 采集 采纳 参照 残留 操劳 操练 操纵 操作 测量 策划 层出不穷 查获 岔 搀 缠绕 阐述 颤抖 尝试 偿还 畅销 倡导 敞开 超越 朝气蓬勃 嘲笑 撤退 撤销 沉淀 沉思 陈列 陈述 称心如意 成交 呈现 承办 承包 承诺 惩罚 澄清 吃苦 充当 充实 冲击 冲突 崇拜 崇敬 抽空 筹备 踌躇 出卖 出身 出神 出洋相 储备 储存 储蓄 处置 触犯 川流不息 穿越 传达 传授 喘气 创立 创新 创业 创作 吹牛 吹捧 垂直 伺候 刺 从容不迫 凑合 窜 摧残 搓 磋商 搭 搭配 达成 答辩 答复 打包 打官司 打击 打架 打量 打猎 打仗 大不了 逮捕 代理 带领 怠慢 担保 诞生 当心 当选 导航 捣乱 倒闭 盗窃 得不偿失 得罪 登陆 登录 蹬 瞪 敌视 抵达 抵抗 抵制 递增 颠簸 颠倒 点缀 垫 惦记 奠定 叼 吊 调动 调和 调剂 调节 调解 跌 叮嘱 盯 东张西望 动身 动手 动员 冻结 兜 斗争 督促 堵塞 赌博 杜绝 端 端正 断定 断绝 堆积 对付 对抗 对立 对应 对照 兑换 兑现 多元化 哆嗦 堕落 恶化 掠夺 遏制 发布 发财 发呆 发动 发火 发觉 发射 发誓 发行 发炎 发扬 发育 繁殖 反驳 反感 反抗 反馈 反射 反思 反问 泛滥 贩卖 防守 防御 防止 防治 放大 放射 放手 飞翔 飞跃 诽谤 废除 沸腾 分辨 分红 分解 分裂 分泌 分散 分手 吩咐 粉碎 丰收 封闭 封锁 逢 奉献 否决 敷衍 服气 辐射 抚养 辅助 腐烂 腐蚀 附和 附属 复活 复兴 赋予 腹泻 覆盖 改良 盖章 甘心 感慨 感染 干扰 干涉 干预 高考 告辞 告诫 割 搁 歌颂 隔离 各抒己见 给予 根深蒂固 跟随 跟踪 更新 更正 公认 攻击 攻克 供不应求 供给 巩固 共计 共鸣 勾结 构思 孤立 辜负 鼓动 关照 观光 管辖 贯彻 灌溉 归还 归纳 规范 跪 过度 过渡 过奖 过滤 过问 还原 寒暄 航行 毫无 号召 耗费 合并 合成 合乎 合伙 和解 轰动 哄 烘 吼 呼啸 呼吁 忽略 化验 化妆 划分 怀孕 缓和 恍然大悟 挥霍 回报 回避 回顾 回收 悔恨 毁灭 汇报 会晤 贿赂 昏迷 混合 混淆 讥笑 激发 激励 急功近利 急于求成 嫉妒 计较 记载 忌讳 继承 继往开来 寄托 加工 加剧 夹杂 家喻户晓 假设 兼职 监督 监视 拣 剪彩 检讨 检验 简化 见多识广 见义勇为 溅 践踏 鉴别 鉴定 奖励 降临 交叉 交代 交涉 交往 搅拌 缴纳 较量 揭发 揭露 结算 截至 竭尽全力 解除 解雇 解剖 解散 解体 戒备 借鉴 借助 进攻 进化 进展 晋升 浸泡 经商 惊动 兢兢业业 精打细算 精简 精通 精益求精 警告 警惕 竞赛 竞选 敬礼 纠正 就业 就职 居住 拘留 鞠躬 局限 咀嚼 举世闻名 举足轻重 据悉 觉醒 开采 开除 开阔 开辟 开拓 开展 刊登 勘探 看待 看望 扛 考察 考核 考验 靠拢 磕 渴望 刻不容缓 啃 空前绝后 恐吓 枯竭 苦尽甘来 挎 跨 款待 旷课 亏待 亏损 捆绑 扩充 扩散 扩张 朗读 捞 唠叨 乐意 冷却 愣 理睬 力图 力争 立足 例外 连锁 联欢 联络 联想 谅解 晾 列举 临床 淋 领会 领悟 领先 溜 流浪 流露 流通 留恋 留念 留神 笼罩 垄断 搂 履行 率领 论证 络绎不绝 落成 落实 麻醉 埋伏 埋没 埋怨 埋葬 迈 蔓延 冒充 没辙 萌芽 蒙 眯 弥补 弥漫 迷惑 迷失 迷信 密封 免得 免疫 勉励 描绘 灭亡 蔑视 名副其实 命名 摸索 摩擦 磨合 抹杀 谋求 目睹 沐浴 难免 难能可贵 拟定 捏 拧 凝固 凝聚 凝视 扭转 虐待 挪 殴打 呕吐 趴 徘徊 排斥 排除 排放 派遣 攀登 盘旋 判决 抛弃 培训 培育 配备 烹饪 捧 批发 批判 劈 譬如 飘扬 漂浮 拼搏 品尝 平行 评估 迫害 破例 泼 扑 普及 铺 曝光 期望 欺负 欺骗 齐心协力 歧视 启程 启示 起草 起伏 起哄 起义 掐 洽谈 迁就 迁徙 牵扯 牵制 签订 签署 潜水 潜移默化 谴责 强迫 强制 抢劫 抢救 翘 锲而不舍 侵犯 钦佩 倾听 倾斜 清除 清理 请教 请示 区分 驱逐 屈服 取缔 全力以赴 权衡 缺席 瘸 确保 确立 确信 染 让步 饶恕 扰乱 惹祸 忍耐 忍受 认定 认可 任命 任重道远 日新月异 容纳 容忍 溶解 揉 撒谎 散布 散发 丧失 筛选 闪烁 擅长 伤脑筋 上任 上瘾 捎 设立 设想 设置 涉及 摄取 申报 呻吟 审查 审理 审判 渗透 生存 生效 生锈 生育 盛 盛产 盛开 盛行 失误 失踪 施加 施展 实施 实事求是 示范 示威 示意 试图 试验 适宜 逝世 释放 识别 拾 收藏 收缩 守护 受罪 授予 疏忽 束缚 树立 竖 耍 衰退 涮 思念 思索 死亡 饲养 肆无忌惮 搜索 苏醒 塑造 诉讼 算数 损坏 索赔 塌 贪污 瘫痪 坦白 叹气 探测 探索 探讨 探望 掏 滔滔不绝 淘汰 讨价还价 提拔 提炼 提示 体谅 舔 挑拨 挑剔 挑衅 跳跃 停顿 停泊 停滞 统计 投机 投降 投票 投掷 突破 涂抹 团结 团圆 推测 推翻 推理 推论 推销 吞咽 托运 拖延 脱离 妥协 挖掘 瓦解 歪曲 完毕 玩弄 挽回 挽救 妄想 微不足道 违背 维持 维修 伪造 为难 为期 为首 位于 畏惧 慰问 问世 污蔑 诬陷 无动于衷 无精打采 无可奉告 无可奈何 无理取闹 无能为力 无穷无尽 无忧无虑 侮辱 物美价廉 误解 务实 吸取 牺牲 熄灭 袭击 下属 掀起 衔接 嫌 陷害 陷入 相差 相等 相辅相成 相应 镶嵌 响应 向往 消除 消毒 消耗 销毁 协商 协助 携带 写作 泄露 泄气 谢绝 心疼 欣欣向荣 新陈代谢 信赖 信仰 休养 修复 修建 修理 绣 许可 酗酒 宣誓 宣扬 悬挂 旋转 选拔 削弱 雪上加霜 熏陶 寻觅 巡逻 循环 循序渐进 压迫 压缩 压抑 压榨 淹没 延期 延伸 延续 严禁 掩盖 掩护 掩饰 演变 演讲 演习 演绎 演奏 厌恶 验收 验证 摇摆 摇晃 遥控 要命 一帆风顺 一举两得 一目了然 一如既往 一丝不苟 依靠 依赖 依托 遗传 遗留 遗失 疑惑 抑制 意料 意味着 引导 引用 隐瞒 印刷 应酬 应邀 盈利 拥护 拥有 勇于 涌现 优胜劣汰 优先 犹如 诱惑 与日俱增 予以 预料 预期 预言 冤枉 约束 孕育 运算 运行 酝酿 熨 蕴藏 砸 栽培 宰 再接再厉 在乎 在意 攒 赞叹 赞同 赞扬 赞助 遭受 遭殃 糟蹋 造反 责怪 增添 赠送 扎 眨 诈骗 沾光 瞻仰 展示 展望 展现 占据 占领 占有 战斗 招收 照料 照耀 照应 遮挡 折 折磨 折腾 着迷 着手 着想 着重 斟酌 振奋 振兴 镇压 震惊 争夺 争议 征服 征收 挣扎 蒸发 整顿 证实 支撑 支配 支援 知足常乐 直播 值班 指定 指望 指责 制裁 制订 制约 制止 治理 致辞 致使 滞留 中断 中立 终止 众所周知 重叠 周转 主办 主管 拄 注射 注视 注重 驻扎 铸造 拽 转达 转让 转移 转折 装卸 追悼 追究 资助 滋长 自力更生 自主 纵横 走漏 走私 揍 租赁 阻碍 阻拦 阻挠 钻研 遵循 琢磨 作弊 作废 做东 做主
+6|명사|癌症 案件 案例 凹凸 奥秘 疤 把手 把戏 百分点 斑纹 版本 伴侣 榜样 包袱 包装 保姆 报酬 报社 抱负 暴力 北极 贝壳 备份 备忘录 被告 奔驰 本能 本钱 本事 鼻涕 比喻 比重 弊病 弊端 碧玉 边疆 边界 边境 边缘 贬义 变故 便条 辫子 标本 标记 标题 别墅 冰雹 波浪 伯母 博览会 补贴 布告 布局 步伐 部位 才干 财富 财务 财政 裁缝 裁判 彩票 参谋 仓库 舱 草案 侧面 策略 层次 差距 柴油 产业 场合 场面 场所 倡议 钞票 潮流 称号 成本 成效 成员 城堡 乘务员 秤 池塘 赤道 赤字 出路 出息 处分 处境 畜牧 传单 传记 船舶 床单 词汇 雌雄 次品 次序 挫折 搭档 大臣 大厦 大意 歹徒 代价 诞辰 弹性 淡季 淡水 蛋白质 当初 当前 当事人 党 档案 档次 导弹 导向 岛屿 稻谷 地步 地势 地质 灯笼 等级 堤坝 典礼 典型 电源 雕刻 雕塑 调料 定义 东道主 董事长 动机 动静 动力 动脉 动态 洞穴 都市 毒品 端午节 队伍 对策 对联 恩怨 耳环 二氧化碳 法人 反面 范畴 方位 方言 方针 防疫 纺织 匪徒 废墟 分寸 分量 分歧 坟墓 粉末 粉色 风暴 风度 风光 风气 风味 俘虏 符号 幅度 福利 福气 负担 附件 副作用 夫妇 夫人 干劲 杠杆 纲领 岗位 港口 港湾 高潮 高峰 稿件 疙瘩 格局 格式 隔阂 个体 根源 跟前 耕地 工夫 工艺品 公安局 公告 公关 公民 公婆 公式 公务 公证 功课 功劳 功效 宫殿 共和国 钩子 古董 股东 股份 骨干 故乡 故障 顾虑 顾问 拐杖 官方 惯例 光芒 规格 规划 规章 轨道 贵族 棍棒 国防 国务院 过失 海拔 海滨 含义 航空 航天 痕迹 红包 宏观 洪水 喉咙 后代 后勤 湖泊 互联网 花瓣 华侨 化肥 化石 话筒 环节 患者 黄昏 浑身 活力 火箭 火焰 火药 货币 饥饿 机构 机关 机密 机械 机遇 迹象 基地 基金 基因 激情 吉祥 级别 极端 极限 疾病 集团 籍贯 记性 纪要 技能 技巧 季度 季军 佳肴 家常 家伙 家属 间谍 间隔 监狱 见解 见闻 舰艇 将军 奖赏 桨 交易 焦点 角落 教养 阶层 节奏 结晶 结局 界限 金融 劲头 经费 经纬 茎 精华 井 颈椎 境界 镜头 纠纷 酒精 救济 局部 局面 局势 举动 剧本 决策 觉悟 军队 卡通 开水 开支 刊物 考古 科目 颗粒 客户 课题 坑 空白 空隙 空想 孔 口气 口腔 口头 口音 款式 框架 筐 昆虫 喇叭 来历 来源 栏目 牢骚 乐谱 乐趣 雷达 黎明 礼节 里程碑 理智 历代 立场 立交桥 利害 利率 联盟 良心 灵感 灵魂 凌晨 领事馆 领土 领袖 流氓 聋哑 炉灶 轮船 轮廓 轮胎 论坛 螺丝钉 码头 脉搏 漫画 媒介 媒体 门诊 梦想 密度 面貌 面子 民间 名次 名额 名誉 模范 模式 模型 模样 膜 魔鬼 魔术 母语 目光 内涵 内幕 能量 年度 农历 奴隶 欧洲 派别 泡沫 配偶 盆地 皮革 屁股 偏差 偏见 片断 频率 品德 品行 品质 平面 平原 评论 屏障 坡 魄力 瀑布 期限 旗袍 旗帜 乞丐 启事 起源 气概 气功 气魄 气色 气势 气味 气象 气压 器材 器官 前景 前提 潜力 桥梁 氢 倾向 清晨 情报 情节 情理 情形 请柬 请帖 丘陵 区域 曲子 渠道 趣味 圈套 全局 权威 权益 拳头 缺口 缺陷 群众 人道 人格 人间 人士 人性 人质 容貌 容器 弱点 腮 三角 散文 嫂子 色彩 刹车 刹那 山脉 商标 上级 上进心 上游 社区 绅士 神情 神色 神态 神仙 审美 生机 生理 生态 生物 声明 声势 声誉 牲畜 省会 胜负 盛情 尸体 石油 时差 时光 时机 时事 时装 实力 实质 使命 世代 世界观 事故 事迹 事件 事态 事务 事项 事业 势力 视力 视线 视野 是非 收益 收音机 手法 手势 手艺 书法 书籍 书记 数额 数目 双胞胎 水利 水龙头 水泥 司法 司令 思维 思绪 四肢 俗话 素食 素质 岁月 隧道 台风 太空 泰斗 糖葫芦 陶瓷 特色 特长 提议 题材 体系 天才 天然气 天堂 天文 田径 条款 条理 条约 亭子 通货 通用 同胞 同志 铜矿 童话 图案 徒弟 途径 土壤 团体 椭圆 唾沫 娃娃 外表 外界 外行 网络 往常 往事 危机 威力 威望 威信 微观 维生素 委员 卫星 胃口 温带 文凭 文物 文献 文艺 窝 无赖 武侠 武装 舞蹈 物资 误差 夕阳 昔日 膝盖 习俗 媳妇 细胞 细菌 峡谷 夏令营 先前 纤维 闲话 弦 嫌疑 现场 现状 线索 宪法 馅儿 乡镇 向导 肖像 效益 协会 协议 心得 心灵 心态 心血 新郎 新娘 薪水 信念 信誉 行列 行政 形态 性命 性能 性情 凶手 胸怀 胸膛 羞耻 嗅觉 须知 需求 序言 悬念 旋律 选手 学历 学说 学位 血压 压岁钱 押金 亚军 烟花 言论 岩石 沿海 眼光 眼色 眼神 眼下 氧气 样品 谣言 摇滚 要点 要素 野心 衣裳 依据 仪器 仪式 遗产 以往 意识 意图 意向 意志 毅力 阴谋 音响 引擎 饮食 隐患 隐私 婴儿 荧屏 用户 油漆 渔民 舆论 羽绒服 预赛 预算 预兆 欲望 寓言 元首 元素 园林 原告 原理 源泉 岳父 杂技 杂交 灾难 遭遇 造型 噪音 贼 摘要 债券 战略 战术 战役 章程 长辈 帐篷 障碍 沼泽 侦探 珍珠 真相 阵地 阵容 争端 正负 正气 正义 正月 证书 政权 症状 支出 支流 支柱 知觉 脂肪 职能 职位 职务 殖民地 指标 指甲 指令 指南针 指示 志气 制服 治安 智力 智能 智商 中央 终点 终年 终身 肿瘤 种子 种族 重心 重阳节 州 舟 周边 周期 周折 粥 昼夜 皱纹 主导 主流 主权 主题 住宅 助理 助手 注释 专科 专利 专题 专长 砖瓦 装备 准则 姿态 资本 资产 滋味 字母 子弹 宗旨 棕色 踪迹 总和 走廊 组 祖父 钻石 嘴唇 尊严 作风 作息 座右铭
+6|형용사|暧昧 安宁 安详 昂贵 霸道 薄弱 保守 卑鄙 悲哀 悲惨 被动 笨拙 闭塞 扁 便利 辩证 别扭 别致 不得已 不像话 残酷 残忍 灿烂 仓促 苍白 嘈杂 草率 诧异 馋 昌盛 猖狂 常务 畅通 超级 潮湿 沉闷 沉着 沉重 陈旧 诚挚 吃力 迟缓 迟疑 持久 充沛 充足 冲动 崇高 稠密 丑恶 纯洁 慈祥 粗鲁 脆弱 胆怯 得力 丢人 动荡 陡峭 独裁 短促 对称 额外 恶心 繁华 繁忙 反常 反动 非法 肥沃 分明 丰满 丰盛 风趣 封建 锋利 腐败 腐朽 副 富裕 尴尬 干旱 高超 高明 高尚 高涨 公道 公正 恭敬 孤独 古怪 固有 固执 光彩 光辉 广阔 果断 过瘾 含糊 罕见 豪迈 好客 合身 合算 和蔼 和睦 和气 和谐 狠心 宏伟 候选 华丽 欢乐 荒凉 荒谬 荒唐 辉煌 混乱 混浊 机动 机灵 机智 急切 急躁 寂静 尖端 坚定 坚固 坚韧 坚实 坚硬 间接 艰难 简陋 健全 僵硬 娇气 焦急 杰出 紧密 紧迫 近视 惊奇 惊讶 精密 精确 精致 拘束 沮丧 剧烈 绝望 开朗 开明 慷慨 可恶 可观 可口 可笑 可行 恳切 空洞 空虚 恐惧 枯燥 快活 宽敞 懒惰 狼狈 牢固 类似 冷淡 冷酷 立体 连年 廉洁 辽阔 吝啬 灵敏 零星 伶俐 隆重 麻痹 麻木 慢性 漫长 忙碌 盲目 茫茫 茫然 茂盛 美观 美满 美妙 猛烈 迷人 渺小 民用 敏感 敏捷 敏锐 拿手 耐用 难得 难堪 恼火 内在 浓厚 庞大 配套 疲惫 疲倦 偏僻 贫乏 贫困 频繁 平凡 平坦 朴实 凄凉 齐全 奇妙 恰当 谦逊 切实 亲热 勤俭 勤恳 清澈 清洁 清晰 清醒 清真 晴朗 曲折 确切 热门 人工 人为 仁慈 任性 融洽 柔和 奢侈 深奥 深沉 神奇 神气 神圣 慎重 生疏 十足 实惠 首要 书面 舒畅 衰老 爽快 斯文 踏实 贪婪 淘气 特定 体面 挺拔 通俗 秃 妥当 外向 完备 顽固 顽强 惋惜 威风 温和 文雅 乌黑 无比 无耻 无知 喜悦 细致 狭隘 狭窄 先进 鲜明 贤惠 现成 响亮 消防 消极 辛勤 欣慰 新颖 腥 刑事 兴隆 兴旺 性感 凶恶 雄厚 虚假 虚荣 虚伪 严寒 严峻 严厉 严密 炎热 遥远 耀眼 野蛮 一流 依旧 异常 隐蔽 隐约 英明 英勇 庸俗 永恒 用功 优异 优越 忧郁 油腻 幼稚 愚蠢 愚昧 原始 圆满 扎实 崭新 珍贵 珍稀 真挚 镇定 镇静 争气 正当 正规 正经 忠诚 忠实 周密 庄严 庄重 壮观 壮丽 卓越 资深 自卑 自满
+6|양사|磅 串 幢 栋 番 毫米 枚 摄氏度 束 艘 系列 枝 周年 株
+6|대명사|本人 本身 大伙儿 人家 啥 咋 诸位
+6|개사|本着 鉴于 连同
+6|부사|必定 不妨 不禁 不愧 不料 不时 不由得 常年 成天 成心 初步 纯粹 大肆 大体 大致 当场 当面 定期 顿时 略微 反倒 公然 姑且 过于 恨不得 胡乱 慌忙 活该 或许 及早 即将 急剧 简要 将近 皆 接连 尽快 近来 精心 就近 历来 屡次 勉强 明明 默默 宁肯 宁愿 偏偏 拼命 颇 起初 起码 恰巧 亲身 任意 仍旧 日益 擅自 时常 时而 势必 私自 随即 随身 随手 随意 索性 天生 统统 妥善 万分 唯独 未免 无偿 无从 无非 勿 务必 向来 幸好 一度 一贯 一律 一向 一再 依次 以便 亦 毅然 迎面 踊跃 预先 愈 原先 暂且 照样 郑重 终究 衷心 逐年 专程 壮烈 自发 足以
+6|접속사|反之 固然 即便 假使 进而 况且 倘若 要不然 以免 以至 以致 总而言之
+6|수사|片刻 若干 数 左右`;
+const HSKINFO={};HSK_RAW.split('\n').forEach(l=>{const [lv,pos,ws]=l.split('|');ws.split(' ').forEach(w=>{if(w)HSKINFO[w]={hsk:lv+'급',pos}})});
+function fixMeta(t,o){const h=HSKINFO[t];return h?{...o,pos:h.pos,hsk:h.hsk}:{...o,hsk:'미분류'}}
+function rubyHtml(cn,py){const ch=[...cn],sy=(py||'').trim().split(/\s+/).filter(Boolean);
+ if(sy.length===ch.length)return ch.map((c,i)=>`<ruby>${esc(c)}<rt>${esc(sy[i])}</rt></ruby>`).join('');
+ return `<ruby>${esc(cn)}<rt>${esc(py||'')}</rt></ruby>`}
+function setCn(id,w,btn){const el=$(id);el.classList.toggle('hidepy',pyMode==='hide');if(btn)$(btn).textContent=pyMode==='hide'?'병음 보기':'병음 숨기기';el.innerHTML=rubyHtml(w.cn,w.py)}
+
+/* ===== HSK 예문: Tatoeba 문장 + 한국어 해석은 Claude가 직접 번역 ===== */
+const SENT_RAW=`你不听他的那就错了。|네가 그의 말을 듣지 않으면 틀린 거야.
+一、二、三、四、五、六、七、八、九、十。|일, 이, 삼, 사, 오, 육, 칠, 팔, 구, 십.
+她在中国怎么和人说话？|그녀는 중국에서 사람들과 어떻게 이야기했어요?
+这是篇写得很好的文章。|이것은 아주 잘 쓴 글입니다.
+有什么东西进到眼睛里去了。|눈에 뭔가 들어갔어요.
+您想再来点茶吗？|차 좀 더 드시겠어요?
+这只猫比我更喜欢坐在椅子上。|이 고양이는 나보다 의자에 앉는 걸 더 좋아해요.
+我们谁也没看见。|우리 중 아무도 보지 못했어요.
+不知道明天天气会怎么样呢？|내일 날씨가 어떨지 모르겠네요.
+我从昨天开始一直忙着。|나는 어제부터 계속 바빴어요.
+妈妈给我做了件新衣服。|엄마가 나에게 새 옷을 만들어 주셨어요.
+他喝太多啤酒。|그는 맥주를 너무 많이 마셨어요.
+她把大部分钱都用在买裙子上了。|그녀는 돈 대부분을 치마를 사는 데 썼어요.
+问他下一班飞机什么时候开。|그에게 다음 비행기가 언제 출발하는지 물어보세요.
+上午打电话比较贵吧？|오전에 전화하는 게 더 비싸죠?
+你今天早上喂过狗了吗？|너 오늘 아침에 개한테 밥 줬어?
+我们学校离公园非常近。|우리 학교는 공원에서 아주 가까워요.
+爱与被爱是最幸福的事情。|사랑하고 사랑받는 것이 가장 행복한 일이에요.
+她为自己的儿子成为医生而自豪。|그녀는 아들이 의사가 된 것을 자랑스러워해요.
+跟你一起吃午饭会让我高兴。|너와 함께 점심을 먹으면 기분이 좋아져요.
+我现在住在叔叔家.|나는 지금 삼촌 집에 살고 있어요.
+我整个晚上觉得又冷又不舒服。|나는 밤새도록 춥고 몸이 불편했어요.
+我正在读一本关于动物的书。|나는 동물에 관한 책을 읽고 있어요.
+你本可以回答那问题。|너는 그 질문에 대답할 수 있었을 텐데.
+老师叫我站起来。|선생님이 나에게 일어나라고 하셨어요.
+还剩多少个三明治？|샌드위치가 몇 개 남았어요?
+商店卖水果和蔬菜。|가게에서 과일과 채소를 팔아요.
+我鼓励学生们更努力地学习。|나는 학생들이 더 열심히 공부하도록 격려해요.
+所以才找大家商量，想个办法呀！|그래서 모두에게 의논하러 온 거예요. 방법을 생각해 봐요!
+我不可能在一小时内就完成工作。|나는 한 시간 안에 일을 끝낼 수 없어요.
+我坐出租车火车站|나는 택시를 타고 기차역에 가요.
+我们以后往哪走？|우리 앞으로 어디로 가죠?
+别这么快，年轻朋友。|그렇게 서두르지 마, 젊은 친구.
+我们是先结婚呢，还是先生孩子？|우리 결혼을 먼저 할까요, 아이를 먼저 가질까요?
+没关系，送你到电梯口。|괜찮아요, 엘리베이터 입구까지 바래다줄게요.
+颜色深了些。|색이 조금 더 짙어졌어요.
+小冰箱很乱。|작은 냉장고가 어질러져 있어요.
+去年的今天是星期几?|작년 오늘은 무슨 요일이었어요?
+杯子里的水干净吗？|컵 안의 물은 깨끗한가요?
+最好的减肥方法就是少吃多运动。|가장 좋은 다이어트 방법은 적게 먹고 많이 운동하는 거예요.
+她姐姐比我哥哥大。|그녀의 언니는 우리 오빠보다 나이가 많아요.
+我经常忘记别人的名字。|나는 다른 사람의 이름을 자주 잊어버려요.
+比赛因为下雨取消了。|경기는 비 때문에 취소되었어요.
+在北京乘地铁很便宜。|베이징에서 지하철을 타면 아주 싸요.
+我想要两公斤苹果。|나는 사과 2킬로그램을 사고 싶어요.
+她下午会洗自行车。|그녀는 오후에 자전거를 닦을 거예요.
+这张照片真漂亮！|이 사진 정말 예뻐요!
+他连再见也没说就离开了房间。|그는 작별 인사도 없이 방을 나갔어요.
+每一个字的意思都是独特的。|글자 하나하나의 뜻이 모두 독특해요.
+谢谢你为我画鸟。|나를 위해 새를 그려 줘서 고마워요.
+你应该带护照去银行。|너는 여권을 가지고 은행에 가야 해요.
+她穿得像一个演员一样。|그녀는 배우처럼 입었어요.
+我的电视已经坏了。|내 텔레비전이 이미 고장 났어요.
+你如果需要帮助，就告诉我。|도움이 필요하면 나에게 말하세요.
+我必须回办公室。|나는 사무실로 돌아가야 해요.
+这个月热吗？|이번 달은 더운가요?
+他把他的女儿介绍给我认识。|그는 자기 딸을 나에게 소개해 주었어요.
+他虽然穷，但生活却过得很快乐。|그는 가난하지만 즐겁게 살고 있어요.
+狮子突然向训练员扑了过去。|사자가 갑자기 조련사에게 달려들었어요.
+这幢楼以前是医院。|이 건물은 예전에 병원이었어요.
+那音乐声音十分响。|그 음악 소리는 아주 커요.
+经理打算改良公司的结构。|경영자는 회사의 구조를 개선하려고 해요.
+我父亲对古代历史有兴趣。|우리 아버지는 고대사에 관심이 있으세요.
+效果让我爸爸满意。|결과가 우리 아버지를 만족시켰어요.
+我再拿块毛巾过来。|수건을 하나 더 가져다 드릴게요.
+她戴着黑帽子。|그녀는 검은 모자를 쓰고 있어요.
+许多国家的代表出席了会议。|많은 나라의 대표가 회의에 참석했어요.
+首先，关闭手机，保持安静。|먼저 휴대전화를 끄고 조용히 하세요.
+我认为考试破坏教育。|나는 시험이 교육을 망친다고 생각해요.
+他把铅笔放桌子上了。|그는 연필을 탁자 위에 놓았어요.
+牛奶使我们身体强健。|우유는 우리 몸을 튼튼하게 해 줘요.
+他又高又胖，还总是很忙。|그는 키도 크고 뚱뚱하며 늘 바빠요.
+当你饿的时候，任何东西都好吃。|배고플 때는 뭐든지 맛있어요.
+我把鞋脱了，并丢出窗外。|나는 신발을 벗어서 창밖으로 던졌어요.
+他好像买了台新电脑。|그는 새 컴퓨터를 산 것 같아요.
+大家都玩爱情游戏。|모두 연애 게임을 해요.
+她给花园除了草。|그녀는 정원의 풀을 뽑았어요.
+他特别爱讲笑话。|그는 농담하는 것을 특히 좋아해요.
+游泳锻炼肌肉。|수영은 근육을 단련해 줘요.
+药的味道很苦。|약 맛이 아주 써요.
+我记得寄了信。|편지를 부친 걸로 기억해요.
+我去上汉语课。|나는 중국어 수업을 들으러 가요.
+我有咖啡、茶、水跟新鲜果汁。|나는 커피, 차, 물, 그리고 신선한 주스가 있어요.
+我用旧报纸换卫生纸。|나는 헌 신문으로 휴지를 바꿨어요.
+他累了，但是他继续工作。|그는 피곤했지만 계속 일했어요.
+价格根据需求变化。|가격은 수요에 따라 달라져요.
+一定有解决的办法。|분명히 해결 방법이 있을 거예요.
+在这个社会里，重要的是脸或者钱。|이 사회에서는 중요한 것이 얼굴이나 돈이에요.
+谁都希望世界和平。|누구나 세계 평화를 바라요.
+数学是所有科学的基础。|수학은 모든 과학의 기초예요.
+这个饭馆的菜是清真吗？|이 식당 음식은 할랄인가요?
+请耐心等候检查的结果。|검사 결과를 참을성 있게 기다려 주세요.
+我在本周日上班。|나는 이번 주 일요일에 출근해요.
+自我怀疑是聪明的第一标志。|자기 의심은 똑똑함의 첫 번째 표시예요.
+地球是由海洋和陆地组成的。|지구는 바다와 육지로 이루어져 있어요.
+你们该养成使用字典的习惯。|너희는 사전을 사용하는 습관을 길러야 해요.
+他很喜欢一边洗澡一边唱歌。|그는 샤워하면서 노래하기를 아주 좋아해요.
+日本米市场禁止进口。|일본 쌀 시장은 수입이 금지되어 있어요.
+我要求南西留在家里。|나는 낸시에게 집에 있으라고 요구했어요.
+退到绳子后面。|밧줄 뒤로 물러서세요.
+他们互相帮忙写作业。|그들은 서로 숙제를 도와줘요.
+其实马上开始会是个好主意。|사실 바로 시작하는 것이 좋은 생각일 거예요.
+诚实是他成功的主要原因。|정직함이 그가 성공한 주된 이유예요.
+他笨到不明白其中的危险。|그는 어리석어서 그 속의 위험을 이해하지 못했어요.
+你怎么敢笑我？|네가 어떻게 감히 나를 비웃니?
+狗坐在碗旁边。|개가 그릇 옆에 앉아 있어요.
+天空是多么地蓝啊！|하늘이 얼마나 파란지!
+我答应了弟弟教他做功课。|나는 동생에게 숙제를 가르쳐 주기로 약속했어요.
+生命不长，它是宽的！|인생은 길지 않지만, 넓어요!
+中国的次文化还没有形成规模。|중국의 서브컬처는 아직 규모를 이루지 못했어요.
+医生坚持病人获得充分的休息。|의사는 환자가 충분히 쉬어야 한다고 고집했어요.
+她正在照顾她生病的母亲。|그녀는 아픈 어머니를 돌보고 있어요.
+这条路很差。|이 길은 상태가 아주 나빠요.
+这地方交通不方便。|이곳은 교통이 불편해요.
+那片云是鱼的形状。|저 구름은 물고기 모양이에요.
+欢迎乘坐此次航班。|이 항공편에 탑승하신 것을 환영합니다.
+我妹妹经常哭。|내 여동생은 자주 울어요.
+对不起，附近有厕所吗？|실례지만, 근처에 화장실이 있나요?
+起床了，太阳晒屁股了。|일어나, 해가 벌써 중천이야.
+小明同学管理能力很强。|샤오밍 학생은 관리 능력이 아주 뛰어나요.
+我们担心着爷爷和奶奶。|우리는 할아버지와 할머니를 걱정하고 있어요.
+干燥的叶子很容易燃烧。|마른 잎은 아주 쉽게 타요.
+把米饭和鸡蛋及酱油混一下。|쌀밥, 달걀, 간장을 한 번 섞어 주세요.
+我的爱好不但广泛而且有用。|내 취미는 폭넓고 유용해요.
+酒店离机场远不远？|호텔은 공항에서 먼가요, 멀지 않나요?
+他敲了门。|그는 문을 두드렸어요.
+祝你健康！|건강하세요!
+我讨厌雪。|나는 눈을 싫어해요.
+我们正准备出发。|우리는 막 출발할 준비를 하고 있어요.
+你应该以安全速度驾驶。|너는 안전한 속도로 운전해야 해요.
+图书馆位于城市中心。|도서관은 도시 중심에 있어요.
+穿那么薄，小心感冒。|그렇게 얇게 입으면 감기 조심하세요.
+我只想注意积极方面。|나는 긍정적인 면에만 주목하고 싶어요.
+他总是很尊重妻子的意见。|그는 늘 아내의 의견을 존중해요.
+我父亲很老了，耳朵也听不清楚了。|우리 아버지는 연세가 많아서 귀도 잘 안 들리세요.
+这几乎不值得讨论。|그것은 거의 논의할 가치가 없어요.
+周末我在超市打工。|주말에 나는 슈퍼마켓에서 아르바이트를 해요.
+一些抽象艺术是很难理解的。|어떤 추상 예술은 이해하기 어려워요.
+在法国，名放在姓前面。|프랑스에서는 이름이 성 앞에 와요.
+送这束花的人可能是佐藤小姐。|이 꽃다발을 보낸 사람은 사토 씨일 수도 있어요.
+船从桥下通过。|배가 다리 밑을 지나갔어요.
+这条围巾摸起来又软又滑。|이 목도리는 만져 보면 부드럽고 매끄러워요.
+我大概懂了。|대충 이해했어요.
+躺在你右边。|네 오른쪽에 누워 있어요.
+招聘服务员。|종업원을 모집합니다.
+蛇年开始了。|뱀의 해가 시작되었어요.
+可惜你不知道如何跳舞！|네가 춤출 줄 모른다니 아쉬워!
+看来汤姆借了辆自行车。|보아하니 톰이 자전거를 빌린 것 같아요.
+对严格限制经济的批评蜂拥而来。|엄격한 경제 제한에 대한 비판이 쏟아졌어요.
+他年纪够大可以了解它。|그는 그것을 이해할 만큼 나이가 많아요.
+火车将经过元町站。|열차가 곧 모토마치역을 지나갈 거예요.
+我把票弄丢了。|나는 표를 잃어버렸어요.
+我愿意接受建议。|나는 제안을 기꺼이 받아들이겠어요.
+骑摩托车很有趣。|오토바이를 타는 것은 재미있어요.
+他故意踩我的脚。|그는 일부러 내 발을 밟았어요.
+于是我停止阅读。|그래서 나는 읽기를 멈췄어요.
+扔了这个烂香蕉。|이 썩은 바나나를 버려요.
+典礼结束时，新人接了吻。|식이 끝날 때 신랑 신부가 입을 맞췄어요.
+她的手表慢了十分钟。|그녀의 손목시계는 10분 느려요.
+最近他的顾客减少了。|최근 그의 손님이 줄었어요.
+窗户关着。|창문이 닫혀 있어요.
+为了孩子们她放弃了一切。|그녀는 아이들을 위해 모든 것을 포기했어요.
+他选择了律师作为他的终生职业。|그는 변호사를 평생의 직업으로 선택했어요.
+在过敏的季节不断地擤他的鼻子.|알레르기 철에 그는 계속 코를 풀어요.
+咱们吃个西瓜吧！|우리 수박 먹자!
+现在才中午。|이제 막 정오예요.
+很奇怪肯竟然没有同意我们。|켄이 우리에게 동의하지 않았다니 정말 이상해요.
+他跑步又赢了。|그는 달리기에서 또 이겼어요.
+数量不如质量。|양은 질만 못해요.
+她的头发很短。|그녀의 머리카락은 아주 짧아요.
+不必害怕错误。|실수를 두려워할 필요 없어요.
+他终于出现了。|그는 마침내 나타났어요.
+客人们在厨房。|손님들은 부엌에 있어요.
+我丈夫是教授。|내 남편은 교수예요.
+卧室的家具是现代风格。|침실 가구는 현대적인 스타일이에요.
+赶快点，否则要错过公共汽车了。|서둘러요, 안 그러면 버스를 놓치겠어요.
+你最怕遇到哪种动物?|너는 어떤 동물을 만나는 것이 가장 무섭니?
+然后我又更加紧张。|그러고 나서 나는 더욱 긴장됐어요.
+由于暴风雨的关系，飞机没能起飞。|폭풍우 때문에 비행기가 이륙하지 못했어요.
+那街道非常吵。|그 거리는 아주 시끄러워요.
+观众似乎觉得无聊。|관객은 지루해하는 것 같았어요.
+在这间教室里有二十四张椅子。|이 교실에는 의자가 스물네 개 있어요.
+盐可以帮助保存食物避免腐烂。|소금은 음식이 상하지 않게 보존하는 데 도움이 돼요.
+这衬衫脏了。|이 셔츠는 더러워졌어요.
+灯没有亮着。|등이 켜져 있지 않아요.
+与之相反的情况有很多。|그와 반대되는 경우도 많아요.
+那本小说不适合儿童。|그 소설은 어린이에게 적합하지 않아요.
+环境完全对我们有利。|환경이 완전히 우리에게 유리해요.
+收获稻子时举办节日。|벼를 수확할 때 축제를 열어요.
+他用蜂蜜来代替糖。|그는 설탕 대신 꿀을 썼어요.
+我相信那个故事。|나는 그 이야기를 믿어요.
+热情会产生痛苦。|열정은 고통을 낳기도 해요.
+城堡在河的对面。|성은 강 건너편에 있어요.
+重复练习对语言的学习很重要。|반복 연습은 언어 학습에 매우 중요해요.
+我为老师擦黑板。|나는 선생님을 위해 칠판을 닦아요.
+计划受到舆论的压力而被取消了。|계획은 여론의 압력을 받아 취소되었어요.
+哦，我的白裤子！它是新的。|어, 내 흰 바지! 새것이에요.
+他旅行期间，写了旅游日记。|그는 여행하는 동안 여행 일기를 썼어요.
+这个句子在语法上是正确的。|이 문장은 문법적으로 올바릅니다.
+这是棵很高的树。|이것은 아주 높은 나무예요.
+对于自己的工资，我感到挺满足。|나는 내 월급에 꽤 만족해요.
+你支持还是反对战争?|너는 전쟁에 찬성하니, 반대하니?
+我会尽量不打扰你复习。|네가 복습하는 걸 되도록 방해하지 않을게요.
+她为迟到的事请求原谅。|그녀는 지각한 일에 대해 용서를 구했어요.
+不愉快的感觉永远不好。|불쾌한 느낌은 언제나 좋지 않아요.
+秘密的礼物公开的奖励。|비밀 선물, 공개 보상.
+说苗条比说瘦更有礼貌。|날씬하다고 말하는 것이 마르다고 말하는 것보다 더 예의 바르죠.
+我不关心你是否信任我。|네가 나를 믿는지는 신경 쓰지 않아요.
+巴士司机有责任保护乘客的安全。|버스 기사는 승객의 안전을 지킬 책임이 있어요.
+他参加辩论|그는 토론에 참가했어요.
+他利用这个机会提高英语水平。|그는 이 기회를 이용해 영어 실력을 높였어요.
+把蛋糕等分切开更难。|케이크를 똑같이 나눠 자르는 건 더 어려워요.
+人生不是甜的包子。|인생은 달콤한 만두가 아니에요.
+凯利主持新闻部门。|켈리가 뉴스 부서를 맡고 있어요.
+不要拉我的腿！|내 다리를 잡아당기지 마!
+火自然熄灭了。|불이 저절로 꺼졌어요.
+因此他很生气。|그래서 그는 매우 화가 났어요.
+他们尝了面包。|그들은 빵을 맛봤어요.
+当然，试看看。|물론이죠, 한번 해 보세요.
+辛苦您，阿姨。|수고하셨어요, 이모님.
+麻烦给我菜单。|죄송하지만 메뉴판 좀 주세요.
+他越说越兴奋。|그는 말할수록 더 흥분해요.
+她修了我的伞。|그녀는 내 우산을 고쳐 주었어요.
+昨晚月亮满了。|어젯밤에는 달이 가득 찼어요.
+工业发展迅速。|공업이 빠르게 발전했어요.
+池塘上有座桥。|연못 위에 다리가 하나 있어요.
+地图挂在墙上。|지도가 벽에 걸려 있어요.
+我仍然热爱着网球运动。|나는 여전히 테니스를 열렬히 좋아해요.
+我想当体育记者。|나는 스포츠 기자가 되고 싶어요.
+猪与人类的一些特性相同。|돼지는 인간과 몇 가지 특성이 같아요.
+山上无老虎，猴子称大王。|산에 호랑이가 없으면 원숭이가 왕이라고 불린다.`;const MAP_RAW=`爱|77 17
+八|1
+爸爸|63
+杯子|38
+北京|43
+本|23
+不|113 135
+菜|90
+茶|5 82
+吃|19 39
+出租车|30
+打电话|14
+大|40 149
+的|79 169
+点|5 175
+电脑|74
+电视|52
+东西|4 72
+都|75 88
+读|22
+对不起|117
+多|11 39
+多少|25
+儿子|18
+二|1
+饭馆|90
+飞机|13 178
+分钟|158
+高兴|19
+个|25 101
+工作|84 29
+狗|105 15
+汉语|81
+好|3 101
+喝|11
+和|26 2
+很|36 112
+后面|99
+回|54
+会|191 45
+火车站|30
+几|37
+家|20
+叫|24
+今天|37 15
+九|1
+开|13
+看见|7
+块|64
+来|5 189
+老师|24 194
+了|125 35
+冷|21
+里|38 4
+六|1
+妈妈|10
+吗|55 5
+买|74 12
+猫|6
+没|7 47
+没关系|34
+米饭|122
+名字|41
+明天|8
+哪|31 176
+那|179 60
+呢|8 33
+能|178
+你|126 143
+年|145
+女儿|56
+朋友|32
+漂亮|46
+苹果|44
+七|1
+前面|138
+钱|12 87
+请|91
+去|81 50
+热|55
+人|2 139
+认识|56
+日|92
+三|1
+商店|26
+上|81 225
+上午|14
+少|39
+什么|4 13
+十|1
+时候|13 72
+是|173 199
+书|22
+谁|7 88
+水|38 82
+水果|26
+说话|2
+四|1
+他|125 209
+她|65 169
+太|11
+天气|8
+听|0 134
+同学|119
+喂|15
+我|127 142
+我们|7 31
+五|1
+喜欢|96 6
+下|13
+下午|45
+下雨|42
+先生|33
+现在|165 20
+想|5 228
+小|36
+小姐|139
+些|35
+写|100 3
+谢谢|49
+星期|37
+学生|27
+学习|27 193
+学校|16
+一|29 1
+衣服|10
+医生|110 18
+医院|59
+椅子|6 181
+有|225 86
+月|55
+再见|47
+在|143 172
+怎么|104 2
+怎么样|8
+这|183 199
+中国|2 109
+中午|165
+住|20
+桌子|69
+字|48
+昨天|9
+坐|30
+做|10 107
+吧|164 14
+白|196
+帮助|53 182
+报纸|83
+比|40 6
+便宜|43
+别|32
+唱歌|96
+出|73
+穿|131 51
+船|140
+次|109
+从|140 9
+错|0
+大家|75 28
+但是|84
+到|99 34
+得|3 51
+弟弟|107
+第一|93
+懂|142
+房间|47
+非常|179 16
+服务员|144
+高|199 71
+告诉|53
+哥哥|40
+给|220 76
+公共汽车|175
+公斤|44
+公司|61
+贵|14
+还|25 71
+孩子|161 33
+好吃|72
+黑|65
+欢迎|115
+回答|23
+机场|124
+鸡蛋|122
+件|10
+教室|181
+介绍|56
+姐姐|40
+近|16
+进|4
+就|0 53
+觉得|180 21
+咖啡|82
+开始|145 9
+考试|68
+可能|139 29
+可以|23 149
+课|81
+快|32
+快乐|57
+累|84
+离|124 16
+两|44
+路|112
+旅游|197
+卖|26
+慢|158
+忙|9 71
+每|48
+妹妹|116
+门|125
+您|219 5
+牛奶|70
+旁边|105
+跑步|167
+票|151
+妻子|133
+起床|118
+去年|37
+让|63 19
+上班|92
+身体|70
+生病|111
+事情|17
+手表|158
+手机|67
+送|34 139
+所以|28
+它|108 149
+跳舞|146
+玩|75
+晚上|21
+为|49 194
+问|13
+问题|23
+希望|88
+洗|45
+西瓜|164
+向|58
+小时|29
+笑|104
+新|74 10
+姓|138
+休息|110
+雪|127
+颜色|35
+眼睛|4
+药|79
+要|175
+也|7 47
+一起|19
+已经|52
+意思|48
+因为|42
+游泳|78
+右边|143
+鱼|114
+元|150
+远|124
+运动|227 39
+再|5 64
+早上|15
+张|181
+长|108
+丈夫|173
+找|28
+着|160 184
+真|46
+正在|111 22
+知道|146 8
+准备|128
+自行车|45 147
+走|31
+最|17
+阿姨|219
+啊|106
+爱好|123
+安静|67
+把|151 69
+办法|86
+办公室|54
+帮忙|100
+被|17 195
+鼻子|163
+比较|14
+比赛|42
+必须|54
+变化|85
+别人|41
+冰箱|36
+才|165 28
+菜单|220
+参加|209
+草|76
+差|112
+超市|136
+衬衫|183
+城市|130
+迟到|203
+出现|171
+除了|76
+厨房|172
+聪明|93
+打算|61
+带|50
+担心|120
+蛋糕|211
+当然|218
+地|106 27
+地方|113
+地铁|43
+地图|226
+灯|184
+电梯|34
+动物|176 22
+短|169
+锻炼|78
+多么|106
+饿|72
+而且|123
+耳朵|134
+方便|113
+放|69
+分|211
+附近|117
+复习|202
+敢|104
+感冒|131
+干净|38
+根据|85
+跟|19 82
+更|206 27
+公园|16
+故事|190
+关|160
+关系|178
+关心|207
+关于|22
+国家|66
+果汁|82
+过去|58
+还是|201 33
+害怕|170
+河|192
+黑板|194
+护照|50
+花|139
+花园|76
+画|49
+坏|52
+环境|187
+换|83
+会议|66
+或者|87
+机会|210
+几乎|135
+记得|80
+季节|163
+检查|91
+健康|126
+讲|77
+脚|154
+教|107
+接|157
+街道|179
+节日|188
+结婚|33
+结束|157
+解决|86
+借|147
+经常|116 41
+经过|150
+经理|61
+旧|83
+句子|198
+客人|172
+口|34
+哭|116
+裤子|196
+蓝|106
+老|134
+了解|149
+离开|47
+礼物|205
+历史|62
+脸|87
+练习|193
+辆|147
+楼|59
+马上|101
+满意|63
+帽子|65
+米|97
+面包|217
+明白|103
+拿|64
+奶奶|120
+南|98
+难|137
+年轻|32
+鸟|49
+努力|27
+胖|71
+啤酒|11
+其实|101
+奇怪|166
+骑|153
+铅笔|69
+清楚|134
+裙子|12
+然后|177
+热情|191
+认为|68
+容易|121
+如果|53
+伞|222
+生气|216
+声音|60
+使|70
+世界|88
+瘦|206
+叔叔|20
+舒服|21
+树|199
+数学|89
+水平|210
+司机|208
+虽然|57
+太阳|118
+糖|189
+特别|77
+提高|210
+体育|228
+甜|212
+条|141
+同意|166
+头发|169
+突然|58
+图书馆|130
+腿|214
+完成|29
+碗|105
+忘记|41
+为了|161
+文化|109
+习惯|95
+洗澡|96
+西|98
+先|33
+相同|229
+相信|190
+香蕉|156
+像|51
+小心|131
+鞋|73
+新闻|213
+新鲜|82
+信|80
+兴趣|62
+需要|53
+选择|162
+要求|98
+爷爷|120
+一边|96
+一定|86
+一样|51
+一直|9
+以后|31
+以前|59
+音乐|60
+银行|50
+应该|50 129
+用|189 12
+游戏|75
+又|167 177
+遇到|176
+愿意|152
+月亮|223
+越|221
+云|114
+站|24 150
+照顾|111
+照片|46
+只|132 6
+终于|171
+种|176
+重要|193 87
+周末|136
+主要|102
+注意|132
+祝|126
+字典|95
+自己|18 200
+总是|71 133
+最近|159
+作业|100
+爱情|75
+安全|129 208
+保护|208
+笨|103
+不但|123
+部分|12
+擦|194
+尝|217
+吵|179
+成功|102
+成为|18
+诚实|102
+乘坐|115
+出发|128
+窗户|160
+打扰|202
+大概|142
+代表|66
+代替|189
+戴|65
+当|228 72
+地球|94
+等|211
+丢|151 73
+对|187 62
+对面|192
+儿童|186
+而|18 195
+发展|224
+反对|201
+方法|39
+方面|132
+放弃|161
+否则|175
+父亲|62 134
+感觉|204
+干燥|121
+工资|200
+够|149
+鼓励|27
+故意|154
+顾客|159
+挂|226
+观众|180
+管理|119
+过|15 57
+海洋|94
+航班|115
+好像|74
+猴子|230
+互相|100
+怀疑|93
+火|215
+获得|110
+积极|132
+基础|89
+计划|195
+记者|228
+继续|84
+寄|80
+家具|174
+价格|85
+坚持|110
+减肥|39
+减少|159
+交通|113
+教授|173
+教育|68
+接受|152
+结果|91
+紧张|177
+禁止|97
+经济|148
+竟然|166
+举办|188
+科学|89
+棵|199
+可惜|146
+苦|79
+宽|108
+拉|214
+老虎|230
+礼貌|206
+理解|137
+连|47
+亮|184
+律师|162
+乱|36
+麻烦|220
+满|223
+毛巾|64
+母亲|111
+耐心|91
+内|29
+能力|119
+弄|151
+批评|148
+篇|3
+其中|103
+起飞|178
+起来|24 141
+敲|125
+桥|225
+情况|185
+穷|57
+却|57
+任何|72
+扔|156
+仍然|227
+日记|197
+软|141
+商量|28
+社会|87
+深|35
+生活|57
+生命|108
+剩|25
+狮子|58
+十分|60
+使用|95
+市场|97
+试|218
+适合|186
+首先|67
+受到|195
+数量|168
+速度|129
+所有|89
+台|74
+躺|143
+讨论|135
+讨厌|127
+停止|155
+挺|200
+通过|140
+脱|73
+完全|187
+网球|227
+往|31
+危险|103
+味道|79
+文章|3
+无|230
+无聊|180
+现代|174
+限制|148
+相反|185
+响|60
+小说|186
+效果|63
+笑话|77
+辛苦|219
+信任|207
+兴奋|221
+幸福|17
+修|222
+许多|66
+压力|195
+呀|28
+严格|148
+盐|182
+演员|51
+养成|95
+叶子|121
+一切|161
+以|129
+艺术|137
+意见|133
+因此|216
+赢|167
+永远|204
+由|94
+由于|178
+有趣|153
+于是|155
+愉快|204
+与|185 17
+语法|198
+语言|193
+原谅|203
+原因|102
+阅读|155
+咱们|164
+脏|183
+责任|208
+招聘|144
+正确|198
+之|185
+支持|201
+值得|135
+职业|162
+质量|168
+猪|229
+主意|101
+自然|215
+组成|94
+最好|39
+尊重|133
+座|225
+包子|212
+薄|131
+保持|67
+保存|182
+避免|182
+辩论|209
+标志|93
+不必|170
+不断|163
+不如|168
+部门|213
+踩|154
+厕所|117
+产生|191
+乘|43
+充分|110
+抽象|137
+出席|66
+错误|170
+答应|107
+打工|136
+等候|91
+独特|48
+对于|200
+风格|174
+赶快|175
+更加|177
+工业|224
+公开|205
+古代|62
+关闭|67
+广泛|123
+规模|109
+过敏|163
+和平|88
+肌肉|78
+驾驶|129
+建议|152
+酱油|122
+结构|61
+尽量|202
+进口|97
+看来|147
+烂|156
+利用|210
+陆地|94
+满足|200
+秘密|205
+苗条|206
+摸|141
+摩托车|153
+年纪|149
+破坏|68
+期间|197
+请求|203
+取消|42 195
+燃烧|121
+热爱|227
+人类|229
+人生|212
+如何|146
+晒|118
+蛇|145
+绳子|99
+食物|182
+似乎|180
+是否|207
+收获|188
+蔬菜|26
+天空|106
+痛苦|191
+退|99
+围巾|141
+吻|157
+卧室|174
+形成|109
+形状|114
+迅速|224
+训练|58
+有利|187
+战争|201
+整个|21
+正|128
+中心|130
+重复|193
+主持|213
+自豪|18
+作为|162
+城堡|192
+池塘|225
+典礼|157
+腐烂|182
+改良|61
+功课|107
+奖励|205
+哦|196
+屁股|118
+扑|58
+清真|90
+位于|130
+熄灭|215
+写作|100
+需求|85
+舆论|195`;
+const SENT=SENT_RAW.split('\n').map(l=>{const k=l.indexOf('|');return {zh:l.slice(0,k),ko:l.slice(k+1)}});
+const HSKEX={};MAP_RAW.split('\n').forEach(l=>{const [w,ix]=l.split('|');HSKEX[w]=ix.split(' ').map(n=>SENT[+n])});
+try{if(localStorage.getItem('cnExVer')!=='2'){words.forEach(w=>{delete w.ex});localStorage.removeItem('cnKoCache');localStorage.setItem('cnWords',JSON.stringify(words));localStorage.setItem('cnExVer','2')}}catch(e){}
+let pyMode=(()=>{try{return localStorage.getItem('cnPyMode')||'hide'}catch(e){return 'hide'}})();
+function applyPyMode(){[['dailyCn','dailyPyToggle'],['flashCn','flashPyBtn'],['quizCn','quizPyBtn']].forEach(([c,b])=>{$(c).classList.toggle('hidepy',pyMode==='hide');$(b).textContent=pyMode==='hide'?'병음 보기':'병음 숨기기'});document.querySelectorAll('[data-pm]').forEach(x=>x.classList.toggle('on',x.dataset.pm===pyMode))}
+document.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{pyMode=b.dataset.pm;try{localStorage.setItem('cnPyMode',pyMode)}catch(e){}applyPyMode()});
+const normCh=t=>[...t.replace(/[\s，。！？、；：,.!?;:'"“”‘’（）()]/g,'')];
+function lcsDiff(a,b){const n=a.length,m=b.length,dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+ let i=0,j=0;const u=[],mo=[];
+ while(i<n&&j<m){if(a[i]===b[j]){u.push([a[i],'ok']);mo.push([b[j],'ok']);i++;j++}else if(dp[i+1][j]>=dp[i][j+1]){u.push([a[i],'extra']);i++}else{mo.push([b[j],'miss']);j++}}
+ while(i<n)u.push([a[i++],'extra']);while(j<m)mo.push([b[j++],'miss']);return {u,mo}}
+const CH_HINT={不:'현재·미래·습관의 부정은 不를 동사·형용사 앞에 써요.',没:'과거·경험의 부정이나 有의 부정은 没(有)를 써요.',有:'有는 소유·존재를 나타내요. 부정은 没有예요.',了:'동사 뒤 了는 완료, 문장 끝 了는 상황 변화를 나타내요.',过:'동사 뒤 过는 경험(~한 적이 있다)을 나타내요.',着:'동사 뒤 着는 상태의 지속을 나타내요.',的:'수식어와 명사를 연결하거나 소유를 나타내요.',得:'동사 뒤에서 정도·결과 보어를 이끌어요.',地:'부사어가 동사를 수식할 때 붙여요.',在:'장소(~에서) 또는 진행(~하고 있다)을 나타내며 동사 앞에 와요.',把:'목적어를 동사 앞으로 가져와 처치 결과를 강조해요.',被:'수동문에서 행위자 앞에 써요.',比:'비교문은 A+比+B+형용사 구조예요.',吗:'평서문 끝에 붙여 예/아니오 의문문을 만들어요.',很:'형용사 술어 앞에 정도부사로 자주 써요.',会:'~할 줄 알다 / ~할 것이다를 나타내요.',都:'동사 앞에서 \'모두\'를 나타내요.',也:'동사 앞에서 \'~도\'를 나타내요.',还:'还是(선택의문), 还没(아직 ~않다) 등으로 쓰여요.',个:'가장 범용적인 양사예요. 명사에 따라 本·张·条 등을 써야 할 때도 있어요.',本:'책을 세는 양사예요.',两:'양사 앞에서 2는 二이 아니라 两을 써요.',和:'명사를 연결하는 \'~와\'예요.',给:'~에게(대상) 전치사구는 동사 앞에 와요.',对:'对+대상+감정/태도 구조로 써요.'};
+/* ===== 계정 / 클라우드 동기화 ===== */
+const SYNC={user:null,busy:false,timer:null,dirty:localStorage.getItem('cnDirty')==='1',rev:+(localStorage.getItem('cnRev')||0)};
+const acSet=t=>{$('acStatus').textContent=t};
+const slim=ws=>ws.map(w=>({cn:w.cn,py:w.py||'',ko:w.ko||'',pos:w.pos||'기타',hsk:w.hsk||'미분류',known:!!w.known}));
+const FB_ERR={'auth/invalid-credential':'이메일 또는 비밀번호가 맞지 않아요.','auth/invalid-email':'이메일 형식이 올바르지 않아요.','auth/email-already-in-use':'이미 가입된 이메일이에요. 로그인해 주세요.','auth/weak-password':'비밀번호는 6자 이상이어야 해요.','auth/network-request-failed':'인터넷 연결을 확인해 주세요.','auth/too-many-requests':'시도가 너무 많아요. 잠시 후 다시 해 주세요.','auth/missing-password':'비밀번호를 입력해 주세요.','permission-denied':'권한이 없어요. Firestore 보안 규칙을 확인해 주세요.'};
+const fbMsg=e=>FB_ERR[e&&e.code]||('오류: '+(e&&(e.code||e.message)||e));
+function markDirty(){SYNC.dirty=true;try{localStorage.setItem('cnDirty','1')}catch(e){}clearTimeout(SYNC.timer);if(SYNC.user)SYNC.timer=setTimeout(pushCloud,1500)}
+async function pushCloud(){if(!SYNC.user||SYNC.busy)return false;SYNC.busy=true;
+ try{const rev=Date.now();await FB.push(slim(words),rev);SYNC.rev=rev;SYNC.dirty=false;localStorage.setItem('cnRev',rev);localStorage.setItem('cnDirty','0');localStorage.setItem('cnUid',SYNC.user.uid);acSet('동기화됨 · '+new Date().toLocaleTimeString('ko-KR'));return true}
+ catch(e){acSet('동기화 실패 (다시 시도할게요): '+fbMsg(e));return false}finally{SYNC.busy=false}}
+async function firstSync(){if(!SYNC.user)return;acSet('불러오는 중…');
+ const prev=localStorage.getItem('cnUid'),uid=SYNC.user.uid;
+ if(prev&&prev!==uid){words=[];SYNC.dirty=false;SYNC.rev=0}
+ let c;try{c=await FB.pull()}catch(e){acSet('불러오기 실패: '+fbMsg(e));return}
+ const cw=c&&Array.isArray(c.words)?c.words:[],unsynced=!prev||SYNC.dirty;
+ if(unsynced&&words.length){const m=new Map(cw.map(w=>[w.cn,{...w}]));
+  words.forEach(w=>{const n=slim([w])[0],o=m.get(w.cn);m.set(w.cn,o?{...o,...n,known:!!(o.known||w.known)}:n)});
+  words=[...m.values()];localStorage.setItem('cnWords',JSON.stringify(words));render();showCard();await pushCloud()}
+ else if(cw.length&&(c.rev>SYNC.rev||!words.length)){words=cw.map(w=>({...w}));localStorage.setItem('cnWords',JSON.stringify(words));SYNC.rev=c.rev||0;localStorage.setItem('cnRev',SYNC.rev);localStorage.setItem('cnUid',uid);render();showCard();acSet('클라우드에서 불러왔어요 · 단어 '+words.length+'개')}
+ else{localStorage.setItem('cnUid',uid);acSet('최신 상태예요 · 단어 '+words.length+'개')}}
+function acUI(){const on=!!SYNC.user;$('acctOut').classList.toggle('hidden',on);$('acctIn').classList.toggle('hidden',!on);$('acMail').textContent=SYNC.user?.email||''}
+window.addEventListener('fb-none',()=>{$('acctInfo').textContent='클라우드 로그인이 아직 설정되지 않았어요. firebase-config.js에 설정값을 넣으면 켜져요. 지금은 이 기기에만 저장돼요.';['acLogin','acSignup','acReset'].forEach(i=>$(i).disabled=true)});
+window.addEventListener('fb-ready',()=>{FB.onUser(u=>{SYNC.user=u;acUI();if(u)firstSync()})});
+$('acLogin').onclick=async()=>{try{acSet('로그인 중…');await FB.signIn($('acEmail').value.trim(),$('acPw').value)}catch(e){acSet(fbMsg(e))}};
+$('acSignup').onclick=async()=>{try{acSet('가입 중…');await FB.signUp($('acEmail').value.trim(),$('acPw').value)}catch(e){acSet(fbMsg(e))}};
+$('acReset').onclick=async()=>{const e=$('acEmail').value.trim();if(!e){acSet('이메일을 입력해 주세요.');return}try{await FB.reset(e);acSet('재설정 메일을 보냈어요. 스팸함도 확인해 주세요.')}catch(x){acSet(fbMsg(x))}};
+$('acSync').onclick=firstSync;
+$('acLogout').onclick=async()=>{if(SYNC.dirty&&!(await pushCloud())&&!confirm('아직 동기화되지 않은 변경이 있어요. 로그아웃하면 이 기기의 단어가 사라집니다. 계속할까요?'))return;await FB.signOut();SYNC.user=null;words=[];['cnWords','cnUid','cnRev','cnDirty'].forEach(k=>localStorage.removeItem(k));SYNC.dirty=false;SYNC.rev=0;acUI();render();showCard();acSet('로그아웃했어요.')};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();showCard();applyPyMode();
+</script>
+<script type="module">
+(async()=>{try{
+ const {firebaseConfig:cfg}=await import('./firebase-config.js');
+ if(!cfg||!cfg.apiKey||cfg.apiKey.startsWith('여기'))throw 0;
+ const B='https://www.gstatic.com/firebasejs/12.19.0/';
+ const [A,Au,Fs]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+ const app=A.initializeApp(cfg),auth=Au.getAuth(app),db=Fs.getFirestore(app);
+ window.FB={
+  onUser:cb=>Au.onAuthStateChanged(auth,cb),
+  signIn:(e,p)=>Au.signInWithEmailAndPassword(auth,e,p),
+  signUp:(e,p)=>Au.createUserWithEmailAndPassword(auth,e,p),
+  signOut:()=>Au.signOut(auth),
+  reset:e=>Au.sendPasswordResetEmail(auth,e),
+  async pull(){const s=await Fs.getDoc(Fs.doc(db,'users',auth.currentUser.uid));return s.exists()?s.data():null},
+  async push(words,rev){await Fs.setDoc(Fs.doc(db,'users',auth.currentUser.uid),{words,rev,updatedAt:Date.now()})}
+ };
+ window.dispatchEvent(new Event('fb-ready'));
+}catch(e){window.__fbErr=e;window.dispatchEvent(new Event('fb-none'))}})();
+</script>
+</body></html>

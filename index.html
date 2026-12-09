@@ -5,22 +5,24 @@
 .tok{cursor:pointer;border-bottom:1px dotted var(--gold);padding:0 1px}.tok:hover{background:#f3e5d1}.exitem{text-align:left;padding:10px 0;border-top:1px solid var(--line)}.exzh{font:600 19px "Noto Serif SC","Songti SC",serif;line-height:1.9}.exko{color:var(--muted);font-size:13px}.wordpop{text-align:left;background:#f8efdf;border:1px dashed #caa66b;border-radius:12px;padding:12px;margin-top:10px}
 .toggleline{flex-wrap:nowrap}.toggleline button{white-space:nowrap;padding:7px 10px;font-size:12px}#foundCands{flex-wrap:wrap}#dailyPy,#flashPy,#quizPy{display:none!important}.cn{line-height:1.5}.cn ruby{ruby-position:over;ruby-align:center}.cn rt{font:500 11px system-ui,-apple-system,"Noto Sans KR",sans-serif;color:var(--jade);letter-spacing:0}.cn.hidepy rt{visibility:hidden}
 .opt{display:block;width:100%;text-align:left;margin:6px 0;transition:background .2s,border-color .2s,color .2s}.opt.wrong{background:#f8d7d3;border-color:#c0392b;color:#8b1a10;animation:shake .45s}.opt.right{background:#d6ecd8;border-color:#2e7d4f;color:#1f5a36;animation:pop .4s}.opt.wrong:disabled,.opt.right:disabled{opacity:1}@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}30%{transform:translateX(8px)}45%{transform:translateX(-6px)}60%{transform:translateX(5px)}75%{transform:translateX(-3px)}}@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}.pyset{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:12px}.pyset button{padding:4px 12px;font-size:12px;background:transparent;border:1px solid #e6c98f;color:#fff8eb}.pyset button.on{background:#fff8eb;color:var(--deep)}.bad{background:#f8d7d3;color:#a8322b;text-decoration:line-through;border-radius:3px}.miss{background:#d6ecd8;color:#1f5a36;font-weight:700;border-radius:3px}.cmp{font:600 20px "Noto Serif SC","Songti SC",serif;line-height:1.8;margin:2px 0 8px}
+.wordrow.known{background:#eef5ea;border-left:4px solid var(--jade);padding-left:10px;border-radius:8px}.wordrow.known strong{color:#2f5d46}.card.known{background:#eef5ea;border-color:#a9c9ab}.card.known .cn{color:#2f5d46}
+.cn.small{font-size:24px}.opt.big{font-size:20px;font-family:"Noto Serif SC","Songti SC",serif}.exzh{line-height:2.3}.exzh ruby,.cmp ruby{ruby-position:over}.exzh rt,.cmp rt{font:500 10px system-ui,-apple-system,sans-serif;color:var(--jade);letter-spacing:0}.hidepy rt{visibility:hidden}.cmp{line-height:2.5}
 </style></head><body><main>
 <header><h1>我的中文词笺</h1><div class="pyset"><span>병음</span><button data-pm="show">표시</button><button data-pm="hide">숨김</button></div></header>
-<section class="panel"><div class="card center" style="margin:0"><small>오늘의 단어</small><div class="toggleline"><button class="ghost" id="dailyPyToggle">병음 보기</button><button class="ghost" id="dailyKoToggle">뜻 보기</button><button class="ghost" id="dailyExToggle">예문 보기</button></div><div class="cn" id="dailyCn">단어를 등록해 주세요</div><div id="dailyPy" class="py hidden"></div><div id="dailyKo" class="meaning hidden"></div><div id="dailyEx" class="hidden"></div><div id="wordPop" class="wordpop hidden"></div></div></section>
+<section class="panel"><div class="card center" style="margin:0"><small>오늘의 단어</small><div class="toggleline"><button class="ghost" id="dailyPyToggle">병음 보기</button><button class="ghost" id="dailyKoToggle">뜻 보기</button><button class="ghost" id="dailyExToggle">예문 보기</button></div><div class="cn" id="dailyCn">단어를 불러오는 중…</div><div id="dailyMeta" class="notice center"></div><div id="dailyPy" class="py hidden"></div><div id="dailyKo" class="meaning hidden"></div><div class="toggleline"><button class="secondary" id="dailyAdd">+ 단어장에 추가</button><button class="ghost" id="dailyNext">다른 단어</button></div><div id="dailyEx" class="hidden"></div><div id="wordPop" class="wordpop hidden"></div></div></section>
 <nav class="tabs primary-tabs"><button class="active" data-tab="cards">플래시카드</button><button data-tab="quiz" class="">객관식</button><button data-tab="practice" class="">작문 연습</button></nav>
 <section id="add" class="panel hidden"><h2>단어 등록</h2><label>중국어 한자</label><input id="cn" placeholder="예: 喜欢" autocomplete="off"><div id="dictStatus" class="status">한자를 입력하면 온라인 사전에서 자동 조회합니다.</div>
 <div id="lookupResult" class="result hidden"><div class="cn" id="foundCn"></div><div class="py" id="foundPy"></div><div class="meaning" id="foundKo"></div><div id="foundCands" class="toggleline"></div><div class="notice center" id="foundMeta"></div></div>
-<label>병음</label><input id="py" placeholder="사전에서 자동 입력"><label>한국어 뜻</label><input id="ko" placeholder="사전에서 자동 입력"><div class="row"><div><label>품사</label><select id="pos"><option>기타</option><option>동사</option><option>명사</option><option>형용사</option><option>부사</option><option>대명사</option><option>양사</option><option>개사</option><option>조사</option><option>접속사</option><option>수사</option></select></div><div><label>HSK 급수</label><select id="hsk"><option>미분류</option><option>1급</option><option>2급</option><option>3급</option><option>4급</option><option>5급</option><option>6급</option></select></div></div><button id="addWord" style="width:100%">단어 등록 완료</button><details style="margin:12px 0"><summary class="notice" style="cursor:pointer">🔑 AI 사전 설정 (선택 · 정확도 가장 높음)</summary><p class="notice">Anthropic API 키를 입력하면 뜻·품사·급수·HSK형 예문을 AI가 한국어로 만들어 줍니다. 키는 이 브라우저에만 저장되고, 조회할 때마다 소액의 API 요금이 듭니다.</p><input id="aiKey" type="password" placeholder="sk-ant-..." autocomplete="off"><div class="row"><button class="secondary" id="aiSave">저장</button><button class="ghost" id="aiClear">삭제</button></div><div id="aiStatus" class="status"></div></details><p class="notice">한자를 입력하면 온라인 번역 사전과 병음 변환기를 통해 자동 조회합니다. 자동 조회 결과는 문맥에 따라 다를 수 있으므로 등록 전에 확인해 주세요.</p></section>
+<label>병음</label><input id="py" placeholder="사전에서 자동 입력"><label>한국어 뜻</label><input id="ko" placeholder="사전에서 자동 입력"><div class="row"><div><label>품사</label><select id="pos"><option>기타</option><option>동사</option><option>명사</option><option>형용사</option><option>부사</option><option>대명사</option><option>양사</option><option>개사</option><option>조사</option><option>접속사</option><option>수사</option></select></div><div><label>HSK 급수</label><select id="hsk"><option>미분류</option><option>1급</option><option>2급</option><option>3급</option><option>4급</option><option>5급</option><option>6급</option></select></div></div><button id="addWord" style="width:100%">단어 등록 완료</button><p class="notice">한자를 입력하면 온라인 번역 사전과 병음 변환기를 통해 자동 조회합니다. 자동 조회 결과는 문맥에 따라 다를 수 있으므로 등록 전에 확인해 주세요.</p></section>
 <section id="list" class="panel hidden"><div class="row"><h2 style="margin:0">단어 관리</h2><button id="exportBtn" class="ghost fit">백업</button></div><p id="wordCount" class="notice" style="margin:7px 0 12px">현재 등록된 단어 : 0개</p><div class="filtergrid"><div><label>암기 상태</label><select id="fKnown"><option value="all">전체</option><option value="known">암기 완료</option><option value="unknown">미암기</option></select></div><div><label>품사</label><select id="fPos"><option value="all">전체 품사</option><option>명사</option><option>동사</option><option>형용사</option><option>부사</option><option>대명사</option><option>양사</option><option>개사</option><option>조사</option><option>접속사</option><option>수사</option><option>기타</option></select></div><div><label>HSK</label><select id="fHsk"><option value="all">전체 급수</option><option>1급</option><option>2급</option><option>3급</option><option>4급</option><option>5급</option><option>6급</option><option>미분류</option></select></div></div><div class="row"><div><label>정렬</label><select id="fSort"><option value="new">최근 등록순</option><option value="cn">한자순</option><option value="hsk">급수순</option><option value="pos">품사순</option></select></div><div><label>백업 불러오기</label><input type="file" id="importFile" accept="application/json"></div></div><div id="wordList"><p class="muted">조건에 맞는 단어가 없습니다.</p></div></section>
 <section id="cards" class="panel"><h2>플래시카드</h2><div class="center muted" id="cardProgress">먼저 단어를 등록해 주세요</div><div class="card center"><div class="toggleline"><button class="ghost" id="flashPyBtn">병음 보기</button><button class="ghost" id="flashKoBtn">뜻 보기</button></div><div class="cn" id="flashCn">단어가 없습니다</div><div class="py hidden" id="flashPy"></div><div class="meaning hidden" id="flashKo"></div></div><div class="row"><button class="secondary" id="prevCard">이전</button><button id="nextCard">다음</button></div><div class="row" style="margin-top:8px"><button class="ghost" id="markUnknown">아직 헷갈려요</button><button class="secondary" id="markKnown">암기 완료 ✓</button></div></section>
-<section id="quiz" class="panel hidden"><h2>객관식 테스트</h2><div class="center muted" id="quizCount"></div><div class="card center"><div class="toggleline"><button class="ghost" id="quizPyBtn">병음 보기</button></div><div class="cn" id="quizCn">단어를 등록해 주세요</div><div class="py hidden" id="quizPy"></div></div><div id="quizOptions" class="options"></div><button id="nextQuiz" style="width:100%;margin-top:10px">다음 문제</button></section>
-<section id="practice" class="panel hidden"><h2>한국어 → 중국어 작문</h2><div class="row"><div><label>목표 HSK</label><select id="practiceHsk"><option>1급</option><option>2급</option><option>3급</option><option>4급</option><option>5급</option><option>6급</option></select></div><div><label>문제 유형</label><select id="practiceType"><option value="all">전체</option><option value="order">어순</option><option value="negative">부정문</option><option value="question">의문문</option><option value="particle">조사·양사</option></select></div></div><div class="sample"><small>한국어 작문 문제</small><div id="promptKo" style="font-weight:700;margin-top:6px">문제를 불러오는 중…</div></div><textarea id="answerInput" placeholder="중국어로 문장을 작성하세요"></textarea><div class="row"><button id="newPrompt" class="ghost">다른 문제</button><button id="checkAnswer">답안 확인</button></div><div id="answerResult" class="feedback hidden"></div></section>
+<section id="quiz" class="panel hidden"><h2>객관식 테스트</h2><select id="quizMode"><option value="cn2ko">한자 → 뜻</option><option value="ko2cn">뜻 → 한자</option><option value="cn2py">한자 → 병음</option><option value="py2cn">병음 → 한자</option></select><div class="center muted" id="quizCount"></div><div class="card center"><div class="toggleline"><button class="ghost" id="quizPyBtn">병음 보기</button></div><div class="cn" id="quizCn">단어를 등록해 주세요</div><div class="py hidden" id="quizPy"></div></div><div id="quizOptions" class="options"></div><button id="nextQuiz" style="width:100%;margin-top:10px">다음 문제</button></section>
+<section id="practice" class="panel hidden"><h2>한국어 → 중국어 작문</h2><div class="row"><div><label>목표 HSK</label><select id="practiceHsk"><option>1급</option><option>2급</option><option>3급</option><option>4급</option><option>5급</option><option>6급</option></select></div><div><label>문제 유형</label><select id="practiceType"><option value="all">전체</option><option value="order">어순</option><option value="negative">부정문</option><option value="question">의문문</option><option value="particle">조사·양사</option></select></div></div><div class="sample"><small>한국어 작문 문제</small><div id="promptKo" style="font-weight:700;margin-top:6px">문제를 불러오는 중…</div></div><textarea id="answerInput" placeholder="중국어로 문장을 작성하세요"></textarea><div class="row"><button id="newPrompt" class="ghost">다른 문제</button><button id="checkAnswer">답안 확인</button></div><div class="toggleline" style="margin:4px 0"><button class="ghost" id="answerPyBtn">병음 보기</button></div><div id="answerResult" class="feedback hidden"></div><div id="answerPop" class="wordpop hidden"></div></section>
 <section id="account" class="panel hidden"><h2>계정</h2>
-<div id="acctOut"><p class="notice" id="acctInfo">로그인하면 단어장이 클라우드에 저장되어 기기를 바꿔도 이어서 쓸 수 있어요.</p><label>이메일</label><input id="acEmail" type="email" autocomplete="email" placeholder="you@example.com"><label>비밀번호 (6자 이상)</label><input id="acPw" type="password" autocomplete="current-password"><div class="row"><button id="acLogin">로그인</button><button id="acSignup" class="secondary">가입</button></div><button id="acReset" class="ghost" style="width:100%;margin-top:8px">비밀번호 재설정 메일 보내기</button></div>
-<div id="acctIn" class="hidden"><p>로그인 계정: <b id="acMail"></b></p><div class="row"><button id="acSync" class="secondary">지금 동기화</button><button id="acLogout" class="ghost">로그아웃</button></div></div>
+<div id="acctOut"><p class="notice" id="acctInfo">로그인하면 단어장이 클라우드에 저장되어 기기를 바꿔도 이어서 쓸 수 있어요.</p><label>이메일</label><input id="acEmail" type="email" autocomplete="email" placeholder="you@example.com"><label>비밀번호 (6자 이상)</label><input id="acPw" type="password" autocomplete="current-password"><label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin:6px 0"><input type="checkbox" id="acAgree" style="width:auto;margin:3px 0 0"><span>개인정보 수집·이용에 동의합니다. (이메일·단어장 데이터 / 계정 삭제 시까지 보관) <a href="privacy.html" target="_blank">자세히 보기</a></span></label><div class="row"><button id="acLogin">로그인</button><button id="acSignup" class="secondary">가입</button></div><button id="acReset" class="ghost" style="width:100%;margin-top:8px">비밀번호 재설정 메일 보내기</button></div>
+<div id="acctIn" class="hidden"><p>로그인 계정: <b id="acMail"></b></p><div class="row"><button id="acSync" class="secondary">지금 동기화</button><button id="acLogout" class="ghost">로그아웃</button></div><button id="acDelete" class="ghost" style="width:100%;margin-top:8px;color:#a8322b">계정 삭제 (클라우드 데이터 포함)</button><p class="notice"><a href="privacy.html" target="_blank">개인정보 안내 보기</a></p></div>
 <div id="acStatus" class="status" style="margin-top:8px"></div>
-<p class="notice">저장되는 것: 단어, 품사·급수, 암기 상태. AI 사전 API 키와 병음 설정은 이 기기에만 저장돼요. 홈 화면에 설치한 앱과 브라우저는 저장소가 따로라서, 로그인하면 어디서든 같은 단어장이 나와요. 로그아웃하면 이 기기의 단어는 지워지고 클라우드에만 남아요.</p></section>
+<p class="notice">저장되는 것: 단어, 품사·급수, 암기 상태. 병음 표시 설정과 예문은 이 기기에만 저장돼요. 홈 화면에 설치한 앱과 브라우저는 저장소가 따로라서, 로그인하면 어디서든 같은 단어장이 나와요. 로그아웃하면 이 기기의 단어는 지워지고 클라우드에만 남아요.</p></section>
 <nav class="tabs secondary-tabs"><button data-tab="add" class="">단어 등록</button><button data-tab="list" class="">단어 관리</button><button data-tab="account" class="">계정</button></nav><p class="notice">단어장 데이터는 이 브라우저에 저장됩니다. 사전 조회에는 인터넷 연결이 필요합니다.</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.18.2/dist/index.js"></script>
@@ -60,17 +62,24 @@ async function lookupOnline(term){
  return {py,ko:cands.slice(0,2).join(', '),pos:autoPos(term)!=='기타'?autoPos(term):(P.pos||'기타'),hsk:autoHsk(term),en:P.en,cands,warn,src:'번역 사전'}}
 let lastTerm='';$('cn').addEventListener('input',()=>{clearTimeout(lookupTimer);lastTerm='';$('lookupResult').classList.add('hidden');let t=$('cn').value.trim();if(!t){$('dictStatus').textContent='한자를 입력하면 온라인 사전에서 자동 조회합니다.';return}const seq=++lookupSeq;lookupTimer=setTimeout(async()=>{if(seq!==lookupSeq)return;$('dictStatus').textContent='온라인 사전 조회 중…';try{const d=await lookupOnline(t);if(seq!==lookupSeq||$('cn').value.trim()!==t)return;lastTerm=t;$('py').value=d.py;$('ko').value=d.ko;$('pos').value=d.pos;$('hsk').value=d.hsk;$('foundCn').textContent=t;$('foundPy').textContent=d.py||'병음 변환 결과 없음';$('foundKo').textContent=d.ko;$('foundMeta').textContent=d.pos+' · '+d.hsk+(d.en&&d.en.length?' · 영어: '+d.en.slice(0,3).join(', '):'');showCands(d);lastData={term:t,ex:d.ex};$('lookupResult').classList.remove('hidden');$('dictStatus').textContent=(d.py?'':'병음 변환기를 불러오지 못했습니다. 병음은 직접 입력해 주세요. ')+(d.warn?d.warn+' · ':'')+'조회 완료('+(d.src||'')+') · 뜻이 어색하면 아래 후보를 눌러 바꾸거나 직접 수정하세요.'}catch(e){if(seq===lookupSeq)$('dictStatus').textContent='자동 조회 실패: '+e.message+' (병음·뜻은 직접 입력할 수 있습니다.)'}},450)});
 $('addWord').onclick=async()=>{let cn=$('cn').value.trim(),py=$('py').value.trim(),ko=$('ko').value.trim();if(!cn||!py||!ko){alert('한자·병음·뜻을 확인해 주세요. 사전 조회가 안 된 단어는 직접 입력할 수 있습니다.');return}let old=words.find(w=>w.cn===cn);let w={cn,py,ko,pos:$('pos').value,hsk:$('hsk').value,known:old?.known||false,ex:old?.ex};if(w.ex===undefined&&lastData&&lastData.term===cn&&Array.isArray(lastData.ex))w.ex=lastData.ex;if(w.ex===undefined){$('dictStatus').textContent='예문 불러오는 중…';const x=await getExamples(cn);if(Array.isArray(x))w.ex=x}if(old)words[words.indexOf(old)]=w;else words.push(w);['cn','py','ko'].forEach(k=>$(k).value='');$('lookupResult').classList.add('hidden');$('dictStatus').textContent='한자를 입력하면 자동으로 조회합니다.';save();alert('단어를 등록했습니다.')};
-function renderList(){let f=words.filter(w=>($('fKnown')?.value==='all'||($('fKnown')?.value==='known'?w.known:!w.known))&&($('fPos')?.value==='all'||w.pos===$('fPos').value)&&($('fHsk')?.value==='all'||w.hsk===$('fHsk').value));let sort=$('fSort')?.value||'new';f.sort((a,b)=>sort==='cn'?a.cn.localeCompare(b.cn):sort==='pos'?a.pos.localeCompare(b.pos):sort==='hsk'?String(a.hsk).localeCompare(String(b.hsk)):words.indexOf(b)-words.indexOf(a));$('wordCount').textContent=`현재 등록된 단어 : ${words.length}개`;$('wordList').innerHTML=f.length?f.map(w=>`<div class="wordrow"><div style="min-width:0;flex:1"><strong>${esc(w.cn)}</strong><small>${esc(w.py)} · ${esc(w.ko)}</small><span class="tag">${esc(w.pos)}</span><span class="tag">${esc(w.hsk)}</span><span class="tag">${w.known?'암기 완료':'미암기'}</span></div><div class="word-actions"><button class="secondary" onclick="toggleKnown('${esc(w.cn)}')">${w.known?'암기 취소':'암기 완료'}</button><button class="ghost" onclick="deleteWord('${esc(w.cn)}')">삭제</button></div></div>`).join(''):'<p class="muted">조건에 맞는 단어가 없습니다.</p>'}
+function renderList(){let f=words.filter(w=>($('fKnown')?.value==='all'||($('fKnown')?.value==='known'?w.known:!w.known))&&($('fPos')?.value==='all'||w.pos===$('fPos').value)&&($('fHsk')?.value==='all'||w.hsk===$('fHsk').value));let sort=$('fSort')?.value||'new';f.sort((a,b)=>sort==='cn'?a.cn.localeCompare(b.cn):sort==='pos'?a.pos.localeCompare(b.pos):sort==='hsk'?String(a.hsk).localeCompare(String(b.hsk)):words.indexOf(b)-words.indexOf(a));$('wordCount').textContent=`현재 등록된 단어 : ${words.length}개`;$('wordList').innerHTML=f.length?f.map(w=>`<div class="wordrow${w.known?' known':''}"><div style="min-width:0;flex:1"><strong>${esc(w.cn)}</strong><small>${esc(w.py)} · ${esc(w.ko)}</small><span class="tag">${esc(w.pos)}</span><span class="tag">${esc(w.hsk)}</span><span class="tag">${w.known?'암기 완료':'미암기'}</span></div><div class="word-actions"><button class="secondary" onclick="toggleKnown('${esc(w.cn)}')">${w.known?'암기 취소':'암기 완료'}</button><button class="ghost" onclick="deleteWord('${esc(w.cn)}')">삭제</button></div></div>`).join(''):'<p class="muted">조건에 맞는 단어가 없습니다.</p>'}
 ['fKnown','fPos','fHsk','fSort'].forEach(id=>$(id).onchange=renderList);window.toggleKnown=cn=>{let w=words.find(x=>x.cn===cn);if(w)w.known=!w.known;save()};window.deleteWord=cn=>{if(confirm(cn+' 단어를 삭제할까요?')){words=words.filter(w=>w.cn!==cn);save()}};
-function showCard(){if(!words.length){$('flashCn').textContent='단어가 없습니다';$('cardProgress').textContent='먼저 단어를 등록해 주세요';return}idx=(idx+words.length)%words.length;let w=words[idx];$('cardProgress').textContent=`${idx+1} / ${words.length}`;setCn('flashCn',w,'flashPyBtn');$('flashPy').textContent=w.py;$('flashKo').textContent=w.ko;$('flashPy').classList.add('hidden');$('flashKo').classList.add('hidden');$('flashPyBtn').textContent='병음 보기';$('flashKoBtn').textContent='뜻 보기'}$('prevCard').onclick=()=>{idx--;showCard()};$('nextCard').onclick=()=>{idx++;showCard()};$('markKnown').onclick=()=>{if(words.length){words[idx%words.length].known=true;idx++;save();showCard()}};$('markUnknown').onclick=()=>{if(words.length){words[idx%words.length].known=false;idx++;save();showCard()}};
-function showQuiz(){if(words.length<2){$('quizCn').textContent=words.length?'단어를 2개 이상 등록해 주세요':'단어를 등록해 주세요';$('quizOptions').innerHTML='';$('quizCount').textContent='';return}
- const w=words[qIndex%words.length],opts=[w,...words.filter(x=>x!==w).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
- setCn('quizCn',w,'quizPyBtn');$('quizCount').textContent='문제 '+(qIndex+1);
- $('quizOptions').innerHTML=opts.map(o=>`<button class="ghost opt" data-ko="${esc(o.ko)}">${esc(o.ko)}</button>`).join('');
+function showCard(){if(!words.length){$('flashCn').closest('.card').classList.remove('known');$('flashCn').textContent='단어가 없습니다';$('cardProgress').textContent='먼저 단어를 등록해 주세요';return}idx=(idx+words.length)%words.length;let w=words[idx];$('cardProgress').textContent=`${idx+1} / ${words.length}`+(w.known?' · 암기 완료 ✓':'');$('flashCn').closest('.card').classList.toggle('known',!!w.known);setCn('flashCn',w,'flashPyBtn');$('flashPy').textContent=w.py;$('flashKo').textContent=w.ko;$('flashPy').classList.add('hidden');$('flashKo').classList.add('hidden');$('flashPyBtn').textContent='병음 보기';$('flashKoBtn').textContent='뜻 보기'}$('prevCard').onclick=()=>{idx--;showCard()};$('nextCard').onclick=()=>{idx++;showCard()};$('markKnown').onclick=()=>{if(words.length){words[idx%words.length].known=true;idx++;save();showCard()}};$('markUnknown').onclick=()=>{if(words.length){words[idx%words.length].known=false;idx++;save();showCard()}};
+function showQuiz(){const mode=$('quizMode').value,[qk,ak]={cn2ko:['cn','ko'],ko2cn:['ko','cn'],cn2py:['cn','py'],py2cn:['py','cn']}[mode];
+ const pool=words.filter(w=>w[qk]&&w[ak]),el=$('quizCn'),pyLine=$('quizPyBtn').parentElement;
+ if(pool.length<2){el.className='cn small';el.textContent=words.length?'이 유형은 단어가 2개 이상 필요해요':'단어를 등록해 주세요';$('quizOptions').innerHTML='';$('quizCount').textContent='';pyLine.classList.add('hidden');return}
+ const w=pool[qIndex%pool.length],seen=new Set([w[ak]]),dis=[];
+ pool.filter(x=>x!==w).sort(()=>Math.random()-.5).forEach(x=>{if(!seen.has(x[ak])&&dis.length<3){seen.add(x[ak]);dis.push(x)}});
+ const opts=[w,...dis].sort(()=>Math.random()-.5);
+ el.className='cn';pyLine.classList.toggle('hidden',mode!=='cn2ko');
+ if(mode==='cn2ko')setCn('quizCn',w,'quizPyBtn');else if(mode==='cn2py')el.textContent=w.cn;else{el.className='cn small';el.textContent=w[qk]}
+ $('quizCount').textContent='문제 '+(qIndex+1);
+ $('quizOptions').innerHTML=opts.map(o=>`<button class="ghost opt${ak==='cn'?' big':''}" data-v="${esc(o[ak])}">${esc(o[ak])}</button>`).join('');
  let solved=false;const bs=[...$('quizOptions').querySelectorAll('button')];
  bs.forEach(b=>b.onclick=()=>{if(solved)return;
-  if(b.dataset.ko===w.ko){solved=true;b.classList.add('right');bs.forEach(x=>{if(x!==b)x.disabled=true});if(navigator.vibrate)navigator.vibrate(30)}
-  else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');b.disabled=true;if(navigator.vibrate)navigator.vibrate([60,40,60])}})}$('nextQuiz').onclick=()=>{qIndex++;showQuiz()};
+  if(b.dataset.v===w[ak]){solved=true;b.classList.add('right');bs.forEach(x=>{if(x!==b)x.disabled=true});if(navigator.vibrate)navigator.vibrate(30)}
+  else{b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');b.disabled=true;if(navigator.vibrate)navigator.vibrate([60,40,60])}})}
+$('nextQuiz').onclick=()=>{qIndex++;showQuiz()};
 
 /* 작문 문제: 급수|유형|한국어|모범답안|문장 구조|문법 설명 */
 const RAW=`1|order|나는 중국어를 공부합니다.|我学习中文。|주어 + 동사 + 목적어|중국어의 기본 어순은 한국어와 달리 동사가 목적어 앞에 오는 SVO입니다. 조사(을/를)가 없으므로 어순이 문장 성분을 결정합니다.
@@ -130,15 +139,15 @@ const prompts={};RAW.trim().split('\n').forEach(l=>{const [lv,type,ko,ans,st,why
 function newPrompt(){let lv=$('practiceHsk').value,type=$('practiceType').value,arr=(prompts[lv]||[]).filter(p=>type==='all'||p.type===type),note='';
  if(!arr.length){arr=Object.values(prompts).flat().filter(p=>type==='all'||p.type===type);note=' (선택한 급수에 해당 유형 문제가 없어 다른 급수에서 출제했습니다)'}
  if(arr.length>1)arr=arr.filter(p=>p!==currentPrompt);
- currentPrompt=arr[Math.floor(Math.random()*arr.length)];$('promptKo').textContent=currentPrompt.ko+note;$('answerInput').value='';$('answerResult').classList.add('hidden')}
+ currentPrompt=arr[Math.floor(Math.random()*arr.length)];$('promptKo').textContent=currentPrompt.ko+note;$('answerInput').value='';$('answerResult').classList.add('hidden');$('answerPop').classList.add('hidden')}
 $('newPrompt').onclick=newPrompt;$('practiceHsk').onchange=newPrompt;$('practiceType').onchange=newPrompt;
 $('checkAnswer').onclick=()=>{if(!currentPrompt)return;const mine=$('answerInput').value;if(!mine.trim()){$('answerResult').textContent='답안을 입력해 주세요.';$('answerResult').classList.remove('hidden');return}
  const a=normCh(mine),b=normCh(currentPrompt.ans),{u,mo}=lcsDiff(a,b),ok=a.join('')===b.join('');
  const span=(arr,cls)=>arr.map(([c,t])=>t==='ok'?esc(c):`<span class="${cls}">${esc(c)}</span>`).join('');
  let h='';
- if(ok)h+='<b>정답입니다! 🎉</b>\n\n';
+ if(ok)h+='<b>정답입니다! 🎉</b>'+'<br><div class="cmp">'+cmpHtml(currentPrompt.ans,mo,'miss',true)+'</div>';
  else{const miss=mo.filter(x=>x[1]==='miss').map(x=>x[0]),extra=u.filter(x=>x[1]==='extra').map(x=>x[0]);
-  h+='<b>내 답안</b> (빨간 부분이 틀렸거나 불필요한 글자)\n<div class="cmp">'+span(u,'bad')+'</div>\n<b>모범 답안</b> (초록 부분이 빠진 글자)\n<div class="cmp">'+span(mo,'miss')+'</div>\n';
+  h+='<b>내 답안</b> (빨간 부분이 틀렸거나 불필요한 글자)\n<div class="cmp">'+cmpHtml(mine,u,'bad',false)+'</div>\n<b>모범 답안</b> (초록 부분이 빠진 글자)\n<div class="cmp">'+cmpHtml(currentPrompt.ans,mo,'miss',true)+'</div>\n';
   const notes=[];
   if(!miss.length&&!extra.length)notes.push('');
   if([...a].sort().join('')===[...b].sort().join(''))notes.push('글자는 모두 맞지만 <b>어순</b>이 달라요. 아래 문장 구조를 확인해 보세요.');
@@ -147,7 +156,7 @@ $('checkAnswer').onclick=()=>{if(!currentPrompt)return;const mine=$('answerInput
   h+='\n'+notes.filter(Boolean).join('\n')+'\n'}
  h+='\n<b>문장 구조</b>: '+esc(currentPrompt.st)+'\n<b>문법 설명</b>: '+esc(currentPrompt.why);
  if(!ok)h+='\n\n※ 뜻이 같은 다른 표현이라면 틀린 것이 아닐 수 있어요. 모범 답안과 글자를 비교한 결과입니다.';
- $('answerResult').innerHTML=h;$('answerResult').classList.remove('hidden')};
+ $('answerResult').innerHTML=h;$('answerResult').classList.toggle('hidepy',pyMode==='hide');$('answerPyBtn').textContent=pyMode==='hide'?'병음 보기':'병음 숨기기';$('answerPop').classList.add('hidden');$('answerResult').classList.remove('hidden')};
 $('exportBtn').onclick=()=>{let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(words,null,2)],{type:'application/json'}));a.href=u;a.download='my-chinese-words.json';a.click();URL.revokeObjectURL(u)};$('importFile').onchange=async e=>{try{let a=JSON.parse(await e.target.files[0].text());if(!Array.isArray(a))throw 0;words=a;save();alert('백업을 불러왔습니다.')}catch{alert('올바른 백업 파일이 아닙니다.')}};
 
 /* ===== 한국어 내장 사전 + 예문 ===== */
@@ -343,25 +352,48 @@ async function getExamples(term){
   return out.sort((a,b)=>a.zh.length-b.zh.length).slice(0,3)}catch(e){return null}}
 function tokenize(s){const han=/[\u4e00-\u9fff]/;try{return [...new Intl.Segmenter('zh',{granularity:'word'}).segment(s)].map(x=>({t:x.segment,w:han.test(x.segment)}))}catch(e){return [...s].map(c=>({t:c,w:han.test(c)}))}}
 function exHtml(ex){return ex.map(e=>`<div class="exitem"><div class="exzh">${tokenize(e.zh).map(k=>k.w?`<span class="tok" data-w="${esc(k.t)}">${esc(k.t)}</span>`:esc(k.t)).join('')}</div><div class="exko">${esc(e.ko)}</div></div>`).join('')}
-let dailyWord=null;
-async function renderDaily(){
- const d=words.length?words[(new Date().getDate()-1)%words.length]:null;dailyWord=d;
- d?setCn('dailyCn',d,'dailyPyToggle'):($('dailyCn').textContent='단어를 등록해 주세요');$('dailyPy').textContent=d?.py||'';$('dailyKo').textContent=d?.ko||'';
+let dailyCn=null,dailyInfo=null,dailyOff=0;
+function pyArr(t){try{const a=window.pinyinPro.pinyin(t,{type:'array',toneType:'symbol'});return a.length===[...t].length?a:null}catch(e){return null}}
+const HAN=/[\u4e00-\u9fff]/;
+function dailyPool(){return [...new Set([...Object.keys(EX),...Object.keys(HSKEX)])].filter(w=>{const m=HSKINFO[w]||BUILTIN[w];return m&&m.pos!=='조사'})}
+function pickDaily(){const pool=dailyPool();if(!pool.length)return null;const day=Math.floor(Date.now()/864e5);let i=(((day*2654435761)>>>0)+dailyOff)%pool.length;
+ for(let t=0;t<pool.length;t++){const w=pool[(i+t)%pool.length];if(!words.some(x=>x.cn===w))return w}return pool[i]}
+function updateDailyAdd(){const b=$('dailyAdd'),has=words.some(x=>x.cn===dailyCn);b.disabled=has;b.textContent=has?'✓ 단어장에 등록됨':'+ 단어장에 추가'}
+async function renderDaily(force){
+ if(!dailyCn||force)dailyCn=pickDaily();const w=dailyCn;
+ if(!w){$('dailyCn').textContent='표시할 단어가 없어요';return}
+ if(dailyInfo&&dailyInfo.cn===w&&!force){updateDailyAdd();return}
+ let py='';try{py=window.pinyinPro.pinyin(w)}catch(e){}
+ const meta=HSKINFO[w]||BUILTIN[w]||{},info={cn:w,py,ko:'',pos:meta.pos||'기타',hsk:HSKINFO[w]?.hsk||'미분류'};dailyInfo=info;
+ setCn('dailyCn',info,'dailyPyToggle');$('dailyMeta').textContent=info.hsk+' · '+info.pos;$('dailyPy').textContent=py;
+ $('dailyKo').textContent='뜻 불러오는 중…';updateDailyAdd();
  const box=$('dailyEx');box.innerHTML='';$('wordPop').classList.add('hidden');
- $('dailyExToggle').classList.toggle('hidden',!d);if(!d)return;
- if(hasLocalEx(d.cn)){d.ex=await getExamples(d.cn)}else if(d.ex===undefined||d.ex.some(e=>!e.ko)){box.innerHTML='<p class="notice">예문 불러오는 중…</p>';const x=await getExamples(d.cn);if(dailyWord!==d)return;if(Array.isArray(x)){d.ex=x;localStorage.setItem('cnWords',JSON.stringify(words))}}
- box.innerHTML=d.ex&&d.ex.length?exHtml(d.ex):'<p class="notice">등록된 예문이 없습니다.</p>'}
+ const exP=getExamples(w).then(x=>{if(dailyCn!==w)return;box.innerHTML=x&&x.length?exHtml(x):'<p class="notice">등록된 예문이 없습니다.</p>';box.classList.toggle('hidepy',$('dailyCn').classList.contains('hidepy'))});
+ try{const k=BUILTIN[w]?BUILTIN[w].ko:(popCache[w]||(popCache[w]=await lookupOnline(w))).ko;if(dailyCn===w){info.ko=k;$('dailyKo').textContent=k}}catch(e){if(dailyCn===w)$('dailyKo').textContent='뜻을 불러오지 못했어요 (인터넷 연결을 확인해 주세요)'}
+ await exP}
+$('dailyNext').onclick=()=>{dailyOff+=1+Math.floor(Math.random()*40);renderDaily(true)};
+$('dailyAdd').onclick=()=>{const i=dailyInfo;if(!i||words.some(x=>x.cn===i.cn))return;if(!i.ko){alert('뜻을 아직 불러오지 못했어요. 잠시 후 다시 눌러 주세요.');return}words.push({cn:i.cn,py:i.py,ko:i.ko,pos:i.pos,hsk:i.hsk,known:false});save()};
+$('dailyPyToggle').addEventListener('click',()=>$('dailyEx').classList.toggle('hidepy',$('dailyCn').classList.contains('hidepy')));
+function exHtml(ex){return ex.map(e=>`<div class="exitem"><div class="exzh">${rubyLine(e.zh,null,'',true)}</div><div class="exko">${esc(e.ko)}</div></div>`).join('')}
+const PUNC=/[\s，。！？、；：,.!?;:'"“”‘’（）()]/;
+function rubyLine(orig,ops,cls,click,pid){const py=pyArr(orig);let pos=0,oi=0;
+ return tokenize(orig).map(k=>{const inner=[...k.t].map(c=>{const idx=pos++;let tag='';if(ops&&!PUNC.test(c))tag=(ops[oi++]||[])[1]||'';
+  const rt=py&&HAN.test(c)?`<rt>${esc(py[idx])}</rt>`:'',cl=tag&&tag!=='ok'?` class="${cls}"`:'';return rt?`<ruby${cl}>${esc(c)}${rt}</ruby>`:`<span${cl}>${esc(c)}</span>`}).join('');
+  return click&&k.w?`<span class="tok" data-w="${esc(k.t)}"${pid?` data-p="${pid}"`:''}>${inner}</span>`:inner}).join('')}
+const cmpHtml=(orig,ops,cls,click)=>rubyLine(orig,ops,cls,click,'answerPop');
+
 $('dailyExToggle').onclick=()=>{const b=$('dailyEx');b.classList.toggle('hidden');const h=b.classList.contains('hidden');$('dailyExToggle').textContent=h?'예문 보기':'예문 숨기기';if(h)$('wordPop').classList.add('hidden')};
 const popCache={};let popSeq=0,hv=null;
-async function showPop(t){const p=$('wordPop'),seq=++popSeq;p.classList.remove('hidden');p.textContent='조회 중…';
+async function showPop(t,pid){pid=pid||'wordPop';const p=$(pid),seq=++popSeq;p.classList.remove('hidden');p.textContent='조회 중…';
  let info=words.find(w=>w.cn===t),reg=!!info;
  if(!info){info=popCache[t];if(!info)try{info=await lookupOnline(t);popCache[t]=info}catch(e){if(seq===popSeq)p.textContent=t+' · 조회 실패: '+e.message;return}}
  if(seq!==popSeq)return;
- p.innerHTML=`<strong style="font-size:20px;color:var(--deep)">${esc(t)}</strong> <span style="color:var(--jade)">${esc(info.py)}</span><div style="margin:6px 0">${esc(info.ko)}</div><span class="tag">${esc(info.pos)}</span><span class="tag">${esc(info.hsk)}</span> ${reg?'<span class="pill">단어장에 등록됨</span>':'<button id="popAdd" class="secondary" style="margin-left:6px;padding:6px 10px;font-size:12px">+ 단어장에 추가</button>'}`;
- if(!reg)$('popAdd').onclick=()=>{if(words.some(w=>w.cn===t))return;words.push({cn:t,py:info.py,ko:info.ko,pos:info.pos,hsk:info.hsk,known:false,ex:info.ex});localStorage.setItem('cnWords',JSON.stringify(words));markDirty();renderList();showPop(t)}}
-$('dailyEx').addEventListener('click',e=>{const t=e.target.closest('.tok');if(t)showPop(t.dataset.w)});
-$('dailyEx').addEventListener('mouseover',e=>{const t=e.target.closest('.tok');clearTimeout(hv);if(t)hv=setTimeout(()=>showPop(t.dataset.w),350)});
-$('dailyEx').addEventListener('mouseout',()=>clearTimeout(hv));
+ p.innerHTML=`<strong style="font-size:20px;color:var(--deep)">${esc(t)}</strong> <span style="color:var(--jade)">${esc(info.py)}</span><div style="margin:6px 0">${esc(info.ko)}</div><span class="tag">${esc(info.pos)}</span><span class="tag">${esc(info.hsk)}</span> ${reg?'<span class="pill">단어장에 등록됨</span>':'<button class="secondary popAdd" style="margin-left:6px;padding:6px 10px;font-size:12px">+ 단어장에 추가</button>'}`;
+ if(!reg)p.querySelector('.popAdd').onclick=()=>{if(words.some(w=>w.cn===t))return;words.push({cn:t,py:info.py,ko:info.ko,pos:info.pos,hsk:info.hsk,known:false,ex:info.ex});localStorage.setItem('cnWords',JSON.stringify(words));markDirty();renderList();updateDailyAdd();showPop(t,pid)}}
+function attachTok(el){el.addEventListener('click',e=>{const t=e.target.closest('.tok');if(t)showPop(t.dataset.w,t.dataset.p)});
+ el.addEventListener('mouseover',e=>{const t=e.target.closest('.tok');clearTimeout(hv);if(t)hv=setTimeout(()=>showPop(t.dataset.w,t.dataset.p),350)});
+ el.addEventListener('mouseout',()=>clearTimeout(hv))}
+attachTok($('dailyEx'));
 
 /* ===== 사전 조회 보강: AI 사전 / 영어 경유 번역 ===== */
 let lastData=null;
@@ -369,7 +401,7 @@ const AI_MODEL='claude-haiku-5-5';
 const AI_PROMPT=`당신은 한국인 중국어 학습자를 위한 중한사전입니다. 아래 중국어 단어를 분석해 JSON 한 개만 출력하세요(설명·코드블록 금지).
 형식: {"ko":"자연스러운 한국어 뜻 1~3개를 쉼표로 구분. 숫자는 '넷, 사'처럼 수사 그대로, 양사는 '개 (범용 양사)'처럼 용법을 괄호로","pos":"명사|동사|형용사|부사|대명사|수사|양사|개사|조사|접속사|기타 중 하나","hsk":"1급~6급 또는 미분류","ex":[{"zh":"HSK 시험에 자주 나오는 스타일의 짧은 예문(해당 단어 포함, 부정문·의문문 등 시험 빈출 패턴 활용)","ko":"한국어 해석"},{"zh":"두 번째 예문","ko":"한국어 해석"}]}
 단어: `;
-function aiKey(){try{return localStorage.getItem('cnAiKey')||''}catch(e){return ''}}
+function aiKey(){return ''}
 async function aiLookup(term){
  const c=new AbortController(),tm=setTimeout(()=>c.abort(),25000);
  try{const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:c.signal,headers:{'content-type':'application/json','x-api-key':aiKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:AI_MODEL,max_tokens:700,messages:[{role:'user',content:AI_PROMPT+term}]})});
@@ -391,9 +423,6 @@ async function pivotLookup(term){
  const kos=await Promise.all(en.map(w=>getJson(gUrl('en','ko',w)).then(gText).catch(()=>'')));
  return {en,pos,cands:[...new Set(kos.filter(Boolean))]}}
 function showCands(d){const box=$('foundCands');box.innerHTML=(d.cands||[]).map(c=>`<button class="ghost" data-c="${esc(c)}">${esc(c)}</button>`).join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('ko').value=b.dataset.c;$('foundKo').textContent=b.dataset.c})}
-$('aiKey').value=aiKey();$('aiStatus').textContent=aiKey()?'AI 사전 사용 중':'미사용 (내장 사전 + 번역 사전으로 조회)';
-$('aiSave').onclick=()=>{const v=$('aiKey').value.trim();try{localStorage.setItem('cnAiKey',v)}catch(e){}$('aiStatus').textContent=v?'저장됨 · 다음 조회부터 AI 사전 사용':'키를 입력해 주세요'};
-$('aiClear').onclick=()=>{try{localStorage.removeItem('cnAiKey')}catch(e){}$('aiKey').value='';$('aiStatus').textContent='삭제됨 · 번역 사전으로 조회'};
 
 /* ===== HSK 1~6급 공식 단어 목록(4,991개): 급수·품사 기준 데이터 ===== */
 const HSK_RAW=`1|동사|爱 吃 打电话 读 对不起 工作 回 会 叫 开 看 看见 来 买 没关系 能 请 去 认识 是 睡觉 说话 听 喂 喜欢 下 下雨 想 写 谢谢 学习 有 再见 住 坐 做
@@ -1535,11 +1564,16 @@ function acUI(){const on=!!SYNC.user;$('acctOut').classList.toggle('hidden',on);
 window.addEventListener('fb-none',()=>{$('acctInfo').textContent='클라우드 로그인이 아직 설정되지 않았어요. firebase-config.js에 설정값을 넣으면 켜져요. 지금은 이 기기에만 저장돼요.';['acLogin','acSignup','acReset'].forEach(i=>$(i).disabled=true)});
 window.addEventListener('fb-ready',()=>{FB.onUser(u=>{SYNC.user=u;acUI();if(u)firstSync()})});
 $('acLogin').onclick=async()=>{try{acSet('로그인 중…');await FB.signIn($('acEmail').value.trim(),$('acPw').value)}catch(e){acSet(fbMsg(e))}};
-$('acSignup').onclick=async()=>{try{acSet('가입 중…');await FB.signUp($('acEmail').value.trim(),$('acPw').value)}catch(e){acSet(fbMsg(e))}};
+$('acSignup').onclick=async()=>{if(!$('acAgree').checked){acSet('가입하려면 개인정보 수집·이용에 동의해 주세요.');return}try{acSet('가입 중…');await FB.signUp($('acEmail').value.trim(),$('acPw').value)}catch(e){acSet(fbMsg(e))}};
 $('acReset').onclick=async()=>{const e=$('acEmail').value.trim();if(!e){acSet('이메일을 입력해 주세요.');return}try{await FB.reset(e);acSet('재설정 메일을 보냈어요. 스팸함도 확인해 주세요.')}catch(x){acSet(fbMsg(x))}};
 $('acSync').onclick=firstSync;
+$('acDelete').onclick=async()=>{if(!confirm('계정과 클라우드에 저장된 단어장이 모두 삭제되며 되돌릴 수 없어요. 계속할까요?'))return;const pw=prompt('본인 확인을 위해 비밀번호를 입력해 주세요.');if(!pw)return;try{acSet('삭제 중…');await FB.deleteAccount(pw);SYNC.user=null;['cnUid','cnRev'].forEach(k=>localStorage.removeItem(k));SYNC.rev=0;SYNC.dirty=true;localStorage.setItem('cnDirty','1');acUI();acSet('계정과 클라우드 데이터를 삭제했어요. 이 기기의 단어장은 남아 있어요.')}catch(e){acSet(fbMsg(e))}};
 $('acLogout').onclick=async()=>{if(SYNC.dirty&&!(await pushCloud())&&!confirm('아직 동기화되지 않은 변경이 있어요. 로그아웃하면 이 기기의 단어가 사라집니다. 계속할까요?'))return;await FB.signOut();SYNC.user=null;words=[];['cnWords','cnUid','cnRev','cnDirty'].forEach(k=>localStorage.removeItem(k));SYNC.dirty=false;SYNC.rev=0;acUI();render();showCard();acSet('로그아웃했어요.')};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+$('answerPyBtn').onclick=()=>{const el=$('answerResult');el.classList.toggle('hidepy');$('answerPyBtn').textContent=el.classList.contains('hidepy')?'병음 보기':'병음 숨기기'};
+attachTok($('answerResult'));
+$('quizMode').value=localStorage.getItem('cnQuizMode')||'cn2ko';$('quizMode').onchange=()=>{localStorage.setItem('cnQuizMode',$('quizMode').value);qIndex=0;showQuiz()};
+function applyPyMode(){[['dailyCn','dailyPyToggle'],['flashCn','flashPyBtn'],['quizCn','quizPyBtn']].forEach(([c,b])=>{$(c).classList.toggle('hidepy',pyMode==='hide');$(b).textContent=pyMode==='hide'?'병음 보기':'병음 숨기기'});$('dailyEx').classList.toggle('hidepy',pyMode==='hide');document.querySelectorAll('[data-pm]').forEach(x=>x.classList.toggle('on',x.dataset.pm===pyMode))}
 render();showCard();applyPyMode();
 </script>
 <script type="module">
@@ -1556,6 +1590,7 @@ render();showCard();applyPyMode();
   signOut:()=>Au.signOut(auth),
   reset:e=>Au.sendPasswordResetEmail(auth,e),
   async pull(){const s=await Fs.getDoc(Fs.doc(db,'users',auth.currentUser.uid));return s.exists()?s.data():null},
+  async deleteAccount(pw){const u=auth.currentUser;await Au.reauthenticateWithCredential(u,Au.EmailAuthProvider.credential(u.email,pw));await Fs.deleteDoc(Fs.doc(db,'users',u.uid));await Au.deleteUser(u)},
   async push(words,rev){await Fs.setDoc(Fs.doc(db,'users',auth.currentUser.uid),{words,rev,updatedAt:Date.now()})}
  };
  window.dispatchEvent(new Event('fb-ready'));

@@ -7,15 +7,17 @@
 .opt{display:block;width:100%;text-align:left;margin:6px 0;transition:background .2s,border-color .2s,color .2s}.opt.wrong{background:#f8d7d3;border-color:#c0392b;color:#8b1a10;animation:shake .45s}.opt.right{background:#d6ecd8;border-color:#2e7d4f;color:#1f5a36;animation:pop .4s}.opt.wrong:disabled,.opt.right:disabled{opacity:1}@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-9px)}30%{transform:translateX(8px)}45%{transform:translateX(-6px)}60%{transform:translateX(5px)}75%{transform:translateX(-3px)}}@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}.pyset{display:flex;gap:6px;align-items:center;margin-top:10px;font-size:12px}.pyset button{padding:4px 12px;font-size:12px;background:transparent;border:1px solid #e6c98f;color:#fff8eb}.pyset button.on{background:#fff8eb;color:var(--deep)}.bad{background:#f8d7d3;color:#a8322b;text-decoration:line-through;border-radius:3px}.miss{background:#d6ecd8;color:#1f5a36;font-weight:700;border-radius:3px}.cmp{font:600 20px "Noto Serif SC","Songti SC",serif;line-height:1.8;margin:2px 0 8px}
 .wordrow.known{background:#eef5ea;border-left:4px solid var(--jade);padding-left:10px;border-radius:8px}.wordrow.known strong{color:#2f5d46}.card.known{background:#eef5ea;border-color:#a9c9ab}.card.known .cn{color:#2f5d46}
 .cn.small{font-size:24px}.opt.big{font-size:20px;font-family:"Noto Serif SC","Songti SC",serif}.exzh{line-height:2.3}.exzh ruby,.cmp ruby{ruby-position:over}.exzh rt,.cmp rt{font:500 10px system-ui,-apple-system,sans-serif;color:var(--jade);letter-spacing:0}.hidepy rt{visibility:hidden}.cmp{line-height:2.5}
+.wordrow{flex-wrap:wrap}.wordrow .word-actions{flex:1 1 100%;grid-template-columns:repeat(3,1fr)}.wordrow .word-actions button{font-size:12px}
+.modal{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}.modal .card{max-width:420px;width:100%;max-height:90vh;overflow:auto;margin:0}
 </style></head><body><main>
 <header><h1>我的中文词笺</h1><div class="pyset"><span>병음</span><button data-pm="show">표시</button><button data-pm="hide">숨김</button></div></header>
-<section class="panel"><div class="card center" style="margin:0"><small>오늘의 단어</small><div class="toggleline"><button class="ghost" id="dailyPyToggle">병음 보기</button><button class="ghost" id="dailyKoToggle">뜻 보기</button><button class="ghost" id="dailyExToggle">예문 보기</button></div><div class="cn" id="dailyCn">단어를 불러오는 중…</div><div id="dailyMeta" class="notice center"></div><div id="dailyPy" class="py hidden"></div><div id="dailyKo" class="meaning hidden"></div><div class="toggleline"><button class="secondary" id="dailyAdd">+ 단어장에 추가</button><button class="ghost" id="dailyNext">다른 단어</button></div><div id="dailyEx" class="hidden"></div><div id="wordPop" class="wordpop hidden"></div></div></section>
+<section class="panel"><div class="card center" style="margin:0"><small>오늘의 단어</small><div class="toggleline"><button class="ghost" id="dailyPyToggle">병음 보기</button><button class="ghost" id="dailyKoToggle">뜻 보기</button><button class="ghost" id="dailyExToggle">예문 보기</button></div><div class="cn" id="dailyCn">단어를 불러오는 중…</div><div id="dailyMeta" class="notice center"></div><div id="dailyPy" class="py hidden"></div><div id="dailyKo" class="meaning hidden"></div><div class="toggleline"><button class="secondary" id="dailyAdd">+ 단어장에 추가</button><button class="ghost" id="dailyNext">다른 단어</button><button class="ghost" id="dailyReport">🚩 뜻 신고</button></div><div id="dailyEx" class="hidden"></div><div id="wordPop" class="wordpop hidden"></div></div></section>
 <nav class="tabs primary-tabs"><button class="active" data-tab="cards">플래시카드</button><button data-tab="quiz" class="">객관식</button><button data-tab="practice" class="">작문 연습</button></nav>
 <section id="add" class="panel hidden"><h2>단어 등록</h2><label>중국어 한자</label><input id="cn" placeholder="예: 喜欢" autocomplete="off"><div id="dictStatus" class="status">한자를 입력하면 온라인 사전에서 자동 조회합니다.</div>
-<div id="lookupResult" class="result hidden"><div class="cn" id="foundCn"></div><div class="py" id="foundPy"></div><div class="meaning" id="foundKo"></div><div id="foundCands" class="toggleline"></div><div class="notice center" id="foundMeta"></div></div>
-<label>병음</label><input id="py" placeholder="사전에서 자동 입력"><label>한국어 뜻</label><input id="ko" placeholder="사전에서 자동 입력"><div class="row"><div><label>품사</label><select id="pos"><option>기타</option><option>동사</option><option>명사</option><option>형용사</option><option>부사</option><option>대명사</option><option>양사</option><option>개사</option><option>조사</option><option>접속사</option><option>수사</option></select></div><div><label>HSK 급수</label><select id="hsk"><option>미분류</option><option>1급</option><option>2급</option><option>3급</option><option>4급</option><option>5급</option><option>6급</option></select></div></div><button id="addWord" style="width:100%">단어 등록 완료</button><p class="notice">한자를 입력하면 온라인 번역 사전과 병음 변환기를 통해 자동 조회합니다. 자동 조회 결과는 문맥에 따라 다를 수 있으므로 등록 전에 확인해 주세요.</p></section>
-<section id="list" class="panel hidden"><div class="row"><h2 style="margin:0">단어 관리</h2><button id="exportBtn" class="ghost fit">백업</button></div><p id="wordCount" class="notice" style="margin:7px 0 12px">현재 등록된 단어 : 0개</p><div class="filtergrid"><div><label>암기 상태</label><select id="fKnown"><option value="all">전체</option><option value="known">암기 완료</option><option value="unknown">미암기</option></select></div><div><label>품사</label><select id="fPos"><option value="all">전체 품사</option><option>명사</option><option>동사</option><option>형용사</option><option>부사</option><option>대명사</option><option>양사</option><option>개사</option><option>조사</option><option>접속사</option><option>수사</option><option>기타</option></select></div><div><label>HSK</label><select id="fHsk"><option value="all">전체 급수</option><option>1급</option><option>2급</option><option>3급</option><option>4급</option><option>5급</option><option>6급</option><option>미분류</option></select></div></div><div class="row"><div><label>정렬</label><select id="fSort"><option value="new">최근 등록순</option><option value="cn">한자순</option><option value="hsk">급수순</option><option value="pos">품사순</option></select></div><div><label>백업 불러오기</label><input type="file" id="importFile" accept="application/json"></div></div><div id="wordList"><p class="muted">조건에 맞는 단어가 없습니다.</p></div></section>
-<section id="cards" class="panel"><h2>플래시카드</h2><div class="center muted" id="cardProgress">먼저 단어를 등록해 주세요</div><div class="card center"><div class="toggleline"><button class="ghost" id="flashPyBtn">병음 보기</button><button class="ghost" id="flashKoBtn">뜻 보기</button></div><div class="cn" id="flashCn">단어가 없습니다</div><div class="py hidden" id="flashPy"></div><div class="meaning hidden" id="flashKo"></div></div><div class="row"><button class="secondary" id="prevCard">이전</button><button id="nextCard">다음</button></div><div class="row" style="margin-top:8px"><button class="ghost" id="markUnknown">아직 헷갈려요</button><button class="secondary" id="markKnown">암기 완료 ✓</button></div></section>
+<div id="lookupResult" class="result hidden"><div class="cn" id="foundCn"></div><div class="py" id="foundPy"></div><div class="meaning" id="foundKo"></div><div id="foundCands" class="toggleline"></div><div class="notice center" id="foundMeta"></div><div class="center"><button class="ghost" id="addReport" style="font-size:12px;padding:6px 10px">🚩 뜻 신고</button></div></div>
+<label>병음</label><input id="py" placeholder="사전에서 자동 입력"><label>한국어 뜻</label><input id="ko" placeholder="사전에서 자동 입력"><div class="row"><div><label>품사</label><select id="pos"><option>기타</option><option>동사</option><option>명사</option><option>형용사</option><option>부사</option><option>대명사</option><option>양사</option><option>개사</option><option>조사</option><option>접속사</option><option>수사</option></select></div><div><label>HSK 급수</label><select id="hsk"><option>미분류</option><option>1급</option><option>2급</option><option>3급</option><option>4급</option><option>5급</option><option>6급</option></select></div></div><p class="notice" style="margin:4px 0 10px">※ 자동 입력된 뜻과 품사가 다른 단어는 직접 수정 가능합니다.</p><button id="addWord" style="width:100%">단어 등록 완료</button><p class="notice">한자를 입력하면 온라인 번역 사전과 병음 변환기를 통해 자동 조회합니다. 자동 조회 결과는 문맥에 따라 다를 수 있으므로 등록 전에 확인해 주세요.</p></section>
+<section id="list" class="panel hidden"><div class="row"><h2 style="margin:0">단어 관리</h2><button id="exportBtn" class="ghost fit">백업</button></div><p id="wordCount" class="notice" style="margin:7px 0 8px">현재 등록된 단어 : 0개</p><input id="fSearch" placeholder="🔍 한자·병음·뜻 검색" autocomplete="off"><div class="filtergrid"><div><label>암기 상태</label><select id="fKnown"><option value="all">전체</option><option value="known">암기 완료</option><option value="unknown">미암기</option></select></div><div><label>품사</label><select id="fPos"><option value="all">전체 품사</option><option>명사</option><option>동사</option><option>형용사</option><option>부사</option><option>대명사</option><option>양사</option><option>개사</option><option>조사</option><option>접속사</option><option>수사</option><option>기타</option></select></div><div><label>HSK</label><select id="fHsk"><option value="all">전체 급수</option><option>1급</option><option>2급</option><option>3급</option><option>4급</option><option>5급</option><option>6급</option><option>미분류</option></select></div></div><div class="row"><div><label>정렬</label><select id="fSort"><option value="new">최근 등록순</option><option value="cn">한자순</option><option value="hsk">급수순</option><option value="pos">품사순</option></select></div><div><label>백업 불러오기</label><input type="file" id="importFile" accept="application/json"></div></div><div id="editBox" class="card hidden"><h3 style="margin-top:0">단어 수정</h3><label>한자</label><input id="edCn"><label>병음</label><input id="edPy"><label>한국어 뜻</label><input id="edKo"><div class="row"><div><label>품사</label><select id="edPos"><option>기타</option><option>동사</option><option>명사</option><option>형용사</option><option>부사</option><option>대명사</option><option>수사</option><option>양사</option><option>개사</option><option>조사</option><option>접속사</option></select></div><div><label>HSK</label><select id="edHsk"><option>미분류</option><option>1급</option><option>2급</option><option>3급</option><option>4급</option><option>5급</option><option>6급</option></select></div></div><div class="notice" id="edHint"></div><div class="row" style="margin:8px 0"><button class="ghost" id="edDict">사전에서 뜻 불러오기</button><button class="ghost" id="edReport">🚩 뜻 신고</button></div><div class="row"><button class="ghost" id="edCancel">취소</button><button id="edSave">저장</button></div></div><div id="wordList"><p class="muted">조건에 맞는 단어가 없습니다.</p></div><div class="row" style="margin-top:12px"><button class="ghost" id="pgPrev">이전</button><div class="center muted" id="pgInfo" style="flex:1.5"></div><button class="ghost" id="pgNext">다음</button></div><button class="ghost" id="fixDict" style="width:100%;margin-top:14px">내장 사전으로 뜻 교정</button></section>
+<section id="cards" class="panel"><h2>플래시카드</h2><div class="center muted" id="cardProgress">먼저 단어를 등록해 주세요</div><div class="card center"><div class="toggleline"><button class="ghost" id="flashPyBtn">병음 보기</button><button class="ghost" id="flashKoBtn">뜻 보기</button><button class="ghost" id="flashReport">🚩 신고</button></div><div class="cn" id="flashCn">단어가 없습니다</div><div class="py hidden" id="flashPy"></div><div class="meaning hidden" id="flashKo"></div></div><div class="row"><button class="secondary" id="prevCard">이전</button><button id="nextCard">다음</button></div><div class="row" style="margin-top:8px"><button class="ghost" id="markUnknown">아직 헷갈려요</button><button class="secondary" id="markKnown">암기 완료 ✓</button></div><button class="ghost" id="shuffleBtn" style="width:100%;margin-top:8px">🔀 섞기</button></section>
 <section id="quiz" class="panel hidden"><h2>객관식 테스트</h2><select id="quizMode"><option value="cn2ko">한자 → 뜻</option><option value="ko2cn">뜻 → 한자</option><option value="cn2py">한자 → 병음</option><option value="py2cn">병음 → 한자</option></select><div class="center muted" id="quizCount"></div><div class="card center"><div class="toggleline"><button class="ghost" id="quizPyBtn">병음 보기</button></div><div class="cn" id="quizCn">단어를 등록해 주세요</div><div class="py hidden" id="quizPy"></div></div><div id="quizOptions" class="options"></div><button id="nextQuiz" style="width:100%;margin-top:10px">다음 문제</button></section>
 <section id="practice" class="panel hidden"><h2>한국어 → 중국어 작문</h2><div class="row"><div><label>목표 HSK</label><select id="practiceHsk"><option>1급</option><option>2급</option><option>3급</option><option>4급</option><option>5급</option><option>6급</option></select></div><div><label>문제 유형</label><select id="practiceType"><option value="all">전체</option><option value="order">어순</option><option value="negative">부정문</option><option value="question">의문문</option><option value="particle">조사·양사</option></select></div></div><div class="sample"><small>한국어 작문 문제</small><div id="promptKo" style="font-weight:700;margin-top:6px">문제를 불러오는 중…</div></div><textarea id="answerInput" placeholder="중국어로 문장을 작성하세요"></textarea><div class="row"><button id="newPrompt" class="ghost">다른 문제</button><button id="checkAnswer">답안 확인</button></div><div class="toggleline" style="margin:4px 0"><button class="ghost" id="answerPyBtn">병음 보기</button></div><div id="answerResult" class="feedback hidden"></div><div id="answerPop" class="wordpop hidden"></div></section>
 <section id="account" class="panel hidden"><h2>계정</h2>
@@ -24,11 +26,13 @@
 <div id="acStatus" class="status" style="margin-top:8px"></div>
 <p class="notice">저장되는 것: 단어, 품사·급수, 암기 상태. 병음 표시 설정과 예문은 이 기기에만 저장돼요. 홈 화면에 설치한 앱과 브라우저는 저장소가 따로라서, 로그인하면 어디서든 같은 단어장이 나와요. 로그아웃하면 이 기기의 단어는 지워지고 클라우드에만 남아요.</p></section>
 <nav class="tabs secondary-tabs"><button data-tab="add" class="">단어 등록</button><button data-tab="list" class="">단어 관리</button><button data-tab="account" class="">계정</button></nav><p class="notice">단어장 데이터는 이 브라우저에 저장됩니다. 사전 조회에는 인터넷 연결이 필요합니다.</p>
+<div id="reportModal" class="modal hidden"><div class="card"><h3 style="margin-top:0">🚩 틀린 뜻 신고</h3><div id="rpWord" class="cn" style="font-size:30px;margin:4px 0"></div><div id="rpInfo" class="notice center"></div>
+<label>현재 표시된 뜻</label><input id="rpCur" readonly><label>올바른 뜻 (아는 경우)</label><input id="rpNew" placeholder="예: 좋아하다"><label>올바른 품사 (바꿔야 한다면)</label><select id="rpPos"><option value="">변경 없음</option><option>기타</option><option>동사</option><option>명사</option><option>형용사</option><option>부사</option><option>대명사</option><option>수사</option><option>양사</option><option>개사</option><option>조사</option><option>접속사</option></select><label>메모 (선택)</label><textarea id="rpNote" style="min-height:60px" placeholder="어떤 점이 이상한지 알려 주세요"></textarea>
+<p class="notice">보내는 내용: 단어, 현재 뜻·품사, 입력한 제안과 메모. 로그인 계정 정보는 포함되지 않아요.</p><div id="rpStatus" class="status"></div><div class="row"><button class="ghost" id="rpCancel">취소</button><button id="rpSend">신고 보내기</button></div></div></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.18.2/dist/index.js"></script>
 <script>
 const $=id=>document.getElementById(id);let words=JSON.parse(localStorage.getItem('cnWords')||'[]'),idx=0,qIndex=0,lookupTimer=null,lookupSeq=0;
-const DICT_URL='https://api.mymemory.translated.net/get';
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function save(){localStorage.setItem('cnWords',JSON.stringify(words));markDirty();render()}
 function render(){renderDaily();renderList()}
@@ -51,22 +55,34 @@ const KO_POS=['명사','동사','형용사','부사','대명사','양사','개�
 async function getJson(url){const c=new AbortController(),tm=setTimeout(()=>c.abort(),9000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error('서버 응답 오류 ('+r.status+')');return await r.json()}finally{clearTimeout(tm)}}
 async function lookupOnline(term){
  let py='';try{py=window.pinyinPro.pinyin(term)}catch(e){}
- const b=BUILTIN[term];if(b)return fixMeta(term,{py,ko:b.ko,pos:b.pos,hsk:b.hsk,src:'내장 사전'});
- let warn='';
- if(aiKey()){try{const a=await aiLookup(term);return fixMeta(term,{py,...a,src:'AI 사전'})}catch(e){warn='AI 사전 실패('+e.message+') → 번역 사전으로 대체'}}
- const [pv,dk]=await Promise.allSettled([pivotLookup(term),directKo(term)]);
- const P=pv.status==='fulfilled'?pv.value:{en:[],pos:'',cands:[]};
- let cands=[...P.cands];if(dk.status==='fulfilled'&&dk.value&&!cands.includes(dk.value))cands.push(dk.value);
- if(!cands.length){try{const d=await getJson(DICT_URL+'?q='+encodeURIComponent(term)+'&langpair=zh-CN|ko');const t=String(d?.responseData?.translatedText||'').replace(/<[^>]*>/g,'').trim();if(t&&t!==term)cands.push(t)}catch(x){}}
- if(!cands.length)throw Error('뜻을 찾지 못했습니다. 인터넷 연결을 확인하거나 직접 입력해 주세요.');
- return {py,ko:cands.slice(0,2).join(', '),pos:autoPos(term)!=='기타'?autoPos(term):(P.pos||'기타'),hsk:autoHsk(term),en:P.en,cands,warn,src:'번역 사전'}}
-let lastTerm='';$('cn').addEventListener('input',()=>{clearTimeout(lookupTimer);lastTerm='';$('lookupResult').classList.add('hidden');let t=$('cn').value.trim();if(!t){$('dictStatus').textContent='한자를 입력하면 온라인 사전에서 자동 조회합니다.';return}const seq=++lookupSeq;lookupTimer=setTimeout(async()=>{if(seq!==lookupSeq)return;$('dictStatus').textContent='온라인 사전 조회 중…';try{const d=await lookupOnline(t);if(seq!==lookupSeq||$('cn').value.trim()!==t)return;lastTerm=t;$('py').value=d.py;$('ko').value=d.ko;$('pos').value=d.pos;$('hsk').value=d.hsk;$('foundCn').textContent=t;$('foundPy').textContent=d.py||'병음 변환 결과 없음';$('foundKo').textContent=d.ko;$('foundMeta').textContent=d.pos+' · '+d.hsk+(d.en&&d.en.length?' · 영어: '+d.en.slice(0,3).join(', '):'');showCands(d);lastData={term:t,ex:d.ex};$('lookupResult').classList.remove('hidden');$('dictStatus').textContent=(d.py?'':'병음 변환기를 불러오지 못했습니다. 병음은 직접 입력해 주세요. ')+(d.warn?d.warn+' · ':'')+'조회 완료('+(d.src||'')+') · 뜻이 어색하면 아래 후보를 눌러 바꾸거나 직접 수정하세요.'}catch(e){if(seq===lookupSeq)$('dictStatus').textContent='자동 조회 실패: '+e.message+' (병음·뜻은 직접 입력할 수 있습니다.)'}},450)});
+ const ko=meaningOf(term),b=BUILTIN[term],en=ENDICT[term];
+ return fixMeta(term,{py,ko,pos:b?b.pos:'기타',hsk:'미분류',en:en?[en]:[],cands:[],src:ko?'내장 한국어 사전':'사전에 없음',noKo:!ko})}
+let lastTerm='';$('cn').addEventListener('input',()=>{clearTimeout(lookupTimer);lastTerm='';$('lookupResult').classList.add('hidden');let t=$('cn').value.trim();if(!t){$('dictStatus').textContent='한자를 입력하면 온라인 사전에서 자동 조회합니다.';return}const seq=++lookupSeq;lookupTimer=setTimeout(async()=>{if(seq!==lookupSeq)return;$('dictStatus').textContent='온라인 사전 조회 중…';try{const d=await lookupOnline(t);if(seq!==lookupSeq||$('cn').value.trim()!==t)return;lastTerm=t;$('py').value=d.py;$('ko').value=d.ko;$('pos').value=d.pos;$('hsk').value=d.hsk;$('foundCn').textContent=t;$('foundPy').textContent=d.py||'병음 변환 결과 없음';$('foundKo').textContent=d.ko||'한국어 뜻을 직접 입력해 주세요';$('foundMeta').textContent=d.pos+' · '+d.hsk+(d.en&&d.en.length?' · 영어 사전(참고): '+d.en.slice(0,3).join(', '):'');showCands(d);lastData={term:t,ex:d.ex,d};$('lookupResult').classList.remove('hidden');$('dictStatus').textContent=(d.py?'':'병음 변환기를 불러오지 못했습니다. 병음은 직접 입력해 주세요. ')+(d.noKo?'한국어 뜻이 사전에 아직 없어요. 영어 사전 뜻을 참고해 직접 입력해 주세요.':'내장 한국어 사전에서 찾았어요. 틀린 부분은 직접 수정하세요.')}catch(e){if(seq===lookupSeq)$('dictStatus').textContent='자동 조회 실패: '+e.message+' (병음·뜻은 직접 입력할 수 있습니다.)'}},450)});
 $('addWord').onclick=async()=>{let cn=$('cn').value.trim(),py=$('py').value.trim(),ko=$('ko').value.trim();if(!cn||!py||!ko){alert('한자·병음·뜻을 확인해 주세요. 사전 조회가 안 된 단어는 직접 입력할 수 있습니다.');return}let old=words.find(w=>w.cn===cn);let w={cn,py,ko,pos:$('pos').value,hsk:$('hsk').value,known:old?.known||false,ex:old?.ex};if(w.ex===undefined&&lastData&&lastData.term===cn&&Array.isArray(lastData.ex))w.ex=lastData.ex;if(w.ex===undefined){$('dictStatus').textContent='예문 불러오는 중…';const x=await getExamples(cn);if(Array.isArray(x))w.ex=x}if(old)words[words.indexOf(old)]=w;else words.push(w);['cn','py','ko'].forEach(k=>$(k).value='');$('lookupResult').classList.add('hidden');$('dictStatus').textContent='한자를 입력하면 자동으로 조회합니다.';save();alert('단어를 등록했습니다.')};
-function renderList(){let f=words.filter(w=>($('fKnown')?.value==='all'||($('fKnown')?.value==='known'?w.known:!w.known))&&($('fPos')?.value==='all'||w.pos===$('fPos').value)&&($('fHsk')?.value==='all'||w.hsk===$('fHsk').value));let sort=$('fSort')?.value||'new';f.sort((a,b)=>sort==='cn'?a.cn.localeCompare(b.cn):sort==='pos'?a.pos.localeCompare(b.pos):sort==='hsk'?String(a.hsk).localeCompare(String(b.hsk)):words.indexOf(b)-words.indexOf(a));$('wordCount').textContent=`현재 등록된 단어 : ${words.length}개`;$('wordList').innerHTML=f.length?f.map(w=>`<div class="wordrow${w.known?' known':''}"><div style="min-width:0;flex:1"><strong>${esc(w.cn)}</strong><small>${esc(w.py)} · ${esc(w.ko)}</small><span class="tag">${esc(w.pos)}</span><span class="tag">${esc(w.hsk)}</span><span class="tag">${w.known?'암기 완료':'미암기'}</span></div><div class="word-actions"><button class="secondary" onclick="toggleKnown('${esc(w.cn)}')">${w.known?'암기 취소':'암기 완료'}</button><button class="ghost" onclick="deleteWord('${esc(w.cn)}')">삭제</button></div></div>`).join(''):'<p class="muted">조건에 맞는 단어가 없습니다.</p>'}
-['fKnown','fPos','fHsk','fSort'].forEach(id=>$(id).onchange=renderList);window.toggleKnown=cn=>{let w=words.find(x=>x.cn===cn);if(w)w.known=!w.known;save()};window.deleteWord=cn=>{if(confirm(cn+' 단어를 삭제할까요?')){words=words.filter(w=>w.cn!==cn);save()}};
-function showCard(){if(!words.length){$('flashCn').closest('.card').classList.remove('known');$('flashCn').textContent='단어가 없습니다';$('cardProgress').textContent='먼저 단어를 등록해 주세요';return}idx=(idx+words.length)%words.length;let w=words[idx];$('cardProgress').textContent=`${idx+1} / ${words.length}`+(w.known?' · 암기 완료 ✓':'');$('flashCn').closest('.card').classList.toggle('known',!!w.known);setCn('flashCn',w,'flashPyBtn');$('flashPy').textContent=w.py;$('flashKo').textContent=w.ko;$('flashPy').classList.add('hidden');$('flashKo').classList.add('hidden');$('flashPyBtn').textContent='병음 보기';$('flashKoBtn').textContent='뜻 보기'}$('prevCard').onclick=()=>{idx--;showCard()};$('nextCard').onclick=()=>{idx++;showCard()};$('markKnown').onclick=()=>{if(words.length){words[idx%words.length].known=true;idx++;save();showCard()}};$('markUnknown').onclick=()=>{if(words.length){words[idx%words.length].known=false;idx++;save();showCard()}};
+let listPage=1;const PER=10;
+const unTone=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function renderList(){const q=unTone($('fSearch')?.value||'').trim();
+ let f=words.filter(w=>($('fKnown')?.value==='all'||($('fKnown')?.value==='known'?w.known:!w.known))&&($('fPos')?.value==='all'||w.pos===$('fPos').value)&&($('fHsk')?.value==='all'||w.hsk===$('fHsk').value)&&(!q||unTone(w.cn+' '+w.py+' '+w.ko).includes(q)));
+ const sort=$('fSort')?.value||'new';f.sort((a,b)=>sort==='cn'?a.cn.localeCompare(b.cn):sort==='pos'?a.pos.localeCompare(b.pos):sort==='hsk'?String(a.hsk).localeCompare(String(b.hsk)):words.indexOf(b)-words.indexOf(a));
+ const pages=Math.max(1,Math.ceil(f.length/PER));if(listPage>pages)listPage=pages;if(listPage<1)listPage=1;
+ const view=f.slice((listPage-1)*PER,listPage*PER);
+ $('wordCount').textContent=`현재 등록된 단어 : ${words.length}개`+(f.length!==words.length?` · 검색·필터 결과 ${f.length}개`:'');
+ $('wordList').innerHTML=view.length?view.map(w=>`<div class="wordrow${w.known?' known':''}"><div style="min-width:0;flex:1 1 100%"><strong>${esc(w.cn)}</strong><small>${esc(w.py)} · ${esc(w.ko||'(뜻 없음)')}</small><span class="tag">${esc(w.pos)}</span><span class="tag">${esc(w.hsk)}</span><span class="tag">${w.known?'암기 완료':'미암기'}</span></div><div class="word-actions"><button class="secondary" onclick="toggleKnown('${esc(w.cn)}')">${w.known?'암기 취소':'암기 완료'}</button><button class="ghost" onclick="editWord('${esc(w.cn)}')">수정</button><button class="ghost" onclick="deleteWord('${esc(w.cn)}')">삭제</button></div></div>`).join(''):'<p class="muted">조건에 맞는 단어가 없습니다.</p>';
+ $('pgInfo').textContent=`${listPage} / ${pages} 페이지`;$('pgPrev').disabled=listPage<=1;$('pgNext').disabled=listPage>=pages}
+['fKnown','fPos','fHsk','fSort'].forEach(id=>$(id).onchange=()=>{listPage=1;renderList()});window.toggleKnown=cn=>{let w=words.find(x=>x.cn===cn);if(w)w.known=!w.known;save()};window.deleteWord=cn=>{if(confirm(cn+' 단어를 삭제할까요?')){words=words.filter(w=>w.cn!==cn);save()}};
+let deckKeys=[];
+function reshuffle(){deckKeys=words.map(w=>w.cn);for(let i=deckKeys.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deckKeys[i],deckKeys[j]]=[deckKeys[j],deckKeys[i]]}}
+function deck(){const set=new Set(words.map(w=>w.cn));deckKeys=deckKeys.filter(k=>set.has(k));const have=new Set(deckKeys);words.forEach(w=>{if(!have.has(w.cn))deckKeys.splice(Math.floor(Math.random()*(deckKeys.length+1)),0,w.cn)});const m=new Map(words.map(w=>[w.cn,w]));return deckKeys.map(k=>m.get(k))}
+function showCard(){let d=deck();if(!d.length){$('flashCn').closest('.card').classList.remove('known');$('flashCn').textContent='단어가 없습니다';$('cardProgress').textContent='먼저 단어를 등록해 주세요';return}
+ if(idx>=d.length&&d.length>1){reshuffle();d=deck();idx=0}idx=(idx+d.length)%d.length;const w=d[idx];curCard=w;
+ $('cardProgress').textContent=`${idx+1} / ${d.length}`+(w.known?' · 암기 완료 ✓':'');$('flashCn').closest('.card').classList.toggle('known',!!w.known);
+ setCn('flashCn',w,'flashPyBtn');$('flashPy').textContent=w.py;$('flashKo').textContent=w.ko||'(뜻 없음)';$('flashPy').classList.add('hidden');$('flashKo').classList.add('hidden');$('flashKoBtn').textContent='뜻 보기'}
+$('prevCard').onclick=()=>{idx--;showCard()};$('nextCard').onclick=()=>{idx++;showCard()};
+$('markKnown').onclick=()=>{const d=deck();if(d.length){d[idx%d.length].known=true;idx++;save();showCard()}};
+$('markUnknown').onclick=()=>{const d=deck();if(d.length){d[idx%d.length].known=false;idx++;save();showCard()}};
+$('shuffleBtn').onclick=()=>{reshuffle();idx=0;qIndex=0;showCard()};
 function showQuiz(){const mode=$('quizMode').value,[qk,ak]={cn2ko:['cn','ko'],ko2cn:['ko','cn'],cn2py:['cn','py'],py2cn:['py','cn']}[mode];
- const pool=words.filter(w=>w[qk]&&w[ak]),el=$('quizCn'),pyLine=$('quizPyBtn').parentElement;
+ let pool=deck().filter(w=>w[qk]&&w[ak]);if(qIndex>0&&pool.length>1&&qIndex%pool.length===0){reshuffle();pool=deck().filter(w=>w[qk]&&w[ak])}const el=$('quizCn'),pyLine=$('quizPyBtn').parentElement;
  if(pool.length<2){el.className='cn small';el.textContent=words.length?'이 유형은 단어가 2개 이상 필요해요':'단어를 등록해 주세요';$('quizOptions').innerHTML='';$('quizCount').textContent='';pyLine.classList.add('hidden');return}
  const w=pool[qIndex%pool.length],seen=new Set([w[ak]]),dis=[];
  pool.filter(x=>x!==w).sort(()=>Math.random()-.5).forEach(x=>{if(!seen.has(x[ak])&&dis.length<3){seen.add(x[ak]);dis.push(x)}});
@@ -289,7 +305,98 @@ const DICT_RAW=`我|나|대명사|1
 十|십, 열|수사|1
 百|백|수사|2
 千|천|수사|2
-万|만|수사|3`;
+万|만|수사|3
+韩国|한국|명사|0
+首尔|서울|명사|0
+韩语|한국어|명사|0
+韩国人|한국인|명사|0
+日本|일본|명사|0
+美国|미국|명사|0
+英国|영국|명사|0
+法国|프랑스|명사|0
+德国|독일|명사|0
+俄罗斯|러시아|명사|0
+上海|상하이|명사|0
+香港|홍콩|명사|0
+台湾|대만|명사|0
+英语|영어|명사|0
+日语|일본어|명사|0
+外语|외국어|명사|0
+外国|외국|명사|0
+外国人|외국인|명사|0
+中国人|중국인|명사|0
+汉字|한자|명사|0
+拼音|병음|명사|0
+火锅|훠궈 (중국식 샤브샤브 전골)|명사|0
+泡菜|김치, 절임 채소|명사|0
+炒饭|볶음밥|명사|0
+奶茶|밀크티|명사|0
+红茶|홍차|명사|0
+绿茶|녹차|명사|0
+白酒|백주 (중국 증류주)|명사|0
+午饭|점심 식사|명사|0
+晚饭|저녁 식사|명사|0
+微信|위챗 (메신저)|명사|0
+邮件|우편물, 이메일|명사|0
+电子邮件|이메일|명사|0
+外卖|배달 음식|명사|0
+快递|택배|명사|0
+网购|온라인 쇼핑|명사|0
+视频|영상, 동영상|명사|0
+加油|힘내다, 파이팅|동사|0
+辛苦了|수고하셨어요|기타|0
+请问|실례지만, 말씀 좀 여쭐게요|동사|0
+没问题|문제없어요|기타|0
+太好了|정말 잘됐어요, 아주 좋아요|기타|0
+真的|정말, 진짜|부사|0
+一点儿|조금|기타|0
+有点儿|약간, 좀|부사|0
+别的|다른 것, 다른|대명사|0
+之前|이전, ~하기 전|명사|0
+之后|이후, ~한 후|명사|0
+有时候|가끔, 때로는|부사|0
+每天|매일|명사|0
+每年|매년|명사|0
+你好|안녕하세요|기타|0
+晚安|안녕히 주무세요|기타|0
+对了|참, 맞다|기타|0
+好的|좋아요, 알겠어요|기타|0
+是的|네, 그렇습니다|기타|0
+不是|아니다, 아니에요|동사|0
+没事|괜찮아요, 별일 없어요|기타|0
+慢走|살펴 가세요|기타|0
+欢迎光临|어서 오세요|기타|0
+多少钱|얼마예요|기타|0
+电话|전화|명사|0
+地铁站|지하철역|명사|0
+公交车|버스|명사|0
+火车|기차|명사|0
+高铁|고속철도|명사|0
+咖啡馆|카페|명사|0
+酒店|호텔|명사|0
+便利店|편의점|명사|0
+药店|약국|명사|0
+书店|서점|명사|0
+电影院|영화관|명사|0
+假期|휴가, 방학|명사|0
+大学|대학교|명사|0
+中学|중학교, 고등학교|명사|0
+小学|초등학교|명사|0
+大学生|대학생|명사|0
+烤鸭|오리구이|명사|0
+包子|(소를 넣은) 찐빵|명사|0
+馒头|만터우 (소 없는 찐빵)|명사|0
+豆腐|두부|명사|0
+网络|네트워크, 인터넷|명사|0
+短信|문자 메시지|명사|0
+软件|소프트웨어|명사|0
+直播|생방송, 라이브 방송|명사|0
+不好意思|미안합니다, 실례합니다|기타|0
+厕所|화장실|명사|0
+卫生间|화장실, 욕실|명사|0
+餐厅|식당, 레스토랑|명사|0
+现金|현금|명사|0
+学期|학기|명사|0`;
 const BUILTIN={};DICT_RAW.trim().split('\n').forEach(l=>{const [w,ko,pos,h]=l.split('|');BUILTIN[w]={ko,pos,hsk:h+'급'}});
 const EX_RAW=`有|我没有弟弟。|나는 남동생이 없어요.
 有|你明天有时间吗？|너는 내일 시간이 있니?
@@ -355,7 +462,7 @@ function exHtml(ex){return ex.map(e=>`<div class="exitem"><div class="exzh">${to
 let dailyCn=null,dailyInfo=null,dailyOff=0;
 function pyArr(t){try{const a=window.pinyinPro.pinyin(t,{type:'array',toneType:'symbol'});return a.length===[...t].length?a:null}catch(e){return null}}
 const HAN=/[\u4e00-\u9fff]/;
-function dailyPool(){return [...new Set([...Object.keys(EX),...Object.keys(HSKEX)])].filter(w=>{const m=HSKINFO[w]||BUILTIN[w];return m&&m.pos!=='조사'})}
+function dailyPool(){return [...new Set([...Object.keys(EX),...Object.keys(HSKEX)])].filter(w=>{const m=HSKINFO[w]||BUILTIN[w];return m&&m.pos!=='조사'&&meaningOf(w)})}
 function pickDaily(){const pool=dailyPool();if(!pool.length)return null;const day=Math.floor(Date.now()/864e5);let i=(((day*2654435761)>>>0)+dailyOff)%pool.length;
  for(let t=0;t<pool.length;t++){const w=pool[(i+t)%pool.length];if(!words.some(x=>x.cn===w))return w}return pool[i]}
 function updateDailyAdd(){const b=$('dailyAdd'),has=words.some(x=>x.cn===dailyCn);b.disabled=has;b.textContent=has?'✓ 단어장에 등록됨':'+ 단어장에 추가'}
@@ -369,7 +476,7 @@ async function renderDaily(force){
  $('dailyKo').textContent='뜻 불러오는 중…';updateDailyAdd();
  const box=$('dailyEx');box.innerHTML='';$('wordPop').classList.add('hidden');
  const exP=getExamples(w).then(x=>{if(dailyCn!==w)return;box.innerHTML=x&&x.length?exHtml(x):'<p class="notice">등록된 예문이 없습니다.</p>';box.classList.toggle('hidepy',$('dailyCn').classList.contains('hidepy'))});
- try{const k=BUILTIN[w]?BUILTIN[w].ko:(popCache[w]||(popCache[w]=await lookupOnline(w))).ko;if(dailyCn===w){info.ko=k;$('dailyKo').textContent=k}}catch(e){if(dailyCn===w)$('dailyKo').textContent='뜻을 불러오지 못했어요 (인터넷 연결을 확인해 주세요)'}
+ const k=meaningOf(w);info.ko=k;$('dailyKo').textContent=k;
  await exP}
 $('dailyNext').onclick=()=>{dailyOff+=1+Math.floor(Math.random()*40);renderDaily(true)};
 $('dailyAdd').onclick=()=>{const i=dailyInfo;if(!i||words.some(x=>x.cn===i.cn))return;if(!i.ko){alert('뜻을 아직 불러오지 못했어요. 잠시 후 다시 눌러 주세요.');return}words.push({cn:i.cn,py:i.py,ko:i.ko,pos:i.pos,hsk:i.hsk,known:false});save()};
@@ -388,8 +495,8 @@ async function showPop(t,pid){pid=pid||'wordPop';const p=$(pid),seq=++popSeq;p.c
  let info=words.find(w=>w.cn===t),reg=!!info;
  if(!info){info=popCache[t];if(!info)try{info=await lookupOnline(t);popCache[t]=info}catch(e){if(seq===popSeq)p.textContent=t+' · 조회 실패: '+e.message;return}}
  if(seq!==popSeq)return;
- p.innerHTML=`<strong style="font-size:20px;color:var(--deep)">${esc(t)}</strong> <span style="color:var(--jade)">${esc(info.py)}</span><div style="margin:6px 0">${esc(info.ko)}</div><span class="tag">${esc(info.pos)}</span><span class="tag">${esc(info.hsk)}</span> ${reg?'<span class="pill">단어장에 등록됨</span>':'<button class="secondary popAdd" style="margin-left:6px;padding:6px 10px;font-size:12px">+ 단어장에 추가</button>'}`;
- if(!reg)p.querySelector('.popAdd').onclick=()=>{if(words.some(w=>w.cn===t))return;words.push({cn:t,py:info.py,ko:info.ko,pos:info.pos,hsk:info.hsk,known:false,ex:info.ex});localStorage.setItem('cnWords',JSON.stringify(words));markDirty();renderList();updateDailyAdd();showPop(t,pid)}}
+ p.innerHTML=`<strong style="font-size:20px;color:var(--deep)">${esc(t)}</strong> <span style="color:var(--jade)">${esc(info.py)}</span><div style="margin:6px 0">${esc(info.ko||'(한국어 뜻이 사전에 없어요)')}</div>${!info.ko&&info.en&&info.en[0]?'<div class="notice">영어 사전(참고): '+esc(info.en[0])+'</div>':''}<span class="tag">${esc(info.pos)}</span><span class="tag">${esc(info.hsk)}</span> ${reg?'<span class="pill">단어장에 등록됨</span>':'<button class="secondary popAdd" style="margin-left:6px;padding:6px 10px;font-size:12px">+ 단어장에 추가</button>'} <button class="ghost reportBtn" style="padding:6px 10px;font-size:12px">🚩 뜻 신고</button>`;
+ p.querySelector('.reportBtn').onclick=()=>openReport({cn:t,py:info.py,ko:info.ko,pos:info.pos,hsk:info.hsk},pid==='answerPop'?'작문 첨삭 단어':'예문 단어');if(!reg)p.querySelector('.popAdd').onclick=()=>{if(words.some(w=>w.cn===t))return;words.push({cn:t,py:info.py,ko:info.ko||'',pos:info.pos,hsk:info.hsk,known:false,ex:info.ex});localStorage.setItem('cnWords',JSON.stringify(words));markDirty();renderList();updateDailyAdd();showPop(t,pid)}}
 function attachTok(el){el.addEventListener('click',e=>{const t=e.target.closest('.tok');if(t)showPop(t.dataset.w,t.dataset.p)});
  el.addEventListener('mouseover',e=>{const t=e.target.closest('.tok');clearTimeout(hv);if(t)hv=setTimeout(()=>showPop(t.dataset.w,t.dataset.p),350)});
  el.addEventListener('mouseout',()=>clearTimeout(hv))}
@@ -411,17 +518,6 @@ async function aiLookup(term){
   if(!j.ko)throw Error('응답 형식 오류');
   return {ko:String(j.ko),pos:P.includes(j.pos)?j.pos:'기타',hsk:/^[1-6]급$/.test(j.hsk)?j.hsk:'미분류',ex:(j.ex||[]).filter(e=>e&&e.zh&&e.ko).slice(0,3)}
  }finally{clearTimeout(tm)}}
-const gUrl=(sl,tl,q)=>'https://translate.googleapis.com/translate_a/single?client=gtx&sl='+sl+'&tl='+tl+'&dt=t&dt=bd&q='+encodeURIComponent(q);
-const gText=d=>(d[0]||[]).map(x=>x&&x[0]||'').join('').trim();
-async function directKo(term){const d=await getJson(gUrl('zh-CN','ko',term));const t=gText(d);return t&&t!==term?t:''}
-async function pivotLookup(term){
- let en=[],pos='';
- try{const d=await getJson(gUrl('zh-CN','en',term));const main=gText(d).toLowerCase();
-  if(Array.isArray(d[1])&&d[1].length){pos=POS_MAP[String(d[1][0][0]).toLowerCase()]||'';d[1].forEach(e=>(e[1]||[]).forEach(w=>en.push(String(w).toLowerCase())))}
-  if(main)en.unshift(main)}catch(e){}
- en=[...new Set(en)].slice(0,4);
- const kos=await Promise.all(en.map(w=>getJson(gUrl('en','ko',w)).then(gText).catch(()=>'')));
- return {en,pos,cands:[...new Set(kos.filter(Boolean))]}}
 function showCands(d){const box=$('foundCands');box.innerHTML=(d.cands||[]).map(c=>`<button class="ghost" data-c="${esc(c)}">${esc(c)}</button>`).join('');box.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('ko').value=b.dataset.c;$('foundKo').textContent=b.dataset.c})}
 
 /* ===== HSK 1~6급 공식 단어 목록(4,991개): 급수·품사 기준 데이터 ===== */
@@ -1570,6 +1666,5009 @@ $('acSync').onclick=firstSync;
 $('acDelete').onclick=async()=>{if(!confirm('계정과 클라우드에 저장된 단어장이 모두 삭제되며 되돌릴 수 없어요. 계속할까요?'))return;const pw=prompt('본인 확인을 위해 비밀번호를 입력해 주세요.');if(!pw)return;try{acSet('삭제 중…');await FB.deleteAccount(pw);SYNC.user=null;['cnUid','cnRev'].forEach(k=>localStorage.removeItem(k));SYNC.rev=0;SYNC.dirty=true;localStorage.setItem('cnDirty','1');acUI();acSet('계정과 클라우드 데이터를 삭제했어요. 이 기기의 단어장은 남아 있어요.')}catch(e){acSet(fbMsg(e))}};
 $('acLogout').onclick=async()=>{if(SYNC.dirty&&!(await pushCloud())&&!confirm('아직 동기화되지 않은 변경이 있어요. 로그아웃하면 이 기기의 단어가 사라집니다. 계속할까요?'))return;await FB.signOut();SYNC.user=null;words=[];['cnWords','cnUid','cnRev','cnDirty'].forEach(k=>localStorage.removeItem(k));SYNC.dirty=false;SYNC.rev=0;acUI();render();showCard();acSet('로그아웃했어요.')};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+/* ===== 한국어 사전 (HSK 1~5급: 직접 번역) + 영어 사전 참고 뜻(CC-CEDICT 계열 HSK 데이터) ===== */
+const KO_RAW=`爱|사랑하다, 좋아하다
+八|8, 팔, 여덟
+爸爸|아빠
+杯子|컵, 잔
+北京|베이징
+本|권 (책을 세는 단위)
+不|~하지 않다, 아니다
+不客气|천만에요, 별말씀을요
+菜|요리, 채소
+茶|차
+吃|먹다
+出租车|택시
+打电话|전화를 걸다
+大|크다
+的|~의, ~한 (수식 표지)
+点|점, 시(시각), 주문하다
+电脑|컴퓨터
+电视|텔레비전
+电影|영화
+东西|물건, 것
+都|모두, 다
+读|읽다
+对不起|미안해요
+多|많다
+多少|얼마, 몇
+儿子|아들
+二|2, 이, 둘
+饭馆|식당
+飞机|비행기
+分钟|분 (시간 단위)
+高兴|기쁘다, 즐겁다
+个|개, 명 (범용 양사)
+工作|일하다, 일, 직업
+狗|개
+汉语|중국어
+好|좋다, 안녕, 잘
+喝|마시다
+和|~와, 그리고
+很|매우
+后面|뒤, 뒤쪽
+回|돌아가다, 돌아오다
+会|~할 줄 알다, ~할 것이다
+火车站|기차역
+几|몇
+家|집, 가정
+叫|~라고 부르다, 외치다
+今天|오늘
+九|9, 구, 아홉
+开|열다, 켜다, 운전하다
+看|보다
+看见|보이다, 눈에 들어오다
+块|조각, 위안 (양사)
+来|오다
+老师|선생님
+了|~했다 (완료·변화)
+冷|춥다, 차다
+里|안, 속
+零|영, 0
+六|6, 육, 여섯
+妈妈|엄마
+吗|~입니까? (의문)
+买|사다
+猫|고양이
+没|~하지 않았다, 없다
+没关系|괜찮아요
+米饭|쌀밥
+名字|이름
+明天|내일
+哪|어느, 어디
+那|저, 그, 저것
+呢|~는요? (의문·강조)
+能|~할 수 있다
+你|너, 당신
+年|해, 년
+女儿|딸
+朋友|친구
+漂亮|예쁘다
+苹果|사과
+七|7, 칠, 일곱
+前面|앞, 앞쪽
+钱|돈
+请|청하다, ~해 주세요
+去|가다
+热|덥다, 뜨겁다
+人|사람
+认识|알다, 안면이 있다
+日|해, 날, 일
+三|3, 삼, 셋
+商店|상점, 가게
+上|위, 오르다
+上午|오전
+少|적다
+什么|무엇, 무슨
+十|10, 십, 열
+时候|때, 시간
+是|~이다
+书|책
+谁|누구
+水|물
+水果|과일
+睡觉|자다, 잠자다
+说话|말하다
+四|4, 사, 넷
+岁|살, 세 (나이)
+他|그
+她|그녀
+太|너무, 매우
+天气|날씨
+听|듣다
+同学|같은 반 친구, 학우
+喂|여보세요
+我|나
+我们|우리
+五|5, 오, 다섯
+喜欢|좋아하다
+下|아래, 내려가다
+下午|오후
+下雨|비가 오다
+先生|선생님, ~씨, 남편
+现在|지금
+想|생각하다, ~하고 싶다, 그리워하다
+小|작다
+小姐|아가씨, ~양
+些|약간, 몇몇 (복수 양사)
+写|쓰다
+谢谢|감사합니다
+星期|요일, 주
+学生|학생
+学习|공부하다
+学校|학교
+一|1, 일, 하나
+衣服|옷
+医生|의사
+医院|병원
+椅子|의자
+有|있다, 가지고 있다
+月|달, 월
+再见|안녕히 계세요, 또 만나요
+在|~에 있다, ~에서
+怎么|어떻게, 왜
+怎么样|어때요, 어떻게
+这|이, 이것
+中国|중국
+中午|점심때, 정오
+住|살다, 묵다
+桌子|탁자, 책상
+字|글자
+昨天|어제
+坐|앉다, 타다
+做|하다, 만들다
+吧|~하자, ~일걸요 (제안·추측)
+白|희다, 하얗다
+百|백, 100
+帮助|돕다, 도움
+报纸|신문
+比|~보다, 비교하다
+便宜|싸다
+别|~하지 마라, 다른
+唱歌|노래하다
+出|나가다, 나오다
+穿|입다, 신다
+船|배
+次|번, 횟수 (양사)
+从|~부터, ~에서
+错|틀리다, 잘못
+打篮球|농구를 하다
+大家|모두, 여러분
+但是|그러나
+到|도착하다, ~까지
+得|~하는 정도가 (보어 표지), 얻다
+弟弟|남동생
+第一|첫째, 제일
+懂|이해하다, 알다
+房间|방
+非常|매우, 아주
+服务员|종업원
+高|높다, 키가 크다
+告诉|알리다, 말해 주다
+哥哥|형, 오빠
+给|주다, ~에게
+公共汽车|버스
+公斤|킬로그램
+公司|회사
+贵|비싸다, 귀하다
+还|아직, 또, 여전히
+孩子|아이
+好吃|맛있다
+号|일(날짜), 번호
+黑|검다, 까맣다
+红|붉다, 빨갛다
+欢迎|환영하다
+回答|대답하다
+机场|공항
+鸡蛋|달걀
+件|벌, 건 (옷·일의 양사)
+教室|교실
+介绍|소개하다
+姐姐|누나, 언니
+近|가깝다
+进|들어가다, 들어오다
+就|곧, 바로, 그러면
+觉得|~라고 느끼다, 생각하다
+咖啡|커피
+开始|시작하다
+考试|시험, 시험을 치르다
+可能|아마도, 가능하다
+可以|~해도 된다, ~할 수 있다
+课|수업, 과
+快|빠르다, 곧
+快乐|즐겁다, 행복하다
+累|피곤하다
+离|~에서 떨어져, 떠나다
+两|둘 (양사 앞)
+路|길
+旅游|여행하다, 여행
+卖|팔다
+慢|느리다
+忙|바쁘다
+每|매, ~마다
+妹妹|여동생
+门|문
+男人|남자
+您|당신 (존칭)
+牛奶|우유
+女人|여자
+旁边|옆
+跑步|달리다, 조깅하다
+票|표, 티켓
+妻子|아내
+起床|일어나다
+千|천, 1000
+晴|맑다
+去年|작년
+让|~하게 하다, 양보하다
+上班|출근하다
+身体|몸, 건강
+生病|병이 나다
+生日|생일
+时间|시간
+事情|일, 사건
+手表|손목시계
+手机|휴대전화
+送|보내다, 배웅하다, 선물하다
+所以|그래서
+它|그것
+踢|차다
+题|문제
+跳舞|춤추다
+外|밖, 외국
+完|끝나다, 마치다
+玩|놀다
+晚上|저녁, 밤
+为|~을 위해, ~이 되다
+问|묻다
+问题|문제, 질문
+希望|희망하다, 희망
+洗|씻다, 빨다
+西瓜|수박
+向|~를 향해
+小时|시간 (단위)
+笑|웃다
+新|새롭다
+姓|성이 ~이다, 성씨
+休息|쉬다
+雪|눈
+颜色|색깔
+眼睛|눈
+羊肉|양고기
+药|약
+要|필요하다, ~하려고 하다, 원하다
+也|~도
+一起|함께
+已经|이미
+意思|뜻, 의미
+因为|~때문에
+阴|흐리다
+游泳|수영하다
+右边|오른쪽
+鱼|물고기
+元|위안 (중국 화폐 단위)
+远|멀다
+运动|운동하다, 운동
+再|다시, 또
+早上|아침
+张|장 (종이·탁자 양사)
+长|길다, 자라다
+丈夫|남편
+找|찾다
+着|~해 있다, ~하고 있다 (지속)
+真|정말, 진짜
+正在|~하고 있는 중이다
+知道|알다
+准备|준비하다
+自行车|자전거
+走|걷다, 가다
+最|가장
+左边|왼쪽
+阿姨|이모, 아주머니
+啊|아 (감탄·어기)
+矮|작다, 낮다
+爱好|취미
+安静|조용하다
+把|~을 (처치), 쥐다
+班|반
+搬|옮기다, 이사하다
+办法|방법
+办公室|사무실
+半|반, 절반
+帮忙|도와주다
+包|가방, 싸다
+饱|배부르다
+北方|북쪽, 북방
+被|~에게 ~당하다, 이불
+鼻子|코
+比较|비교적, 비교하다
+比赛|경기, 시합
+必须|반드시 ~해야 한다
+变化|변화, 변하다
+表示|나타내다, 표시하다
+表演|공연, 공연하다
+别人|다른 사람
+宾馆|호텔
+冰箱|냉장고
+才|비로소, 겨우
+菜单|메뉴판
+参加|참가하다
+草|풀
+层|층, 겹
+差|차이, 모자라다, 나쁘다
+超市|슈퍼마켓
+衬衫|셔츠
+成绩|성적
+城市|도시
+迟到|지각하다
+出现|나타나다
+除了|~을 제외하고, ~외에
+厨房|부엌
+春|봄
+词语|단어, 어휘
+聪明|똑똑하다
+打扫|청소하다
+打算|~할 계획이다, 계획
+带|지니다, 데리고 가다
+担心|걱정하다
+蛋糕|케이크
+当然|물론
+地|~하게 (부사어 표지), 땅
+地方|곳, 장소
+地铁|지하철
+地图|지도
+灯|등, 전등
+低|낮다
+电梯|엘리베이터
+电子|전자, 전자의
+东|동쪽
+冬|겨울
+动物|동물
+短|짧다
+段|단락, 구간 (양사)
+锻炼|단련하다, 운동하다
+多么|얼마나, 참
+饿|배고프다
+而且|게다가, 뿐만 아니라
+耳朵|귀
+发烧|열이 나다
+发现|발견하다, 알아차리다
+方便|편리하다
+放|놓다, 두다
+放心|안심하다
+分|나누다, 분 (시간·점수)
+附近|근처, 부근
+复习|복습하다
+敢|감히 ~하다
+感冒|감기, 감기에 걸리다
+干净|깨끗하다
+刚才|방금
+根据|~에 따르면, 근거
+跟|~와, 따라가다
+更|더욱
+公园|공원
+故事|이야기
+刮|(바람이) 불다, 깎다
+关|닫다, 끄다
+关系|관계
+关心|관심을 갖다, 걱정하다
+关于|~에 관하여
+国家|국가
+果汁|과일 주스
+过去|과거, 지나가다
+还是|아니면, 여전히, 역시
+害怕|무서워하다
+河|강
+黑板|칠판
+护照|여권
+花|꽃, (돈·시간을) 쓰다
+花园|정원
+画|그리다, 그림
+坏|나쁘다, 고장 나다
+环境|환경
+换|바꾸다
+黄|노랗다
+会议|회의
+或者|또는, 아니면
+机会|기회
+极|극히, 매우
+几乎|거의
+记得|기억하다
+季节|계절
+检查|검사하다, 점검하다
+简单|간단하다
+见面|만나다
+健康|건강, 건강하다
+讲|말하다, 설명하다
+角|뿔, 모퉁이, 각 (화폐 단위)
+脚|발
+教|가르치다
+接|받다, 마중하다, 잇다
+街道|거리
+节目|프로그램
+节日|명절, 기념일
+结婚|결혼하다
+结束|끝나다, 끝내다
+解决|해결하다
+借|빌리다, 빌려주다
+经常|자주, 늘
+经过|지나가다, 거치다
+经理|매니저, 사장
+久|오래되다, 오랫동안
+旧|낡다, 오래되다
+举行|열다, 거행하다
+句子|문장
+决定|결정하다
+可爱|귀엽다
+渴|목마르다
+刻|15분, 새기다
+客人|손님
+空调|에어컨
+口|입, 식구 (양사)
+哭|울다
+裤子|바지
+筷子|젓가락
+蓝|파랗다
+老|늙다, 오래된, 항상
+了解|이해하다, 알아보다
+离开|떠나다
+礼物|선물
+历史|역사
+脸|얼굴
+练习|연습하다
+辆|대 (차량 양사)
+邻居|이웃
+楼|건물, 층
+绿|초록색의
+马|말
+马上|곧, 즉시
+满意|만족하다
+帽子|모자
+米|쌀, 미터
+面包|빵
+面条|국수
+明白|이해하다, 분명하다
+拿|들다, 잡다
+奶奶|할머니 (친할머니)
+南|남쪽
+难|어렵다
+难过|슬프다, 힘들다
+年级|학년
+年轻|젊다
+鸟|새
+努力|노력하다
+爬山|등산하다
+盘子|접시
+胖|뚱뚱하다
+啤酒|맥주
+葡萄|포도
+普通话|표준 중국어
+其实|사실은
+其他|그 밖의, 다른
+奇怪|이상하다
+骑|(말·자전거 등을) 타다
+铅笔|연필
+清楚|분명하다, 명확하다
+秋|가을
+裙子|치마
+然后|그러고 나서
+热情|친절하다, 열정
+认为|~라고 여기다, 생각하다
+认真|성실하다, 진지하다
+容易|쉽다, ~하기 쉽다
+如果|만약
+伞|우산
+上网|인터넷을 하다
+生气|화내다
+声音|소리
+使|~하게 하다
+世界|세계
+瘦|마르다
+叔叔|삼촌, 아저씨
+舒服|편안하다
+树|나무
+数学|수학
+刷|닦다, 솔질하다
+双|쌍, 켤레 (양사)
+水平|수준
+司机|운전기사
+虽然|비록 ~이지만
+太阳|태양, 해
+糖|설탕, 사탕
+特别|특히, 특별하다
+疼|아프다
+提高|높이다, 향상시키다
+体育|체육
+甜|달다
+条|줄기, 마리 (길쭉한 것의 양사)
+同事|동료
+同意|동의하다
+头发|머리카락
+突然|갑자기
+图书馆|도서관
+腿|다리
+完成|완성하다, 마치다
+碗|그릇, 사발
+万|만, 10000
+忘记|잊다
+为了|~을 위해서
+为什么|왜
+位|분 (사람의 존칭 양사)
+文化|문화
+习惯|습관, 익숙하다
+洗手间|화장실
+洗澡|목욕하다, 샤워하다
+西|서쪽
+夏|여름
+先|먼저
+相同|서로 같다
+相信|믿다
+香蕉|바나나
+像|닮다, ~같다
+小心|조심하다
+校长|교장
+鞋|신발
+新闻|뉴스
+新鲜|신선하다
+信|편지, 믿다
+行李箱|여행 가방
+兴趣|흥미, 관심
+熊猫|판다
+需要|필요하다
+选择|선택하다
+眼镜|안경
+要求|요구하다, 요구
+爷爷|할아버지 (친할아버지)
+一般|보통, 일반적이다
+一边|한편으로, ~하면서
+一定|반드시, 꼭
+一共|전부, 합쳐서
+一会儿|잠시, 잠깐
+一样|같다
+一直|계속, 줄곧
+以后|이후
+以前|이전
+以为|~라고 (잘못) 생각하다
+音乐|음악
+银行|은행
+应该|~해야 한다
+影响|영향, 영향을 주다
+用|쓰다, 사용하다
+游戏|게임, 놀이
+有名|유명하다
+又|또, 다시
+遇到|만나다, 마주치다
+愿意|~하기를 원하다
+月亮|달
+越|~할수록, 넘다
+云|구름
+站|서다, 역
+照顾|돌보다
+照片|사진
+照相机|카메라
+着急|조급해하다, 초조하다
+只|단지, 마리 (동물 양사)
+中间|중간, 가운데
+终于|마침내
+种|종류, 심다
+重要|중요하다
+周末|주말
+主要|주요하다, 주로
+注意|주의하다
+祝|기원하다, 축하하다
+字典|자전, 사전
+自己|자기, 스스로
+总是|늘, 언제나
+最近|최근
+作业|숙제
+作用|작용, 효과
+爱情|애정, 사랑
+安排|안배하다, 마련하다
+安全|안전하다, 안전
+按时|제때에, 정해진 시간에
+按照|~에 따라
+暗|어둡다
+包括|포함하다
+保护|보호하다
+保证|보증하다, 보장하다
+报道|보도하다, 보도
+报名|신청하다, 등록하다
+抱|안다, 품다
+抱歉|미안해하다
+倍|배, 곱절
+本来|원래, 본래
+笨|어리석다, 둔하다
+笔记本|공책, 노트북
+毕业|졸업하다
+遍|번, 차례 (처음부터 끝까지 하는 횟수)
+标准|표준, 기준
+表达|표현하다
+表格|표, 양식
+表扬|칭찬하다
+饼干|과자, 쿠키
+并且|그리고, 게다가
+博士|박사
+不但|~뿐만 아니라
+不得不|어쩔 수 없이 ~하다
+不管|~에 관계없이, ~든지
+不过|그러나, 단지
+不仅|~뿐만 아니라
+部分|부분
+擦|닦다, 문지르다
+猜|추측하다, 알아맞히다
+材料|재료, 자료
+参观|견학하다, 참관하다
+差不多|거의, 비슷하다
+尝|맛보다
+场|번, 회, 차례 (경기·공연 양사)
+超过|넘다, 초과하다
+吵|시끄럽다, 말다툼하다
+成功|성공하다, 성공
+成熟|성숙하다, 익다
+成为|~이 되다
+诚实|성실하다, 정직하다
+乘坐|타다, 탑승하다
+吃惊|놀라다
+抽烟|담배를 피우다
+出差|출장 가다
+出发|출발하다
+出生|태어나다
+传真|팩스
+窗户|창문
+词典|사전
+从来|지금까지, 여태껏
+粗心|부주의하다, 덜렁대다
+答案|답, 정답
+打扮|꾸미다, 치장하다
+打扰|방해하다
+打印|인쇄하다, 프린트하다
+打折|할인하다
+打针|주사를 맞다
+大夫|의사
+大概|대략, 아마
+大使馆|대사관
+大约|대략, 약
+代表|대표, 대표하다
+代替|대체하다
+戴|(안경·모자 등을) 쓰다, 착용하다
+弹|튕기다, 연주하다
+当|~할 때, 담당하다
+当地|현지, 그 지방
+当时|당시
+刀|칼
+导游|가이드, 관광 안내원
+到处|곳곳, 도처
+到底|도대체, 결국
+道歉|사과하다
+地球|지구
+地址|주소
+得意|득의양양하다, 뽐내다
+等|등, 기다리다, 등급
+底|밑, 바닥
+调查|조사하다
+掉|떨어지다, 빠지다
+丢|잃어버리다, 버리다
+动作|동작
+堵车|차가 막히다
+肚子|배
+断|끊다, 끊어지다
+对|맞다, ~에게, ~에 대해
+对话|대화하다, 대화
+对面|맞은편, 건너편
+顿|끼니, 번 (식사·꾸짖음 양사)
+朵|송이 (꽃·구름 양사)
+儿童|어린이
+而|그리고, 그러나
+发|보내다, 발송하다, 생기다
+发生|발생하다, 일어나다
+发展|발전하다, 발전
+法律|법률
+翻译|번역하다, 통역하다
+烦恼|걱정, 고민하다
+反对|반대하다
+反映|반영하다, 보고하다
+范围|범위
+方法|방법
+方面|방면, 분야
+方向|방향
+访问|방문하다
+放弃|포기하다
+放暑假|여름 방학을 하다
+分之|~분의 (분수)
+份|부, 몫 (신문·직업 등의 양사)
+丰富|풍부하다
+风景|풍경
+否则|그렇지 않으면
+符合|부합하다, 들어맞다
+父亲|아버지
+负责|책임지다, 담당하다
+复印|복사하다
+复杂|복잡하다
+富|부유하다
+改变|바꾸다, 변하다
+感动|감동하다
+感觉|느낌, 느끼다
+感情|감정, 애정
+感谢|감사하다
+干|마르다, 건조하다, 하다
+干杯|건배하다
+干燥|건조하다
+刚刚|방금, 막
+高级|고급의
+个子|키
+各|각, 각각
+工具|도구
+工资|월급, 임금
+公里|킬로미터
+共同|공동의, 함께
+购物|쇼핑하다
+够|충분하다, 족하다
+估计|추측하다, 예상하다
+孤单|외롭다
+鼓励|격려하다
+鼓掌|박수 치다
+故意|일부러
+顾客|고객
+挂|걸다, 매달다
+关键|핵심, 관건
+观众|관중, 관객
+管理|관리하다
+光|빛, 오직, 텅 비다
+广播|방송, 방송하다
+广告|광고
+逛|거닐다, 구경하다
+规定|규정, 규정하다
+国际|국제의
+果然|과연, 역시
+过|지나다, 보내다, 건너다
+过程|과정
+咳嗽|기침하다
+海洋|바다, 해양
+害羞|부끄러워하다
+寒假|겨울 방학
+汗|땀
+航班|항공편
+好处|좋은 점, 이익
+好像|마치 ~같다
+号码|번호
+合格|합격하다, 합격
+合适|적합하다, 알맞다
+盒子|상자
+猴子|원숭이
+后悔|후회하다
+后来|그 후, 나중에
+厚|두껍다
+忽然|갑자기
+互相|서로
+护士|간호사
+怀疑|의심하다
+回忆|회상하다, 추억
+活动|활동, 움직이다
+活泼|활발하다
+火|불
+获得|얻다, 획득하다
+积极|적극적이다
+积累|쌓다, 축적하다
+基础|기초
+激动|감격하다, 흥분하다
+及时|제때에, 즉시
+即使|설령 ~하더라도
+极其|극히, 매우
+集合|모이다, 집합하다
+计划|계획, 계획하다
+记者|기자
+技术|기술
+既然|~인 이상, ~한 바에야
+继续|계속하다
+寄|부치다, 보내다
+加班|야근하다, 초과 근무하다
+加油站|주유소
+家具|가구
+假|가짜의, 거짓의
+价格|가격
+坚持|꾸준히 하다, 고수하다
+减肥|살을 빼다
+减少|줄이다, 줄다
+将来|장래, 미래
+奖金|상금, 보너스
+降低|낮추다, 내리다
+交|내다, 사귀다, 제출하다
+交流|교류하다
+交通|교통
+骄傲|자랑스럽다, 거만하다
+饺子|만두
+教授|교수
+教育|교육, 교육하다
+接受|받아들이다
+节约|절약하다
+结果|결과, 결국
+解释|설명하다, 해명하다
+尽管|비록 ~일지라도, 얼마든지
+紧张|긴장하다, 긴박하다
+进行|진행하다
+禁止|금지하다
+京剧|경극
+经济|경제
+经历|경험, 겪다
+经验|경험
+精彩|훌륭하다, 멋지다
+精神|정신, 활력
+警察|경찰
+竞争|경쟁하다
+竟然|뜻밖에, 의외로
+镜子|거울
+究竟|도대체, 결국
+举办|개최하다, 열다
+拒绝|거절하다
+距离|거리, 떨어지다
+开玩笑|농담하다
+看法|견해, 의견
+考虑|고려하다
+科学|과학
+棵|그루 (나무 양사)
+可怜|불쌍하다
+可是|그러나, 하지만
+可惜|아쉽다, 안타깝다
+肯定|확실하다, 긍정하다
+空气|공기
+恐怕|아마 ~일 것이다, 걱정되다
+苦|쓰다, 고생하다
+宽|넓다
+困|졸리다, 곤란하게 하다
+困难|어려움, 곤란하다
+扩大|확대하다
+垃圾桶|쓰레기통
+拉|당기다, 끌다
+辣|맵다
+来不及|(시간이 없어) 미처 ~하지 못하다
+来得及|늦지 않다, 시간이 닿다
+懒|게으르다
+浪费|낭비하다
+浪漫|낭만적이다
+老虎|호랑이
+冷静|침착하다, 냉정하다
+礼貌|예의, 예의 바르다
+理发|이발하다
+理解|이해하다
+理想|이상, 이상적이다
+力气|힘
+厉害|대단하다, 심하다
+例如|예를 들면
+俩|두 사람, 둘
+连|~조차, 잇다
+联系|연락하다, 연관
+凉快|시원하다
+亮|밝다
+聊天|수다 떨다, 이야기하다
+另外|그 밖에, 따로
+流泪|눈물을 흘리다
+流利|유창하다
+流行|유행하다
+留|남기다, 머무르다
+留学|유학하다
+律师|변호사
+乱|어지럽다, 무질서하다
+麻烦|귀찮게 하다, 번거롭다
+马虎|소홀하다, 건성이다
+满|가득 차다, 만족하다
+毛巾|수건
+美丽|아름답다
+梦|꿈
+密码|비밀번호
+免费|무료로 하다
+民族|민족
+母亲|어머니
+目的|목적
+耐心|인내심, 참을성이 있다
+难道|설마 ~란 말인가
+难受|괴롭다, 불편하다
+内|안, 내부
+内容|내용
+能力|능력
+年龄|나이
+农村|농촌
+弄|하다, 만지작거리다
+暖和|따뜻하다
+偶尔|가끔, 이따금
+排列|배열하다
+判断|판단하다
+陪|동반하다, 함께하다
+批评|비판하다, 꾸짖다
+皮肤|피부
+脾气|성격, 성질
+篇|편, 장 (글 양사)
+骗|속이다
+乒乓球|탁구
+平时|평소
+瓶子|병
+破|찢어지다, 깨지다
+普遍|보편적이다
+其次|그 다음
+其中|그중, 그 가운데
+起飞|이륙하다
+起来|일어나다, ~하기 시작하다
+气候|기후
+千万|부디, 제발
+签证|비자
+墙|벽, 담
+敲|두드리다
+桥|다리
+巧克力|초콜릿
+亲戚|친척
+轻|가볍다
+轻松|가뿐하다, 편안하다
+情况|상황, 사정
+请假|휴가를 내다, 결석 신청하다
+请客|한턱내다, 대접하다
+穷|가난하다
+区别|차이, 구별하다
+取|가지다, 찾다, 얻다
+全部|전부
+缺点|단점
+缺少|부족하다, 모자라다
+却|오히려, 그러나
+确实|확실히, 정말로
+群|무리, 떼
+然而|그러나
+热闹|떠들썩하다, 북적거리다
+人民币|인민폐 (중국 화폐)
+任何|어떤 ~도
+任务|임무
+扔|던지다, 버리다
+仍然|여전히
+日记|일기
+入口|입구
+软|부드럽다, 연하다
+散步|산책하다
+森林|숲
+沙发|소파
+伤心|슬퍼하다
+商量|상의하다
+稍微|약간, 조금
+社会|사회
+申请|신청하다
+深|깊다
+甚至|심지어
+生活|생활, 생활하다
+生命|생명
+省|아끼다, 성 (행정구역)
+剩|남다
+失败|실패하다
+失望|실망하다
+师傅|스승, 기사님 (존칭)
+狮子|사자
+湿润|촉촉하다, 습하다
+十分|매우, 충분히
+实际|실제, 실제적이다
+实在|정말, 참으로
+食品|식품
+使用|사용하다
+世纪|세기
+市场|시장
+试|시험하다, 시도하다
+适合|알맞다, 어울리다
+适应|적응하다
+收|받다, 거두다
+收入|수입
+收拾|정리하다, 치우다
+首都|수도
+首先|우선, 먼저
+受不了|견딜 수 없다
+受到|받다, 당하다
+售货员|판매원
+输|지다, 패하다
+熟悉|익숙하다, 잘 알다
+数量|수량
+数字|숫자
+帅|멋지다, 잘생기다
+顺便|~하는 김에
+顺利|순조롭다
+顺序|순서
+说明|설명하다, 설명
+硕士|석사
+死|죽다
+速度|속도
+塑料袋|비닐봉지
+酸|시다
+算|계산하다, ~인 셈이다
+随便|마음대로, 아무렇게나
+随着|~에 따라
+孙子|손자
+所有|모든, 소유하다
+台|대, 무대 (양사), 대만
+抬|들다, 들어 올리다
+态度|태도
+谈|이야기하다
+汤|국, 탕
+躺|눕다
+趟|번, 차례 (왕래 횟수 양사)
+讨论|토론하다
+讨厌|싫어하다, 귀찮다
+特点|특징
+提供|제공하다
+提前|앞당기다, 미리
+提醒|일깨우다, 상기시키다
+填空|빈칸을 채우다
+条件|조건
+停止|멈추다, 중지하다
+挺|꽤, 매우
+通过|통과하다, ~을 통해
+通知|알리다, 통지
+同情|동정하다
+推|밀다
+推迟|미루다, 연기하다
+脱|벗다
+袜子|양말
+完全|완전히
+网球|테니스
+网站|웹사이트
+往|~쪽으로, 향해 가다
+往往|자주, 종종
+危险|위험하다
+味道|맛, 냄새
+温度|온도
+文章|글, 문장
+握手|악수하다
+污染|오염시키다, 오염
+无|없다
+无聊|지루하다, 따분하다
+无论|~을 막론하고
+误会|오해하다, 오해
+吸引|끌어당기다, 매혹하다
+洗衣机|세탁기
+西红柿|토마토
+咸|짜다
+现代|현대
+限制|제한하다, 제한
+羡慕|부러워하다
+相反|반대로, 반대되다
+香|향기롭다, 맛있다
+详细|상세하다
+响|울리다, 소리
+消息|소식
+小说|소설
+效果|효과
+笑话|농담, 비웃다
+心情|기분
+辛苦|수고하다, 고생스럽다
+信任|신뢰하다
+信心|자신감
+信用卡|신용카드
+行|다니다, 괜찮다, 줄
+醒|깨다, 깨어나다
+兴奋|흥분하다, 설레다
+幸福|행복하다, 행복
+性别|성별
+性格|성격
+修|고치다, 수리하다
+许多|많은, 수많은
+血|피
+压力|압력, 스트레스
+牙膏|치약
+亚洲|아시아
+呀|아 (감탄·어기)
+严格|엄격하다
+严重|심각하다
+研究生|대학원생
+盐|소금
+演出|공연하다, 공연
+演员|배우
+阳光|햇빛
+养成|기르다, 형성하다
+样子|모양, 모습
+邀请|초대하다
+钥匙|열쇠
+也许|아마도
+叶子|잎
+页|쪽, 페이지
+一切|모든 것, 일체
+以|~로써, ~로
+亿|억
+艺术|예술
+意见|의견, 불만
+因此|그러므로, 이 때문에
+引起|일으키다, 야기하다
+饮料|음료
+印象|인상
+赢|이기다
+硬|딱딱하다, 단단하다
+永远|영원히
+勇敢|용감하다
+优点|장점
+优秀|우수하다
+幽默|유머, 유머러스하다
+尤其|특히
+由|~로부터, ~에 의해
+由于|~때문에
+有趣|재미있다
+友好|우호적이다
+友谊|우정
+于是|그래서, 그리하여
+愉快|유쾌하다, 즐겁다
+与|~와
+羽毛球|배드민턴
+语法|문법
+语言|언어
+预习|예습하다
+原来|알고 보니, 원래
+原谅|용서하다
+原因|원인
+圆|둥글다
+约会|약속, 데이트
+阅读|읽다, 독서
+允许|허락하다
+杂志|잡지
+咱们|우리 (듣는 사람 포함)
+暂时|잠시, 일시적
+脏|더럽다
+责任|책임
+增加|늘리다, 증가하다
+增长|증가하다, 늘다
+窄|좁다
+长城|만리장성
+长江|창장(양쯔강)
+招聘|채용하다, 모집하다
+著名|유명하다
+真正|진정한, 정말로
+整理|정리하다
+整齐|가지런하다
+正常|정상적이다
+正好|마침, 딱 맞다
+正确|정확하다, 옳다
+正式|정식의
+证明|증명하다, 증명서
+之|~의 (문어체 조사)
+支持|지지하다
+知识|지식
+直接|직접적인
+值得|~할 만하다, 가치가 있다
+职业|직업
+植物|식물
+只好|할 수 없이 ~하다
+只要|~하기만 하면
+指|가리키다, 손가락
+至少|적어도
+制造|제조하다
+质量|품질
+中文|중국어
+重点|중점, 핵심
+重视|중시하다
+重新|다시, 새로
+周围|주위
+猪|돼지
+逐渐|점점
+主动|자발적이다, 주도적이다
+主意|생각, 아이디어
+祝贺|축하하다
+专门|전문적으로, 일부러
+专业|전공, 전문적인
+赚|(돈을) 벌다
+撞|부딪치다
+准确|정확하다
+准时|시간을 지키다, 정시에
+仔细|꼼꼼하다, 자세하다
+自然|자연, 자연스럽다
+总结|총정리하다, 요약
+租|빌리다, 세내다
+组成|구성하다
+组织|조직하다, 조직
+嘴|입
+最好|가장 좋다, ~하는 게 제일 좋다
+最后|마지막, 마침내
+尊重|존중하다
+作者|작가, 저자
+座|좌석, 산·건물 양사
+座位|자리, 좌석
+做生意|장사하다
+唉|아 (탄식·대답), 에이
+爱护|아끼고 보호하다
+爱惜|소중히 여기다, 아끼다
+爱心|사랑하는 마음, 자비심
+安慰|위로하다
+安装|설치하다, 장착하다
+岸|기슭, 해안
+把握|(기회를) 잡다, 확신, 자신
+摆|놓다, 배열하다, 흔들다
+班主任|담임 선생님
+办理|처리하다, 수속하다
+傍晚|해질 무렵, 저녁 무렵
+棒|멋지다, 훌륭하다, 막대기
+包裹|소포, 싸다
+包含|포함하다
+包子|(소를 넣은) 찐빵
+薄|얇다, 적다, 싱겁다
+宝贝|보물, 귀염둥이
+宝贵|귀중하다, 소중하다
+保持|유지하다
+保存|보존하다, 저장하다
+保留|보존하다, 남겨 두다
+保险|보험, 안전하다
+报告|보고하다, 보고서
+悲观|비관적이다
+背|등, 외우다, 짊어지다
+背景|배경
+被子|이불
+本科|학부 과정, 학사 과정
+本领|능력, 재주
+本质|본질
+比例|비율, 비례
+比如|예를 들어
+彼此|서로, 피차
+必然|필연적이다, 반드시
+必需|꼭 필요하다
+必要|필요하다, 필요성
+毕竟|결국, 어쨌든
+避免|피하다, 면하다
+编辑|편집하다, 편집자
+鞭炮|폭죽, 불꽃
+便|곧, 바로, 편하다
+辩论|토론하다, 논쟁하다
+标点|문장 부호
+标志|표지, 상징, 나타내다
+表面|표면, 겉
+表明|분명히 나타내다
+表情|표정
+表现|표현하다, 태도, 행동
+丙|병 (셋째 천간), 세 번째
+病毒|바이러스
+玻璃|유리
+脖子|목
+博物馆|박물관
+补充|보충하다
+不安|불안하다
+不必|~할 필요가 없다
+不得了|큰일 났다, 대단하다
+不断|끊임없이, 계속
+不好意思|미안합니다, 부끄럽다
+不见得|꼭 ~한 것은 아니다
+不免|면하기 어렵다, 자연히
+不耐烦|짜증스럽다, 귀찮다
+不然|그렇지 않으면
+不如|~만 못하다, ~하는 편이 낫다
+不要紧|괜찮다, 대수롭지 않다
+不足|부족하다, 모자라다
+布|천, 베
+步骤|순서, 절차, 단계
+部门|부서
+财产|재산
+采访|취재하다, 인터뷰하다
+采取|(방법을) 취하다, 채택하다
+彩虹|무지개
+踩|밟다
+参考|참고하다
+参与|참여하다
+餐厅|식당, 레스토랑
+残疾|장애
+惭愧|부끄럽다
+操场|운동장
+操心|걱정하다, 신경 쓰다
+册|책, 권 (양사)
+厕所|화장실
+测验|테스트하다, 시험
+曾经|일찍이, 이전에
+叉子|포크
+插|꽂다, 끼우다
+差别|차이
+拆|뜯다, 해체하다
+产品|제품
+产生|생기다, 발생하다
+常识|상식
+抄|베끼다
+朝|~을 향해, 왕조
+朝代|왕조 시대
+吵架|말다툼하다, 싸우다
+炒|볶다
+车库|차고
+车厢|(열차의) 객실, 칸
+彻底|철저하다, 완전하다
+沉默|침묵하다, 말이 없다
+趁|(때를) 틈타, ~하는 김에
+称呼|부르다, 호칭
+称赞|칭찬하다
+成分|성분
+成果|성과
+成就|성취, 업적
+成立|설립하다, 성립하다
+成语|성어 (사자성어 등)
+成长|성장하다
+承担|(책임을) 지다, 맡다
+承认|인정하다
+承受|견디다, 감당하다
+诚恳|진실하다, 간곡하다
+乘|타다, 곱하다
+程度|정도, 수준
+程序|절차, 프로그램
+吃亏|손해를 보다
+池子|연못, 풀
+持续|지속하다
+尺子|자
+翅膀|날개
+充电器|충전기
+充分|충분하다
+充满|가득 차다
+冲|돌진하다, 씻어내다, 타다
+宠物|애완동물
+抽屉|서랍
+抽象|추상적이다
+丑|못생기다, 추하다
+臭|냄새가 나다, 고약하다
+出版|출판하다
+出口|출구, 수출하다
+出色|뛰어나다, 훌륭하다
+出席|출석하다
+初级|초급
+除|제거하다, 나누다
+除非|~하지 않는 한
+除夕|섣달그믐
+处理|처리하다
+传播|전파하다, 퍼뜨리다
+传递|전달하다
+传染|전염되다, 옮기다
+传说|전설
+传统|전통
+窗帘|커튼
+闯|돌진하다, 뛰쳐나가다
+创造|창조하다, 만들어 내다
+吹|불다, 허풍 떨다
+辞职|사직하다
+磁带|카세트테이프
+此外|이 밖에
+次要|부차적이다
+刺激|자극하다, 자극
+匆忙|바쁘다, 서두르다
+从此|이로부터, 그 후로
+从而|그리하여, 따라서
+从前|예전, 옛날
+从事|종사하다
+促进|촉진하다
+促使|~하도록 만들다
+醋|식초
+催|재촉하다
+存|저장하다, 맡기다, 존재하다
+存在|존재하다
+措施|조치
+错误|오류, 잘못된
+达到|도달하다, 이르다
+答应|대답하다, 승낙하다
+打工|아르바이트하다, 일하다
+打交道|교제하다, 상대하다
+打喷嚏|재채기하다
+打听|알아보다, 물어보다
+打招呼|인사하다, 알리다
+大方|시원시원하다, 세련되다
+大象|코끼리
+大型|대형의
+呆|멍하다, 머무르다
+待遇|대우, 처우
+贷款|대출, 대출하다
+单纯|단순하다, 순진하다
+单调|단조롭다
+单独|단독으로, 혼자서
+单位|단위, 직장 (소속 기관)
+单元|단원, 동(아파트 구획)
+担任|맡다, 담당하다
+耽误|지체하다, 그르치다
+胆小鬼|겁쟁이
+淡|싱겁다, 연하다
+当代|당대, 현대
+挡|막다
+导演|감독
+导致|초래하다, 야기하다
+岛|섬
+到达|도착하다
+倒|넘어지다, 거꾸로 하다, 따르다
+倒霉|재수 없다
+道德|도덕
+道理|도리, 이치
+地道|진짜의, 본고장의
+地理|지리
+地区|지역
+地毯|카펫
+地位|지위
+地震|지진
+的确|확실히, 정말로
+登机牌|탑승권
+登记|등록하다, 체크인하다
+等待|기다리다
+等候|기다리다
+等于|~와 같다
+滴|방울, 떨어지다
+敌人|적
+递|건네다, 전하다
+点头|고개를 끄덕이다
+点心|간식, 디저트, 딤섬
+电池|건전지, 배터리
+电台|라디오 방송국
+钓|낚다, 낚시하다
+调皮|장난스럽다, 개구쟁이 같다
+调整|조정하다
+丁|정 (넷째 천간), 장정
+顶|꼭대기, 떠받치다, 가장
+动画片|애니메이션
+冻|얼다, 얼리다
+洞|구멍, 동굴
+豆腐|두부
+逗|놀리다, 웃기다
+独立|독립하다, 독립적이다
+独特|독특하다
+度过|(시간을) 보내다
+短信|문자 메시지
+堆|쌓다, 더미
+对比|대비하다, 비교하다
+对待|대하다
+对方|상대방
+对手|상대, 적수
+对象|대상, 결혼 상대
+对于|~에 대해
+吨|톤
+蹲|쪼그려 앉다
+多亏|덕분에
+多余|쓸데없다, 여분의
+躲藏|숨다
+恶劣|열악하다, 나쁘다
+发表|발표하다
+发愁|걱정하다
+发达|발달하다, 발전하다
+发抖|떨다
+发挥|발휘하다
+发明|발명하다
+发票|영수증, 세금계산서
+发言|발언하다
+罚款|벌금
+法院|법원
+翻|뒤집다, 넘기다
+凡是|무릇, 모든
+繁荣|번영하다, 번창하다
+反而|오히려
+反复|반복하다
+反应|반응
+反正|어쨌든, 어차피
+方|네모, 방향, 쪽
+方案|방안, 계획
+方式|방식
+妨碍|방해하다
+房东|집주인
+仿佛|마치 ~같다
+放松|풀다, 긴장을 풀다
+非|아니다, 반드시
+肥皂|비누
+废话|쓸데없는 말
+肺|폐
+费用|비용
+分别|각각, 헤어지다
+分布|분포하다
+分配|분배하다, 배정하다
+分析|분석하다
+纷纷|잇달아, 분분하다
+奋斗|분투하다
+愤怒|분노하다, 화가 나다
+风格|스타일, 풍격
+风俗|풍속
+风险|위험
+疯狂|미치다, 광기의
+讽刺|풍자하다, 비꼬다
+否定|부정하다
+否认|부인하다
+扶|부축하다, 짚다
+服从|복종하다
+服装|의복, 복장
+幅|폭, 폭 (그림·천의 양사)
+辅导|지도하다, 과외하다
+付款|돈을 지불하다
+妇女|부녀자, 여성
+复制|복제하다, 복사하다
+改革|개혁하다
+改进|개선하다
+改善|개선하다
+改正|고치다, 바로잡다
+盖|덮다, 짓다, 도장 찍다
+概括|요약하다
+概念|개념
+赶紧|서둘러, 재빨리
+赶快|빨리, 서둘러
+感激|감사하다, 고맙게 생각하다
+感受|느끼다, 느낌
+感想|느낌, 소감
+干脆|시원시원하다, 차라리
+干活儿|일하다
+钢铁|강철
+高档|고급의
+高速|고속
+搞|하다, 처리하다
+告别|작별하다
+胳膊|팔
+鸽子|비둘기
+革命|혁명
+格外|유난히, 특별히
+隔壁|이웃, 옆집
+个别|개별적인, 극소수의
+个人|개인
+个性|개성
+各自|각자
+根|뿌리, 가닥 (양사)
+根本|근본, 전혀
+更加|더욱, 훨씬
+工厂|공장
+工程师|엔지니어
+工人|노동자
+工业|공업
+公布|공포하다, 발표하다
+公开|공개하다, 공개적인
+公平|공평하다
+公寓|아파트, 공동 주택
+公元|서기
+公主|공주
+功夫|쿵후, 솜씨, 시간
+功能|기능
+贡献|공헌하다
+沟通|소통하다
+构成|구성하다
+姑姑|고모
+姑娘|아가씨, 처녀
+古代|고대
+古典|고전적이다
+古老|오래되다, 고대의
+股票|주식
+骨头|뼈
+鼓舞|고무하다, 북돋우다
+固定|고정하다, 고정된
+固体|고체
+雇佣|고용하다
+挂号|접수하다, 등기 우편
+乖|얌전하다, 착하다
+拐弯|모퉁이를 돌다
+怪不得|어쩐지, 과연
+关闭|닫다, 폐쇄하다
+关怀|관심을 갖고 돌보다
+观察|관찰하다
+观点|관점
+观念|관념, 생각
+官|관리, 관직
+冠军|우승, 챔피언
+管子|관, 파이프
+罐头|통조림
+光滑|매끄럽다
+光临|왕림하다, 방문하다
+光明|밝다, 광명
+光盘|CD, 디스크
+光荣|영광스럽다, 영광
+广场|광장
+广大|넓다, 광대하다
+广泛|광범위하다
+规矩|규칙, 예의 바르다
+规律|규칙, 법칙
+规模|규모
+规则|규칙
+柜台|계산대, 카운터
+滚|구르다, 꺼지다
+锅|솥, 냄비
+国籍|국적
+国庆节|국경절
+果实|열매, 성과
+过分|지나치다
+过敏|알레르기, 과민하다
+过期|기한이 지나다
+哈|하하 (웃음소리), 입김을 내다
+海关|세관
+海鲜|해산물
+喊|외치다, 부르다
+豪华|호화롭다
+好奇|호기심이 있다
+合法|합법적이다
+合理|합리적이다
+合同|계약서
+合影|단체 사진을 찍다, 단체 사진
+合作|협력하다
+何必|~할 필요가 있겠는가
+何况|하물며
+和平|평화
+核心|핵심
+恨|미워하다, 원망하다
+横|가로, 가로놓다
+后果|(나쁜) 결과
+呼吸|호흡하다
+忽视|소홀히 하다, 무시하다
+胡说|허튼소리를 하다
+胡同|골목, 후통
+胡须|수염
+壶|주전자
+蝴蝶|나비
+糊涂|어리석다, 헷갈리다
+花生|땅콩
+华裔|화교 후손
+滑冰|스케이트를 타다
+化学|화학
+划船|배를 젓다, 보트를 타다
+话题|화제
+怀念|그리워하다, 추억하다
+缓解|완화하다
+幻想|환상, 공상하다
+慌张|당황하다, 허둥대다
+皇帝|황제
+皇后|황후
+黄瓜|오이
+黄金|황금
+灰|재, 회색, 먼지
+灰尘|먼지
+灰心|낙심하다
+恢复|회복하다
+挥|흔들다, 휘두르다
+汇率|환율
+会计|회계, 회계사
+婚礼|결혼식
+婚姻|혼인, 결혼
+活跃|활발하다, 활기를 띠다
+火柴|성냥
+伙伴|동료, 파트너
+机器|기계
+肌肉|근육
+基本|기본, 기본적인
+激烈|치열하다, 격렬하다
+及格|합격하다, 통과하다
+急忙|급히, 황급히
+集体|집단, 단체
+集中|집중하다, 모으다
+计算|계산하다
+记录|기록하다, 기록
+记忆|기억하다, 기억
+纪录|기록 (스포츠 등)
+纪律|규율
+纪念|기념하다, 기념
+寂寞|외롭다, 쓸쓸하다
+夹子|집게, 클립
+家庭|가정
+家务|집안일
+家乡|고향
+嘉宾|귀빈, 게스트
+甲|갑 (첫째 천간), 첫째
+假如|만약
+假装|~인 척하다
+价值|가치
+驾驶|운전하다
+嫁|시집가다
+尖锐|날카롭다, 예리하다
+坚决|단호하다, 확고하다
+坚强|굳세다, 강인하다
+肩膀|어깨
+艰巨|어렵고 힘들다
+艰苦|고생스럽다, 어렵다
+煎|지지다, 부치다
+捡|줍다
+剪刀|가위
+简历|이력서
+简直|그야말로, 정말
+建立|세우다, 구축하다
+建设|건설하다
+建议|건의하다, 제안
+建筑|건축물, 건축
+健身房|헬스장
+键盘|키보드, 건반
+讲究|중시하다, 따지다
+讲座|강좌, 특강
+降落|착륙하다
+酱油|간장
+交换|교환하다
+交际|사교하다, 교제
+郊区|교외
+浇|물을 주다, 붓다
+胶水|풀, 접착제
+角度|각도, 관점
+角色|배역, 역할
+狡猾|교활하다
+教材|교재
+教练|코치, 감독
+教训|교훈, 가르치다
+阶段|단계
+接触|접촉하다
+接待|접대하다, 응대하다
+接近|접근하다, 가까워지다
+接着|이어서, 계속해서
+节|마디, 명절, 절 (양사)
+节省|절약하다
+结构|구조
+结合|결합하다
+结论|결론
+结实|튼튼하다, 단단하다
+结账|계산하다, 결산하다
+解放|해방하다
+解说员|해설자, 가이드
+戒烟|담배를 끊다
+戒指|반지
+届|회, 기 (양사)
+借口|핑계, 구실
+金属|금속
+尽力|힘을 다하다
+尽量|가능한 한
+紧|팽팽하다, 조이다, 꽉
+紧急|긴급하다
+谨慎|신중하다, 조심스럽다
+近代|근대
+进步|진보하다, 발전하다
+进口|수입하다, 입구
+经典|고전, 경전, 전형적인
+经营|경영하다
+精力|정력, 에너지
+景色|경치
+敬爱|존경하고 사랑하다
+酒吧|술집, 바
+救|구하다
+救护车|구급차
+舅舅|외삼촌
+居然|뜻밖에, 의외로
+桔子|귤
+举|들다, 제시하다
+巨大|거대하다
+具备|갖추다
+具体|구체적이다
+俱乐部|클럽, 동호회
+据说|듣자 하니
+聚会|모임, 모이다
+捐|기부하다
+卷|말다, 두루마리
+决赛|결승전
+决心|결심, 결심하다
+绝对|절대로, 절대적인
+军事|군사
+均匀|고르다, 균등하다
+卡车|트럭
+开发|개발하다
+开放|개방하다, 열다
+开幕式|개막식
+开心|즐겁다, 기쁘다
+砍|베다, 찍다
+看不起|얕보다, 무시하다
+看来|보기에, 보아하니
+抗议|항의하다
+烤鸭|오리구이
+颗|알, 방울 (양사)
+可见|~임을 알 수 있다
+可靠|믿을 만하다
+可怕|무섭다, 끔찍하다
+克|그램
+克服|극복하다
+刻苦|고생을 참아 내다, 열심히 하다
+客观|객관적이다
+客厅|거실
+课程|과정, 교과
+空间|공간
+空闲|한가하다, 여가
+恐怖|무섭다, 공포
+控制|통제하다
+口味|맛, 입맛
+夸|칭찬하다, 과장하다
+矿泉水|생수
+蜡烛|양초
+辣椒|고추
+来自|~에서 오다
+拦|막다
+烂|썩다, 흐물흐물하다
+狼|늑대
+劳动|노동하다, 노동
+劳驾|실례합니다, 수고스럽지만
+老百姓|서민, 백성
+老板|사장, 주인
+老实|성실하다, 정직하다
+老鼠|쥐
+姥姥|외할머니
+乐观|낙관적이다
+了不起|대단하다
+雷|천둥
+类|종류, 유사하다
+厘米|센티미터
+离婚|이혼하다
+梨|배 (과일)
+礼拜天|일요일
+理论|이론
+理由|이유
+力量|힘
+立方|입방, 세제곱
+立即|즉시
+立刻|즉시, 곧바로
+利润|이윤
+利息|이자
+利益|이익
+利用|이용하다
+粒|알 (양사)
+连忙|얼른, 재빨리
+连续剧|연속극
+联合|연합하다
+恋爱|연애하다, 연애
+良好|좋다, 양호하다
+粮食|양식, 곡물
+临时|임시의, 잠시
+灵活|융통성 있다, 민첩하다
+铃|방울, 종
+零件|부품
+零钱|잔돈, 용돈
+零食|간식
+领导|지도자, 이끌다
+领域|영역, 분야
+浏览|훑어보다, 열람하다
+流传|전해지다, 퍼지다
+龙|용
+漏|새다, 빠뜨리다
+陆地|육지
+陆续|잇따라, 계속해서
+录取|합격시키다, 채용하다
+录音|녹음하다
+露|드러내다, 이슬
+轮流|번갈아 하다
+论文|논문
+逻辑|논리
+落后|뒤떨어지다, 낙후되다
+骂|욕하다, 꾸짖다
+麦克风|마이크
+馒头|만터우 (소 없는 찐빵)
+满足|만족시키다, 만족하다
+毛|털, 마오 (화폐 단위), 거칠다
+毛病|결점, 고장, 병
+矛盾|모순, 갈등
+冒险|모험하다
+贸易|무역
+眉毛|눈썹
+煤炭|석탄
+美术|미술
+魅力|매력
+迷路|길을 잃다
+谜语|수수께끼
+秘密|비밀
+秘书|비서
+密切|밀접하다, 긴밀하다
+蜜蜂|꿀벌
+棉花|목화, 솜
+面对|직면하다, 마주하다
+面积|면적
+面临|직면하다, 닥치다
+苗条|날씬하다
+描写|묘사하다
+秒|초 (시간 단위)
+民主|민주, 민주적이다
+名牌|유명 브랜드
+名片|명함
+名胜|명승지
+明确|명확하다, 분명히 하다
+明显|뚜렷하다, 분명하다
+明信片|엽서
+明星|스타, 연예인
+命令|명령하다
+命运|운명
+摸|만지다, 더듬다
+模仿|모방하다, 흉내 내다
+模糊|모호하다, 흐릿하다
+摩托车|오토바이
+陌生|낯설다
+某|어떤, 아무
+木头|나무, 목재
+目标|목표
+目录|목록, 차례
+目前|현재, 지금
+哪怕|설령 ~일지라도
+难怪|어쩐지, 과연
+难看|보기 흉하다, 못생기다
+脑袋|머리, 두뇌
+内科|내과
+嫩|연하다, 부드럽다
+能干|유능하다
+能源|에너지원
+年代|시대, 연대
+年纪|나이, 연세
+念|읽다, 그리워하다
+宁可|차라리 ~할지언정
+牛仔裤|청바지
+农民|농민
+农业|농업
+浓|짙다, 진하다
+女士|여사, 숙녀
+偶然|우연히, 우연하다
+拍|치다, 찍다
+排队|줄을 서다
+排球|배구
+派|파견하다, 파벌
+盼望|간절히 바라다
+培养|기르다, 양성하다
+赔偿|배상하다
+佩服|감탄하다, 존경하다
+配合|협력하다, 어울리다
+盆|대야, 화분
+碰见|우연히 만나다
+批|(한) 무리, 비판하다 (양사)
+批准|승인하다
+披|(어깨에) 걸치다
+皮鞋|구두
+疲劳|피로하다
+匹|필, 마리 (말·천의 양사)
+片|조각, 편 (양사)
+片面|일방적이다, 편파적이다
+飘|나부끼다, 날리다
+频道|채널
+品种|품종, 종류
+平|평평하다
+平常|평소, 평범하다
+平等|평등하다
+平方|제곱, 평방
+平衡|균형
+平静|평온하다, 고요하다
+平均|평균, 평균적인
+评价|평가하다
+凭|~에 의거하여, 기대다
+迫切|절박하다, 시급하다
+破产|파산하다
+破坏|파괴하다, 훼손하다
+朴素|소박하다, 검소하다
+期待|기대하다
+期间|기간
+其余|나머지
+奇迹|기적
+企图|기도하다, 꾀하다
+企业|기업
+启发|일깨우다, 영감
+气氛|분위기
+汽油|휘발유
+牵|끌다, 잡아당기다
+谦虚|겸손하다
+签字|서명하다
+前途|앞날, 전망
+浅|얕다, 옅다
+欠|빚지다, 모자라다
+枪|총
+强调|강조하다
+强烈|강렬하다
+抢|빼앗다, 앞다투어 ~하다
+悄悄|조용히, 몰래
+瞧|보다
+巧妙|교묘하다, 절묘하다
+切|자르다, 썰다
+亲爱|사랑하는, 친애하는
+亲切|친절하다, 다정하다
+亲自|직접, 몸소
+侵略|침략하다
+勤奋|부지런하다
+勤劳|근면하다
+青|푸르다, 젊다
+青春|청춘
+青少年|청소년
+轻视|경시하다, 얕보다
+清淡|담백하다, 산뜻하다
+情景|광경, 장면
+情绪|감정, 기분
+请求|요청하다, 부탁
+庆祝|축하하다, 기념하다
+球迷|(구기 종목) 팬
+趋势|추세
+取消|취소하다
+娶|아내를 맞이하다
+去世|세상을 떠나다
+圈|원, 고리, 둘러싸다
+全面|전면적이다, 전반적이다
+权力|권력
+权利|권리
+劝|권하다, 충고하다
+缺乏|부족하다, 결핍되다
+确定|확정하다, 확실하다
+确认|확인하다
+燃烧|타다, 연소하다
+嚷|소리치다, 떠들다
+绕|돌다, 감다, 우회하다
+热爱|열렬히 사랑하다
+热烈|열렬하다
+热心|친절하고 열성적이다
+人才|인재
+人口|인구
+人类|인류
+人生|인생
+人事|인사, 인간사
+人物|인물
+人员|인원, 요원
+忍不住|참을 수 없다
+日常|일상의
+日程|일정
+日历|달력
+日期|날짜
+日用品|생활용품
+荣幸|영광이다
+荣誉|명예
+融化|녹다
+如何|어떻게, 어떠하다
+如今|오늘날, 지금
+软件|소프트웨어
+弱|약하다
+洒|뿌리다, 쏟다
+嗓子|목구멍, 목소리
+杀|죽이다
+沙漠|사막
+沙滩|모래사장
+傻|어리석다, 멍청하다
+晒|햇볕을 쬐다, 말리다
+删除|삭제하다
+闪电|번개
+扇子|부채
+善良|착하다, 선량하다
+善于|~을 잘하다
+商品|상품
+商业|상업
+上当|속다, 속임수에 넘어가다
+勺子|숟가락, 국자
+舌头|혀
+蛇|뱀
+舍不得|아까워하다, 헤어지기 아쉽다
+设备|설비, 장비
+设计|설계하다, 디자인
+设施|시설
+射击|사격하다
+摄影|촬영하다, 사진을 찍다
+伸|내밀다, 펴다
+身材|몸매, 체격
+身份|신분
+深刻|깊다, 인상 깊다
+神话|신화
+神经|신경
+神秘|신비롭다
+升|오르다, 올리다
+生产|생산하다
+生动|생동감 있다, 생생하다
+声调|성조
+绳子|끈, 줄
+省略|생략하다
+胜利|승리하다
+失眠|불면증이다, 잠을 못 자다
+失去|잃다
+失业|실업하다
+诗|시
+石头|돌
+时代|시대
+时刻|시각, 순간, 항상
+时髦|유행이다, 최신 유행의
+时期|시기
+时尚|유행, 트렌드
+实话|사실, 솔직한 말
+实践|실천하다, 실행
+实习|실습하다
+实现|실현하다
+实行|실행하다
+实验|실험하다
+实用|실용적이다
+食物|음식물
+使劲儿|힘을 쓰다
+始终|시종, 줄곧
+士兵|병사
+似的|~와 같다 (비유)
+似乎|~인 것 같다
+事实|사실
+事物|사물
+事先|사전에
+试卷|시험지
+是否|~인지 아닌지
+收获|수확, 성과
+收据|영수증
+手工|수공, 수작업
+手术|수술
+手套|장갑
+手续|수속, 절차
+手指|손가락
+寿命|수명
+受伤|다치다
+书架|책꽂이, 서가
+梳子|빗
+舒适|쾌적하다, 편안하다
+输入|입력하다
+蔬菜|채소
+熟练|숙련되다, 능숙하다
+属于|~에 속하다
+鼠标|마우스
+数据|데이터
+数码|디지털
+摔|넘어지다, 던져 깨다
+甩|흔들다, 내던지다
+双方|쌍방, 양측
+税|세금
+说不定|아마도, ~일지도 모른다
+说服|설득하다
+丝绸|실크, 비단
+丝毫|조금도, 털끝만큼도
+私人|개인의, 사적인
+思考|사고하다, 깊이 생각하다
+思想|사상
+撕|찢다
+寺庙|사찰, 절
+宿舍|기숙사
+随时|언제든지
+碎|부서지다, 잘게 부수다
+损失|손실, 손해를 보다
+缩短|단축하다
+缩小|축소하다
+所|곳, 바 (피동·관형 표지)
+所谓|이른바, ~라는 것은
+锁|자물쇠, 잠그다
+塔|탑
+台阶|계단, 층계
+太极拳|태극권
+太太|부인, 아내
+谈判|협상하다
+坦率|솔직하다
+烫|뜨겁다, 데다, 다리다
+逃|도망치다
+逃避|도피하다, 회피하다
+桃|복숭아
+套|세트, 덮개, 겹 (양사)
+特殊|특수하다
+特意|특별히, 일부러
+特征|특징
+疼爱|귀여워하다, 아끼다
+提|들다, 제기하다, 끌어올리다
+提倡|제창하다, 권장하다
+提纲|개요, 요점
+提问|질문하다
+题目|제목, 문제
+体会|체득하다, 경험
+体积|부피
+体贴|배려하다, 자상하다
+体现|구현하다, 나타내다
+体验|체험하다
+天空|하늘
+天真|천진하다, 순진하다
+田野|들판
+挑战|도전하다, 도전
+通常|보통, 일반적으로
+通讯|통신
+同时|동시에
+铜|구리
+统一|통일하다
+统治|통치하다
+痛苦|고통스럽다, 고통
+痛快|통쾌하다, 시원하다
+投资|투자하다
+透明|투명하다
+突出|두드러지다, 강조하다
+土地|토지, 땅
+土豆|감자
+吐|토하다, 뱉다
+兔子|토끼
+团|둥글다, 단체, 덩어리
+推辞|사양하다
+推广|널리 보급하다
+推荐|추천하다
+退|물러나다, 반품하다
+退步|퇴보하다
+退休|퇴직하다
+歪|비뚤다, 기울다
+外交|외교
+弯|굽다, 구부러지다
+完美|완벽하다
+完善|완비하다, 보완하다
+完整|완전하다, 온전하다
+玩具|장난감
+万一|만일, 만약
+王子|왕자
+往返|왕복하다
+危害|해를 끼치다, 위해
+威胁|위협하다
+微笑|미소 짓다
+围巾|목도리
+围绕|둘러싸다, ~을 중심으로 하다
+违反|위반하다
+唯一|유일하다
+维护|지키다, 유지하다
+伟大|위대하다
+尾巴|꼬리
+委屈|억울하다, 서럽다
+委托|위탁하다, 맡기다
+卫生间|화장실, 욕실
+未必|꼭 ~한 것은 아니다
+未来|미래
+位置|위치
+胃|위 (장기)
+温暖|따뜻하다
+温柔|부드럽고 상냥하다
+文件|문서, 파일
+文具|문구
+文明|문명, 문명적이다
+文学|문학
+闻|냄새 맡다, 듣다
+吻|입맞춤, 키스하다
+稳定|안정되다
+问候|안부를 묻다
+卧室|침실
+屋子|방
+无奈|어쩔 수 없다
+无数|무수하다
+武器|무기
+武术|무술
+物理|물리
+物质|물질
+雾|안개
+吸收|흡수하다
+戏剧|연극, 희곡
+系|계열, 학과, 매다
+系领带|넥타이를 매다
+系统|시스템, 체계
+细节|세부 사항
+瞎|눈이 멀다, 함부로
+下载|다운로드하다
+吓|놀라게 하다, 겁주다
+鲜艳|선명하고 아름답다
+显得|~인 것처럼 보이다
+显然|분명하다, 확실히
+显示|나타내다, 표시하다
+县|현, 군 (행정 구역)
+现金|현금
+现实|현실
+现象|현상
+相处|함께 지내다
+相当|상당히, 상당하다
+相对|상대적이다
+相关|관련되다
+相似|비슷하다
+享受|누리다, 즐기다
+想念|그리워하다
+想象|상상하다
+项|항목, 개 (항목 양사)
+项链|목걸이
+项目|프로젝트, 항목
+象棋|장기
+象征|상징하다
+橡皮|지우개, 고무
+消费|소비하다
+消化|소화하다
+消灭|없애다, 소멸시키다
+消失|사라지다
+销售|판매하다
+小吃|간식, 길거리 음식
+小伙子|젊은이, 총각
+小麦|밀
+小气|인색하다, 쩨쩨하다
+小偷|도둑
+孝顺|효도하다
+效率|효율
+歇|쉬다
+协调|조화시키다, 조율하다
+斜|비스듬하다
+心理|심리
+心脏|심장
+欣赏|감상하다, 높이 평가하다
+信封|편지 봉투
+信号|신호
+信息|정보
+行动|행동하다
+行人|행인
+行为|행위
+行业|업종, 직종
+形成|형성하다
+形容|묘사하다, 형용하다
+形式|형식
+形势|형세, 정세
+形象|이미지, 형상
+形状|모양, 형태
+幸亏|다행히
+幸运|운이 좋다, 행운
+性质|성질
+兄弟|형제
+胸|가슴
+雄伟|웅장하다
+休闲|여가, 한가하게 보내다
+修改|수정하다
+虚心|겸손하다
+叙述|서술하다
+宣布|선포하다, 발표하다
+宣传|홍보하다, 선전하다
+选举|선거하다
+学期|학기
+学术|학술
+学问|학문, 지식
+寻找|찾다
+询问|문의하다, 묻다
+迅速|신속하다
+训练|훈련하다
+延长|연장하다
+严肃|엄숙하다, 진지하다
+宴会|연회, 파티
+阳台|베란다, 발코니
+痒|가렵다
+样式|양식, 스타일
+腰|허리
+摇|흔들다
+咬|물다, 깨물다
+要不|그렇지 않으면, 아니면
+要是|만약
+业务|업무
+业余|여가의, 아마추어의
+夜|밤
+液体|액체
+一辈子|한평생
+一旦|일단 ~하면, 하루아침에
+一路|가는 길 내내, 내내
+一致|일치하다
+依然|여전히
+移动|이동하다
+移民|이민하다, 이민자
+遗憾|유감스럽다, 아쉽다
+疑问|의문
+乙|을 (둘째 천간), 두 번째
+以及|및, 그리고
+以来|이래, 이후
+义务|의무
+议论|논의하다, 의논하다
+意外|뜻밖이다, 사고
+意义|의미, 의의
+因而|그러므로
+因素|요소, 요인
+银|은
+应付|대응하다, 대충 때우다
+应聘|지원하다, 응시하다
+应用|응용하다, 적용하다
+英俊|잘생기다, 준수하다
+英雄|영웅
+迎接|맞이하다
+营养|영양
+营业|영업하다
+影子|그림자
+硬币|동전
+硬件|하드웨어
+拥抱|포옹하다
+拥挤|붐비다, 혼잡하다
+勇气|용기
+用途|용도
+优惠|혜택, 우대
+优美|우아하고 아름답다
+优势|우세, 강점
+悠久|유구하다, 오래되다
+犹豫|망설이다, 주저하다
+邮局|우체국
+油炸|기름에 튀기다
+游览|유람하다, 관광하다
+有利|유리하다
+幼儿园|유치원
+娱乐|오락, 즐겁게 하다
+与其|~하느니 차라리, ~하기보다는
+宇宙|우주
+语气|어조, 말투
+玉米|옥수수
+预报|예보하다
+预订|예약하다, 주문하다
+预防|예방하다
+元旦|설날 (양력 1월 1일)
+原料|원료
+原则|원칙
+缘故|까닭, 이유
+愿望|소원, 바람
+晕|어지럽다, 기절하다
+运气|운, 행운
+运输|운송하다
+运用|활용하다, 운용하다
+灾害|재해
+再三|여러 번, 재삼
+赞成|찬성하다
+赞美|찬미하다, 칭찬하다
+糟糕|엉망이다, 큰일 났다
+造成|초래하다, 야기하다
+则|~하면 ~이다, 법칙
+责备|꾸짖다, 책망하다
+摘|따다, 벗다
+粘贴|붙이다, 붙여넣기
+展开|펼치다, 전개하다
+展览|전시하다, 전시회
+占线|통화 중이다
+战争|전쟁
+长途|장거리
+涨|오르다, 불어나다
+掌握|숙달하다, 장악하다
+账户|계좌
+招待|접대하다
+召开|열다, 소집하다
+照常|평소와 같이
+哲学|철학
+着凉|감기에 걸리다, 몸이 차가워지다
+针对|~을 겨냥하다, ~에 대하여
+珍惜|소중히 여기다
+真理|진리
+真实|진실하다, 사실적이다
+诊断|진단하다
+枕头|베개
+阵|한바탕, 줄기 (양사)
+振动|진동하다
+争论|논쟁하다
+争取|쟁취하다, ~하려고 노력하다
+征求|구하다, 의견을 묻다
+挣钱|돈을 벌다
+睁|(눈을) 뜨다
+整个|전체의, 온
+整体|전체
+正|바로, 바르다, 마침
+证件|증명서, 신분증
+证据|증거
+政策|정책
+政府|정부
+政治|정치
+支|지탱하다, 자루 (양사)
+支票|수표
+执行|집행하다, 실행하다
+执照|면허증, 허가증
+直|곧다, 똑바로
+指导|지도하다
+指挥|지휘하다
+至今|지금까지
+至于|~으로 말하자면, ~에 이르러서는
+制定|제정하다
+制度|제도
+制作|제작하다
+治疗|치료하다
+秩序|질서
+智慧|지혜
+中介|중개, 중개인
+中心|중심
+中旬|중순
+钟|시계, 종
+重|무겁다, 중요하다, 거듭 (zhòng/chóng)
+重复|반복하다
+重量|무게
+周到|세심하다, 빈틈없다
+竹子|대나무
+逐步|점차, 차츰
+主持|사회를 보다, 주관하다
+主观|주관적이다
+主人|주인
+主席|주석, 의장
+主张|주장하다
+煮|삶다, 끓이다
+嘱咐|당부하다
+注册|등록하다
+祝福|축복하다
+抓紧|서두르다, 단단히 쥐다
+专家|전문가
+专心|열중하다, 몰두하다
+转变|바뀌다, 전환하다
+转告|전달하다
+装|싣다, 설치하다, ~인 척하다
+装饰|장식하다, 장식품
+状况|상황, 상태
+状态|상태
+追求|추구하다
+咨询|상담하다, 자문하다
+姿势|자세
+资格|자격
+资金|자금
+资料|자료
+资源|자원
+紫|보라색의
+字幕|자막
+自从|~한 이래, ~부터
+自动|자동의
+自豪|자랑스럽다
+自觉|자각하다, 자발적이다
+自私|이기적이다
+自信|자신감이 있다, 자신감
+自由|자유, 자유롭다
+自愿|자원하다, 자발적이다
+宗教|종교
+综合|종합하다
+总裁|총재, 회장
+总共|전부, 합쳐서
+总理|총리
+总算|마침내, 겨우
+总统|대통령
+总之|요컨대, 결국
+阻止|저지하다
+组合|조합하다, 조합
+祖国|조국
+祖先|조상
+最初|처음, 최초
+罪犯|범죄자
+醉|취하다
+尊敬|존경하다
+遵守|준수하다
+作品|작품
+作为|~로서, 행동, 간주하다
+作文|작문, 글짓기`;const EN_RAW=`哎哟|hey; ow
+挨|in order; in sequence
+癌症|cancer
+爱不释手|to like sth so much that one is reluctant to put i
+爱戴|to love and respect; love and respect
+暧昧|vague; ambiguous
+安居乐业|to live in peace and work happily (idiom)
+安宁|Anning District of Lanzhou City 兰州市, Gansu; Anning
+安详|serene
+安置|to find a place for; to help settle down
+按摩|massage; to massage
+案件|case; instance
+案例|case; instance
+暗示|to hint; to suggest
+昂贵|expensive; costly
+凹凸|concave or convex; bumps and holes
+熬|to boil; to simmer
+奥秘|secret; mystery
+扒|to peel; to skin
+疤|scar; scab
+拔苗助长|to spoil things through excessive enthusiasm
+把关|to guard a pass; to check on sth
+把手|to shake hands
+把戏|acrobatics; jugglery
+霸道|the Way of the Hegemon; despotic rule
+巴不得|(coll.) to be eager for; to long for
+巴结|to fawn on; to curry favor with
+罢工|a strike; to go on strike
+掰|to break off or break open sth with one's hands; (
+百分点|percentage point
+摆脱|to break away from; to cast off (old ideas etc)
+败坏|to ruin; to corrupt
+拜访|to pay a visit; to call on
+拜年|to pay a New Year call; to wish sb a Happy New Yea
+拜托|to request sb to do sth; please!
+颁布|to issue; to proclaim
+颁发|to issue; to promulgate
+斑纹|stripe; streak
+版本|version; edition
+半途而废|to give up halfway; leave sth unfinished
+伴侣|companion; mate
+伴随|to accompany; to follow
+扮演|to play the role of; to act
+绑架|to kidnap; to abduct
+榜样|example; model
+磅|scale (instrument for weighing); to weigh
+包庇|to shield; to harbor
+包袱|wrapping cloth; a bundle wrapped in cloth
+包围|to surround; to encircle
+包装|to pack; to package
+薄弱|weak; frail
+饱和|saturated; filled to capacity
+饱经沧桑|having lived through many changes
+保管|to hold in safekeeping; to have in one's care
+保密|to keep sth confidential; to maintain secrecy
+保姆|nanny; housekeeper
+保守|conservative; to guard
+保卫|to defend; to safeguard
+保养|to take good care of one's health; to keep in good
+保障|to ensure; to guarantee
+保重|to take care of oneself
+报仇|to take revenge; to avenge
+报酬|reward; remuneration
+报答|to repay; to requite
+报到|to report for duty; to check in
+报复|to make reprisals; to retaliate
+报社|newspaper (i.e. a company)
+报销|to submit an expense account; to apply for reimbur
+抱负|aspiration; ambition
+抱怨|to complain; to grumble
+暴力|violence; force
+暴露|to expose; to reveal
+爆发|to break out; to erupt
+爆炸|explosion; to explode
+卑鄙|base; mean
+悲哀|grieved; sorrowful
+悲惨|miserable; tragic
+北极|the North Pole; the Arctic Pole
+贝壳|shell; conch
+备份|backup
+备忘录|memorandum; aide-memoire
+背叛|to betray
+背诵|to recite; to repeat from memory
+被动|passive
+被告|defendant
+奔波|to rush about; to be constantly on the move
+奔驰|Benz (name); Mercedes-Benz, German car maker
+本能|instinct
+本钱|capital; asset
+本人|I; me
+本身|itself; in itself
+本事|source material; original story
+本着|based on...; in conformance with..
+笨拙|clumsy; awkward
+崩溃|to collapse; to crumble
+甭|(contraction of 用) need not; please don't
+迸发|to burst forth
+蹦|to jump; to bounce
+逼迫|to force; to compel
+鼻涕|nasal mucus; snivel
+比方|analogy; instance
+比喻|to compare; to liken to
+比重|proportion; specific gravity
+必定|to be bound to; to be sure to
+闭塞|to stop up; to close up
+弊病|malady; evil
+弊端|systemic problem
+碧玉|jasper
+臂|arm
+边疆|border area; borderland
+边界|boundary; border
+边境|frontier; border
+边缘|edge; fringe
+编织|to weave; to knit
+鞭策|to spur on; to urge on
+贬低|to belittle; to disparage
+贬义|derogatory sense; negative connotation
+变故|an unforeseen event; accident
+变迁|changes; vicissitudes
+变质|to degenerate; to deteriorate
+便利|convenient; easy
+便条|(informal) note
+便于|easy to; convenient for
+遍布|to cover the whole (area); to be found throughout
+辨认|to recognize; to identify
+辩护|to speak in defense of; to argue in favor of
+辩解|to explain; to justify
+辩证|to investigate; dialectical
+辫子|plait; braid
+标本|specimen; sample
+标记|sign; mark
+标题|title; heading
+飙升|to rise rapidly; to soar
+表决|to decide by vote; to vote
+表态|to declare one's position; to say where one stands
+表彰|to honor; to commend
+憋|to choke; to stifle
+别扭|awkward; difficult
+别墅|villa
+别致|unusual; unique
+濒临|on the edge of; (fig.) on the verge of
+冰雹|hail; hailstone
+并存|to exist at the same time; to coexist
+并非|really isn't
+并列|to stand side by side; to be juxtaposed
+拨打|to call; to dial
+波浪|wave
+波涛汹涌|waves surging forth; roaring sea
+剥削|to exploit; exploitation
+播放|to broadcast; to transmit (by radio or TV)
+播种|to sow seeds
+伯母|wife of father's elder brother; aunt
+博大精深|wide-ranging and profound; broad and deep
+博览会|exposition; international fair
+搏斗|to wrestle; to fight
+补偿|to compensate; to make up
+补救|to remedy
+补贴|to subsidize; subsidy
+哺乳|breastfeeding; to suckle
+捕捉|to catch; to seize
+不得已|to act against one's will; to have no alternative 
+不妨|there is no harm in; might as well
+不敢当|lit. I dare not; fig. I don't deserve your praise
+不顾|in spite of; regardless of
+不禁|can't help (doing sth); can't refrain from
+不堪|cannot bear; cannot stand
+不可思议|inconceivable (idiom); unimaginable
+不愧|to be worthy of; to deserve to be called
+不料|unexpectedly; to one's surprise
+不时|from time to time; now and then
+不惜|not stint; not spare
+不相上下|equally matched; about the same
+不像话|unreasonable; shocking
+不屑一顾|to disdain as beneath contempt (idiom)
+不言而喻|it goes without saying; it is self-evident
+不由得|can't help; cannot but
+不择手段|by fair means or foul; by hook or by crook
+不止|incessantly; without end
+布告|posting on a bulletin board; notice
+布局|arrangement; composition
+布置|to put in order; to arrange
+步伐|pace; (measured) step
+部署|to dispose; to deploy
+部位|part, or a garment etc)
+才干|ability; competence
+财富|wealth; riches
+财务|financial affairs
+财政|finances (public); financial
+裁缝|to make an item of clothing; to tailor
+裁判|judgment; to referee
+裁员|to cut staff; to lay off employees
+采购|to procure (for an enterprise etc); to purchase
+采集|to gather; to collect
+采纳|to accept; to adopt
+彩票|lottery ticket
+参谋|staff officer; to give advice
+参照|to consult a reference; to refer to (another docum
+残酷|cruel; cruelty
+残留|to remain; to be left over
+残忍|cruel; mean
+灿烂|to glitter; brilliant
+仓促|all of a sudden; hurriedly
+仓库|depot; storehouse
+苍白|pale; wan
+舱|cabin; the hold of a ship or airplane
+操劳|to work hard; to look after
+操练|drill; practice
+操纵|to operate; to control
+操作|to work; to operate
+嘈杂|noisy; clamorous
+草案|draft (legislation, proposal etc)
+草率|careless; negligent
+侧面|lateral side; side
+测量|survey; to measure
+策略|strategy; tactics
+策划|to plot; to scheme
+层出不穷|more and more emerge; innumerable succession
+层次|layer; level
+查获|to track down and seize
+岔|fork in road; bifurcation
+诧异|flabbergasted; astonished
+差距|disparity; gap
+柴油|diesel fuel
+搀|to take by the arm and assist; to mix
+馋|gluttonous; greedy
+缠绕|twisting; to twine
+产业|industry; estate
+阐述|to expound (a position); to elaborate (on a topic)
+颤抖|to shudder; to shiver
+昌盛|prosperous
+猖狂|savage; furious
+尝试|to try; to attempt
+偿还|to repay; to reimburse
+常年|all year round; for years on end
+常务|routine; everyday business
+场合|situation; occasion
+场面|scene; spectacle
+场所|location; place
+畅通|unimpeded; free-flowing
+畅销|to sell well; bestselling
+倡导|to advocate; to initiate
+倡议|to suggest; to initiate
+敞开|to open wide; unrestrictedly
+钞票|paper money; a bill (e.g. 100 yuan)
+超级|super-; ultra-
+超越|to surpass; to exceed
+朝气蓬勃|full of youthful energy (idiom); vigorous
+嘲笑|to jeer at; to deride
+潮流|tide; current
+潮湿|damp; moist
+撤退|to retreat
+撤销|to repeal; to revoke
+沉淀|to settle; to precipitate
+沉闷|oppressive (of weather); heavy
+沉思|to contemplate; to ponder
+沉着|steady; calm and collected
+沉重|heavy; hard
+陈旧|old-fashioned
+陈列|to display; to exhibit
+陈述|an assertion; to declare
+称号|name; term of address
+称心如意|after one's own heart; gratifying
+成本|(manufacturing, production etc) costs
+成交|to complete a contract; to reach a deal
+成天|(coll.) all day long; all the time
+成效|effect; result
+成心|intentional; deliberate
+成员|member
+呈现|to appear; to emerge
+承办|to undertake; to accept a contract
+承包|to contract; to undertake (a job)
+承诺|to promise; to undertake to do something
+诚挚|sincere; cordial
+城堡|castle; rook (chess piece)
+乘务员|attendant on an airplane, train, boat etc
+惩罚|penalty; punishment
+澄清|clear (of liquid); limpid
+橙|orange tree; orange (color)
+吃苦|to bear hardships
+吃力|to entail strenuous effort; to toil at a task
+池塘|pool; pond
+迟缓|slow; sluggish
+迟疑|to hesitate
+持久|lasting; enduring
+赤道|equator (of the earth or a celestial body); celest
+赤字|(financial) deficit; red letter
+充当|to serve as; to act as
+充沛|abundant; plentiful
+充实|rich; full
+充足|adequate; sufficient
+冲动|to have an urge; to be impetuous
+冲突|conflict; to conflict
+崇拜|to worship; adoration
+崇高|majestic; sublime
+崇敬|to revere; to venerate
+抽空|to find the time to do sth
+稠密|dense
+筹备|preparations; to get ready for sth
+踌躇|to hesitate
+丑恶|ugly; repulsive
+出路|a way out (lit. and fig.); opportunity for advance
+出卖|to offer for sale; to sell
+出身|to be born of; to come from
+出神|spellbound; entranced
+出息|to yield interest, profit etc; to exhale (Buddhism
+出洋相|to make a fool of oneself
+初步|initial; preliminary
+储备|reserves; to store up
+储存|stockpile; to store
+储蓄|to deposit money; to save
+处分|to discipline sb; to punish
+处境|situation (of a person)
+处置|to handle; to take care of
+畜牧|to raise animals
+触犯|to violate; to offend
+川流不息|the stream flows without stopping; unending flow
+穿越|to pass through; to traverse
+传达|to pass on; to convey
+传单|leaflet; flier
+传记|biography
+传授|to impart; to pass on
+船舶|shipping; boats
+喘气|to breathe deeply; to pant
+串|to string together; to skewer
+床单|bed sheet
+幢|banner
+创立|to establish; to set up
+创新|to bring forth new ideas; to blaze new trails
+创业|to begin an undertaking; to start a major task
+创作|to create; to produce
+吹牛|to talk big; to shoot off one's mouth
+吹捧|to flatter; to laud sb's accomplishments
+垂直|perpendicular; vertical
+锤|hammer; to hammer into shape
+纯粹|pure; unadulterated
+纯洁|pure; clean and honest
+慈祥|kindly; benevolent (often of older person)
+雌雄|male and female
+次品|substandard products; defective
+次序|sequence; order
+伺候|to serve; to wait upon
+刺|(onom.) whoosh
+从容不迫|calm; unruffled
+丛|cluster; collection
+凑合|to bring together; to make do in a bad situation
+粗鲁|coarse; crude (in one's manner)
+窜|to flee; to scuttle
+摧残|to ravage; to ruin
+脆弱|weak; frail
+搓|to rub or roll between the hands or fingers; to tw
+磋商|to consult; to discuss seriously
+挫折|setback; reverse
+搭|to put up; to build (scaffolding)
+搭档|to cooperate; partner
+搭配|to pair up; to match
+达成|to reach (an agreement); to accomplish
+答辩|to reply (to an accusation); to defend one's disse
+打包|to wrap; to pack
+打官司|to file a lawsuit; to sue
+打击|to hit; to strike
+打架|to fight; to scuffle
+打量|to size sb up; to look sb up and down
+打猎|to go hunting
+打仗|to fight a battle; to go to war
+大不了|at worst; if worst comes to worst
+大臣|chancellor (of a monarchy); cabinet minister
+大伙儿|erhua variant of 大伙; everybody
+大厦|or 帝国大厦 Empire State Building etc)
+大肆|wantonly; without restraint (of enemy or malefacto
+大体|in general; more or less
+大意|general idea; main idea
+大致|more or less; roughly
+歹徒|evildoer; malefactor
+逮捕|to arrest; to apprehend
+代价|price; cost
+代理|to act on behalf of sb in a responsible position; 
+带领|to guide; to lead
+怠慢|to slight; to neglect
+担保|to guarantee; to vouch for
+胆怯|timidity; timid
+诞辰|birthday
+诞生|to be born
+弹性|flexibility; elasticity
+淡季|off season; slow business season
+淡水|Tamsui or Danshui, district of New Taipei City 市, 
+蛋白质|protein
+当场|at the scene; on the spot
+当初|at that time; originally
+当面|to sb's face; in sb's presence
+当前|the present time; to be faced with
+当事人|persons involved or implicated; party
+当务之急|top priority job; matter of vital importance
+当心|to take care; to look out
+当选|to be elected; to be selected
+档案|file; record
+档次|grade; class
+导弹|(guided) missile
+导航|navigation
+导向|to be oriented towards; orientation
+岛屿|island
+捣乱|to disturb; to look for trouble
+倒闭|to go bankrupt; to close down
+盗窃|to steal
+稻谷|unhusked rice; paddy
+地步|stage; degree (to which a situation has evolved)
+地势|terrain; topography relief
+地质|geology
+得不偿失|the gains do not make up for the losses
+得力|able; capable
+得天独厚|blessed by heaven (idiom); enjoying exceptional ad
+得罪|to commit an offense; to violate the law
+灯笼|lantern
+登陆|to land; to come ashore
+登录|to register; to log in
+蹬|to step on; to tread on
+等级|grade; rank
+瞪|to open (one's eyes) wide; to stare at
+堤坝|dam; dike
+敌视|hostile; malevolence
+抵达|to arrive; to reach (a destination)
+抵抗|to resist; resistance
+抵制|to resist; to boycott
+递增|to increase by degrees; in increasing order
+颠簸|to be jolted around; (fig.) to undergo a rough exp
+颠倒|to turn upside down; to reverse
+典礼|celebration; ceremony
+典型|model; typical case
+点缀|to decorate; to adorn
+电源|electric power source
+垫|pad; cushion
+惦记|to think of; to keep thinking about
+奠定|to establish; to fix
+叼|to hold with one's mouth
+雕刻|to carve; to engrave
+雕塑|a statue; a Buddhist image
+吊|to suspend; to hang up
+调动|to transfer; to maneuver (troops etc)
+调和|harmonious; to mediate
+调剂|to adjust; to balance
+调节|to adjust; to regulate
+调解|to mediate; to bring parties to an agreement
+调料|condiment; seasoning
+跌|to fall; to tumble
+叮嘱|to warn repeatedly; to urge
+盯|to watch attentively; to fix one's attention on
+定期|at set dates; at regular intervals
+定义|definition; to define
+丢人|to lose face
+丢三落四|forgetful; empty-headed
+东道主|host; official host
+东张西望|to look in all directions (idiom); to glance aroun
+董事长|chairman of the board of directors
+动机|motive; motivation
+动静|(detectable) movement; (sign of) activity
+动力|motive power; force
+动脉|artery
+动身|to go on a journey; to leave
+动手|to set about (a task); to hit
+动态|movement; motion
+动员|to mobilize; mobilization
+冻结|to freeze (water etc); (fig.) to freeze (assets, p
+栋|ridgepole (old)
+洞穴|cave; cavern
+都市|city; metropolis
+兜|pocket; bag
+陡峭|precipitous
+斗争|a struggle; fight
+督促|to supervise and urge completion of a task; to urg
+毒品|drugs; narcotics
+独裁|dictatorship
+堵塞|to clog up; blockage
+赌博|to gamble
+杜绝|to put an end to
+端|end; extremity
+端午节|Dragon Boat Festival
+端正|upright; regular
+短促|short in time; fleeting
+断定|to conclude; to determine
+断断续续|intermittent; off and on
+断绝|to sever; to break off
+堆积|to pile up; to heap
+队伍|ranks; troops
+对策|countermeasure for dealing with a situation
+对称|symmetry; symmetrical
+对付|to handle; to deal with
+对抗|to withstand; to resist
+对立|to oppose; to set sth against
+对联|rhyming couplet; pair of lines of verse written ve
+对应|to correspond; to be equivalent to
+对照|to contrast; to compare
+兑换|to convert; to exchange
+兑现|(of a check etc) to cash; to honor a commitment
+顿时|immediately; suddenly
+多元化|diversification; pluralism
+哆嗦|to tremble; to shiver
+堕落|to degrade; to degenerate
+额外|extra; added
+恶化|to worsen
+掠夺|to plunder; to rob
+略微|a little bit; slightly
+遏制|to check; to contain
+恩怨|gratitude and grudges; resentment
+而已|that's all; nothing more
+耳环|earring
+二氧化碳|carbon dioxide CO2
+发布|to release; to issue
+发财|to get rich
+发呆|to stare blankly; to be stunned
+发动|to start; to launch
+发火|to catch fire; to ignite
+发觉|to become aware; to detect
+发射|to shoot (a projectile); to fire (a rocket)
+发誓|to vow; to pledge
+发行|to publish; to issue (stocks, currency etc)
+发炎|to become inflamed; inflammation
+发扬|to develop; to make full use of
+发育|to develop; to mature
+法人|legal person; corporation
+繁华|flourishing; bustling
+繁忙|busy; bustling
+繁体字|traditional Chinese character
+繁殖|to breed; to reproduce
+反驳|to retort; to refute
+反常|unusual; abnormal
+反倒|but on the contrary; but expectedly
+反动|reaction; reactionary
+反感|to be disgusted with; to dislike
+反抗|to resist; to rebel
+反馈|to send back information; feedback
+反面|reverse side; backside
+反射|to reflect; reflection (from a mirror etc)
+反思|to think back over sth; to review
+反问|to ask (a question) in reply; to answer a question
+反之|on the other hand...; conversely...
+泛滥|to be in flood; to overflow (the banks)
+范畴|category
+贩卖|to sell; to peddle
+方位|direction; points of the compass
+方言|the first Chinese dialect dictionary, edited by Ya
+方针|policy; guidelines
+防守|to defend; to protect (against)
+防疫|to prevent epidemics
+防御|defense; to defend
+防止|to prevent; to guard against
+防治|to prevent and cure; prevention and cure
+纺织|spinning and weaving
+放大|to enlarge; to magnify
+放射|to radiate; radioactive
+放手|to let go one's hold; to give up
+飞禽走兽|birds and animals; the beasts of the field and the
+飞翔|to circle in the air; to soar
+飞跃|to leap
+非法|illegal
+肥沃|fertile
+匪徒|gangster; bandit
+诽谤|to slander; to libel
+废除|to abolish; to abrogate
+废墟|ruins
+沸腾|(of a liquid) to boil; (of sentiments etc) to boil
+分辨|to distinguish; to differentiate
+分寸|propriety; appropriate behavior
+分红|dividend; to award a bonus
+分解|to resolve; to decompose
+分量|(vector) component
+分裂|to split up; to divide
+分泌|to secrete; secretion
+分明|clear; distinct
+分歧|divergent; difference
+分散|to scatter; to disperse
+分手|to part company; to split up
+吩咐|to tell; to instruct
+坟墓|grave; tomb
+粉末|fine powder; dust
+粉色|pink; white
+粉碎|to crush; to smash
+丰满|Fengman district of Jilin city 吉林市, Jilin province
+丰盛|rich; sumptuous
+丰收|bumper harvest
+风暴|storm; violent commotion
+风度|elegance (for men); elegant demeanor
+风光|scene; view
+风气|general mood; atmosphere
+风趣|charm; humor
+风土人情|local conditions and customs (idiom)
+风味|distinctive flavor; distinctive style
+封闭|to close; to seal off
+封建|system of enfeoffment; feudalism
+封锁|to blockade; to seal off
+锋利|sharp (e.g. knife blade); incisive
+逢|to meet by chance; to come across
+奉献|to offer respectfully; to consecrate
+否决|to veto; to overrule
+敷衍|to elaborate (on a theme); to expound (the classic
+服气|to be convinced; to accept
+俘虏|captive
+符号|symbol; mark
+幅度|width; extent
+福利|material benefit; benefit in kind
+福气|good fortune; a blessing
+辐射|radiation
+抚养|to foster; to bring up
+俯仰|lowering and raising of the head; (fig.) small mov
+辅助|to assist; to aid
+腐败|corruption; to corrupt
+腐烂|to rot; to putrefy
+腐蚀|corrosion; to corrode (degrade chemically)
+腐朽|rotten; decayed
+负担|to bear (an expense, a responsibility etc); burden
+附和|to agree; to go along with
+附件|enclosure; attachment (email)
+附属|subsidiary; auxiliary
+复活|to revive; (lit. and fig.) to come back to life
+复兴|Fuxing district of Handan city 邯郸市, Hebei; Fuxing 
+副|secondary; auxiliary
+副作用|side effect
+富裕|Fuyu county in Qiqihar 齐齐哈尔, Heilongjiang
+赋予|to assign; to entrust (a task)
+腹泻|diarrhea; to have the runs
+覆盖|to cover
+夫妇|a (married) couple; husband and wife
+夫人|lady; madam
+改良|to improve (sth); to reform (a system)
+盖章|to affix a seal; to stamp (a document)
+甘心|to be willing to; to resign oneself to
+尴尬|awkward; embarrassed
+感慨|to sigh with sorrow, regret etc; rueful
+感染|to infect; infection
+干旱|drought; arid
+干劲|enthusiasm for doing sth
+干扰|to disturb; to interfere
+干涉|to interfere; to meddle
+干预|to meddle; to intervene
+杠杆|lever; pry bar
+纲领|program (i.e. plan of action); guiding principle
+岗位|a post; a job
+港口|port; harbor
+港湾|bay serving as a harbor
+高超|excellent; superlative
+高潮|high tide; high water
+高峰|peak; summit
+高考|college entrance exam; entrance exam for senior go
+高明|Gaoming District of Foshan City 市, Guangdong
+高尚|noble; lofty
+高涨|to surge up; to rise
+稿件|piece of writing submitted for publication; manusc
+告辞|to say goodbye; to take one's leave
+告诫|to warn; to admonish
+疙瘩|swelling or lump on skin; pimple
+割|to cut; to cut apart
+搁|to place; to put aside
+歌颂|to sing the praises of; to extol
+格局|structure; pattern
+格式|form; specification
+隔阂|misunderstanding; estrangement
+隔离|to separate; to isolate
+个体|individual
+各抒己见|everyone gives their own view
+给予|(literary) to give; to accord
+根深蒂固|deep-rooted (problem etc)
+根源|origin; root (cause)
+跟前|the front (of); (in) front
+跟随|to follow
+跟踪|to follow sb's tracks; to tail
+耕地|arable land; to plow land
+更新|to replace the old with new; to renew
+更正|to correct; to make a correction
+工夫|(old) laborer
+工艺品|handicraft article; handiwork
+公安局|public security bureau
+公道|justice; fairness
+公告|post; announcement
+公关|public relations
+公民|citizen
+公婆|husband's parents; parents-in-law
+公然|openly; publicly
+公认|publicly known (to be); accepted (as)
+公式|formula
+公务|official business
+公正|just; fair
+公证|notarization; notarized
+功课|homework; assignment
+功劳|contribution; meritorious service
+功效|efficacy
+攻击|to attack; to accuse
+攻克|to capture; to take
+供不应求|supply does not meet demand
+供给|to furnish; to provide
+宫殿|palace
+恭敬|deferential; respectful
+巩固|to consolidate; consolidation
+共和国|republic
+共计|to sum up to; to total
+共鸣|(physics) to resonate; resonance
+勾结|to collude with; to collaborate with
+钩子|hook
+构思|to design; to plot
+姑且|for the time being; tentatively
+孤独|lonely; solitary
+孤立|isolated; to isolate
+辜负|to fail to live up (to expectations); unworthy (of
+古董|curio; antique
+古怪|strange; weird
+股东|shareholder; stockholder
+股份|a share (in a company); stock
+骨干|diaphysis (long segment of a bone); fig. backbone
+鼓动|to urge; to encourage
+固然|admittedly (it's true that...)
+固有|intrinsic to sth; inherent
+固执|obstinate; stubborn
+故乡|home; homeland
+故障|malfunction; breakdown
+顾虑|misgivings; apprehensions
+顾问|adviser; consultant
+拐杖|crutches; crutch
+关照|to take care; to keep an eye on
+观光|to tour; sightseeing
+官方|government; official (approved or issued by an aut
+管辖|to administer; to have jurisdiction (over)
+贯彻|to implement; to put into practice
+惯例|convention; usual practice
+灌溉|to irrigate
+罐|can; jar
+光彩|luster; splendor
+光辉|radiance; glory
+光芒|rays of light; brilliant rays
+广阔|wide; vast
+归根到底|after all; in the final analysis
+归还|to return sth; to revert
+归纳|to sum up; to summarize
+规范|norm; standard
+规格|standard; norm
+规划|to draw up a plan; to map out a program
+规章|rule; regulation
+轨道|track (for trains etc); orbit (of a satellite)
+贵族|lord; nobility
+跪|to kneel
+棍棒|club; staff
+国防|national defense
+国务院|State Council (PRC); State Department (USA)
+果断|firm; decisive
+过度|excessive; over-
+过渡|to cross over (by ferry); transition
+过奖|to overpraise; to flatter
+过滤|to filter; filter
+过失|error; fault
+过问|to show an interest in; to get involved with
+过瘾|to satisfy a craving; to get a kick out of sth
+过于|too much; excessively
+嗨|oh alas; hey!
+还原|to restore to the original state; to reconstruct (
+海拔|height above sea level; elevation
+海滨|shore; seaside
+含糊|ambiguous; vague
+含义|meaning (implicit in a phrase); implied meaning
+寒暄|to exchange conventional greetings; to exchange pl
+罕见|rare; rarely seen
+捍卫|to defend; to uphold
+航空|aviation
+航天|space flight
+航行|to sail; to fly
+毫米|millimeter
+毫无|not in the least; to completely lack
+豪迈|bold; open-minded
+好客|hospitality; to treat guests well
+号召|to call; to appeal
+耗费|to waste; to spend
+合成|to compose; to constitute
+合乎|to accord with; to conform to
+合伙|to act jointly; to form a partnership
+合身|well-fitting (of clothes)
+合算|worthwhile; to be a good deal
+和蔼|kindly; nice
+和解|to settle (a dispute out of court); to reconcile
+和睦|peaceful relations; harmonious
+和气|friendly; polite
+和谐|harmonious; harmony
+嘿|hey
+痕迹|vestige; mark
+狠心|callous; heartless
+恨不得|wishing one could do sth; to hate to be unable
+哼|to groan; to snort
+轰动|to cause a sensation; to create a stir in (a place
+哄|roar of laughter (onom.); hubbub
+烘|to bake; to heat by fire
+红包|money wrapped in red as a gift; bonus payment
+宏观|macro-; macroscopic
+宏伟|grand; imposing
+洪水|deluge; flood
+喉咙|the throat
+吼|to roar; to howl
+后代|descendant; progeny
+后顾之忧|fears of trouble in the rear; family worries
+后勤|logistics
+候选|candidate (attributive)
+呼啸|to whistle; to scream
+呼吁|to call on (sb to do sth); to appeal (to)
+忽略|to neglect; to overlook
+胡乱|careless; reckless
+湖泊|lake
+互联网|Internet
+花瓣|petal
+华丽|gorgeous
+华侨|overseas Chinese; Chinese emigrant who still retai
+化肥|fertilizer
+化石|fossil
+化验|chemical examination; to do a lab test
+化妆|to put on makeup
+划分|to divide up; to partition
+画蛇添足|lit. draw legs on a snake; fig. to ruin the effect
+话筒|microphone; (telephone) receiver
+怀孕|pregnant; to have conceived
+环节|segment; a part of an integrated whole: aspect, el
+缓和|to ease (tension); to alleviate
+患者|patient; sufferer
+欢乐|gaiety; gladness
+荒凉|desolate
+荒谬|absurd; ridiculous
+荒唐|beyond belief; preposterous
+慌忙|in a great rush; in a flurry
+黄昏|dusk; evening
+恍然大悟|to suddenly realize; to suddenly see the light
+挥霍|to squander money; extravagant
+辉煌|splendid; glorious
+回报|(in) return; reciprocation
+回顾|to look back; to review
+回收|to recycle; to reclaim
+悔恨|remorse; repentance
+毁灭|to perish; to ruin
+汇报|to report; to give an account of
+会晤|to meet; meeting
+贿赂|to bribe; a bribe
+昏迷|to lose consciousness; to be in a coma
+浑身|all over; from head to foot
+混合|to mix; to blend
+混乱|confusion; chaos
+混淆|to obscure; to confuse
+混浊|turbid; muddy
+活该|(coll.) serve sb right; deservedly
+活力|energy; vitality
+火箭|rocket
+火焰|blaze; flame
+火药|gunpowder
+或许|perhaps; maybe
+货币|currency; monetary
+讥笑|to sneer
+饥饿|hunger; starvation
+机动|locomotive; motorized
+机构|mechanism; structure
+机关|mechanism; gear
+机灵|clever; quick-witted
+机密|secret; classified (information)
+机械|machine; machinery
+机遇|opportunity; favorable circumstance
+机智|quick-witted; resourceful
+迹象|sign; indication
+基地|base (of operations); industrial or military base
+基金|fund
+基因|gene (loanword)
+激发|to arouse; to stimulate
+激励|to encourage; to urge
+激情|passion; fervor
+及早|at the earliest possible time; as soon as possible
+吉祥|lucky; auspicious
+级别|(military) rank; level
+即便|even if; even though
+即将|on the eve of; to be about to
+极端|extreme
+极限|limit; extreme boundary
+急功近利|seeking instant benefit; shortsighted vision, look
+急剧|rapid; sudden
+急切|eager; impatient
+急于求成|anxious for quick results; to demand instant succe
+急躁|irritable; irascible
+疾病|disease; sickness
+集团|group; bloc
+嫉妒|to be jealous of; to envy
+籍贯|one's native place; place of ancestry
+计较|to bother about; to haggle
+记性|memory (ability to retain information)
+记载|to write down; to record
+纪要|minutes; written summary of a meeting
+忌讳|taboo; to avoid as taboo
+技能|technical ability; skill
+技巧|skill; technique
+季度|quarter of a year; season (sports)
+季军|third in a race; bronze medalist
+继承|to inherit; to succeed to (the throne etc)
+继往开来|to follow the past and herald the future; part of 
+寂静|quiet
+寄托|to entrust (to sb); to place (one's hope, energy e
+加工|to process; processing
+加剧|to intensify
+夹杂|to mix together (disparate substances); to mingle
+佳肴|fine food; delicacies
+家常|the daily life of a family
+家属|family member; (family) dependent
+家喻户晓|understood by everyone (idiom); well known
+假设|to suppose; to presume
+假使|if; in case
+尖端|sharp pointed end; the tip
+坚定|firm; steady
+坚固|firm; firmly
+坚韧|tough and durable; tenacious
+坚实|firm and substantial; solid
+坚硬|hard; solid
+间谍|spy
+间隔|gap; interval
+间接|indirect
+艰难|difficult; hard
+兼职|to hold concurrent posts; concurrent job
+监督|to control; to supervise
+监视|to monitor; to keep a close watch over
+监狱|prison
+拣|to choose; to pick
+剪彩|to cut the ribbon
+检讨|to examine or inspect; self-criticism
+检验|to inspect; to examine
+简化|to simplify
+简陋|simple and crude
+简体字|simplified Chinese character, as opposed to tradit
+简要|concise; brief
+见多识广|experienced and knowledgeable (idiom)
+见解|opinion; view
+见闻|what one has seen and heard; knowledge
+见义勇为|to see what is right and act courageously; to stan
+健全|robust; sound
+舰艇|warship; naval vessel
+溅|to splash
+践踏|to trample
+鉴别|to differentiate; to distinguish
+鉴定|to appraise; to identify
+鉴于|in view of; seeing that
+将近|almost; nearly
+将军|(common place name)
+僵硬|stiff; rigid
+奖励|to reward; reward (as encouragement)
+奖赏|reward; prize
+桨|oar; paddle
+降临|to descend; to arrive
+交叉|to cross; to intersect
+交代|to transfer (duties to sb else); to give instructi
+交涉|to negotiate (with); to have dealings (with)
+交往|to associate (with); to have contact (with)
+交易|to deal; to trade
+娇气|delicate; squeamish
+焦点|focal point; focus (lit. and fig.)
+焦急|anxiety; anxious
+角落|nook; corner
+搅拌|to stir; to agitate
+缴纳|to pay (taxes etc)
+较量|to pit oneself against sb; to compete with sb
+教养|to educate; to bring up
+阶层|social class
+皆|all; each and every
+接连|on end; in a row
+揭发|to expose; to bring to light
+揭露|to expose; to unmask
+节奏|rhythm; tempo
+杰出|outstanding; distinguished
+结晶|to crystallize; crystallization
+结局|conclusion; ending
+结算|to settle a bill; to close an account
+截至|up to (a time); by (a time)
+竭尽全力|to spare no effort; to do one's utmost
+解除|to remove; to sack
+解雇|to fire; to sack
+解剖|to dissect (an animal); to analyze
+解散|to dissolve; to disband
+解体|to break up into components; to disintegrate
+戒备|to take precautions; to guard against (emergency)
+界限|boundary
+借鉴|to draw on (others' experience); to learn from (ho
+借助|to draw support from; with the help of
+金融|banking; finance
+津津有味|with keen interest (idiom); with great pleasure
+尽快|as quickly as possible; as soon as possible
+紧密|inseparably close
+紧迫|pressing; urgent
+锦绣前程|bright future; bright prospects
+劲头|enthusiasm; zeal
+近来|recently; lately
+近视|shortsighted; nearsighted
+进而|and then (what follows next)
+进攻|to attack; to assault
+进化|evolution
+进展|to make headway; to make progress
+晋升|to promote to a higher position
+浸泡|to steep; to soak
+经费|funds; expenditure
+经商|to trade; to carry out commercial activities
+经纬|warp and woof; longitude and latitude
+茎|stalk; stem
+惊动|to alarm; to startle
+惊奇|to be amazed; to be surprised
+惊讶|amazed; astonished
+兢兢业业|(idiom) conscientious; assiduous
+精打细算|meticulous planning and careful accounting
+精华|best feature; most important part of an object
+精简|to simplify; to reduce
+精密|accuracy; exact
+精确|accurate; precise
+精通|to be proficient in; to master (a subject)
+精心|with utmost care; fine
+精益求精|to perfect sth that is already outstanding; consta
+精致|delicate; fine
+井|Jing, one of the 28 constellations of Chinese astr
+颈椎|cervical vertebra; the seven cervical vertebrae in
+警告|to warn; to admonish
+警惕|to be on the alert; vigilant
+竞赛|to compete; to race
+竞选|to take part in an election; to run for office
+敬礼|to salute; salute
+境界|boundary; state
+镜头|camera lens; camera shot (in a movie etc)
+纠纷|dispute
+纠正|to correct; to make right
+酒精|alcohol; ethanol CH3CH2OH
+救济|emergency relief; to help the needy with cash or g
+就近|nearby; in a close neighborhood
+就业|to get a job; employment
+就职|to take office; to assume a post
+居住|to reside; to dwell
+拘留|to detain (a prisoner); to keep sb in custody
+拘束|to restrict; to restrain
+鞠躬|to bow; (literary) to bend down
+局部|part; local
+局面|aspect; phase
+局势|situation; state (of affairs)
+咀嚼|to chew; to think over
+沮丧|dispirited; dejected
+举动|act; action
+举世闻名|world-famous (idiom)
+举世瞩目|to receive worldwide attention
+举足轻重|to play a critical role (idiom); influential
+剧本|script for play, opera, movie etc; screenplay
+剧烈|violent; acute
+据悉|according to reports; it is reported (that)
+聚精会神|to concentrate one's attention (idiom)
+决策|strategic decision; decision-making
+绝望|to despair; to give up all hope
+觉悟|to come to understand; to realize
+觉醒|to awaken; to come to realize
+军队|armed forces; troops
+卡通|cartoon (loanword)
+开采|to extract; to exploit
+开除|to expel (a member of an organization); to fire (a
+开阔|wide; open (spaces)
+开朗|spacious and well-lit; open and clear
+开明|enlightened; open-minded
+开辟|to open up; to set up
+开水|boiled water; boiling water
+开拓|to break new ground (for agriculture); to open up 
+开展|to launch; to develop
+开支|expenditures; expenses
+刊登|to carry a story; to publish (in a newspaper or ma
+刊物|publication
+勘探|to explore; to survey
+看待|to look upon; to regard
+看望|to pay a visit to; to see (sb)
+慷慨|vehement; fervent
+扛|to raise aloft with both hands; (of two or more pe
+考察|to inspect; to observe and study
+考古|archaeology
+考核|to examine; to check up on
+考验|to test; to put to the test
+靠拢|to draw close to
+科目|academic subject; field of study
+颗粒|kernel; granule
+磕|to tap; to knock (against sth hard)
+可恶|repulsive; vile
+可观|considerable; impressive
+可口|tasty; to taste good
+可笑|funny; ridiculous
+可行|feasible
+渴望|to thirst for; to long for
+刻不容缓|to brook no delay; to demand immediate action
+客户|client; customer
+课题|task; problem
+恳切|earnest; sincere
+啃|to gnaw; to nibble
+坑|pit; depression
+空白|blank space
+空洞|cavity; empty
+空前绝后|unprecedented and never to be duplicated; the firs
+空隙|crack; gap between two objects
+空想|daydream; fantasy
+空虚|hollow; emptiness
+恐惧|to be frightened; fear
+恐吓|to threaten; to menace
+口气|tone of voice; the way one speaks
+口腔|oral cavity
+口头|oral; verbal
+口音|oral speech sounds (linguistics)
+枯竭|used up; dried up
+枯燥|dry and dull; uninteresting
+苦尽甘来|bitterness finishes, sweetness begins; the hard ti
+挎|to carry
+跨|to step across; to stride over
+快活|happy; cheerful
+宽敞|spacious; wide
+款待|to entertain; to be hospitable to
+款式|pattern; style
+框架|(construction) frame; (fig.) framework
+筐|basket
+况且|moreover; besides
+旷课|to play truant; to cut classes
+亏待|to treat sb unfairly
+亏损|deficit; (financial) loss
+昆虫|insect
+捆绑|to bind
+扩充|to expand
+扩散|to spread; to proliferate
+扩张|expansion; dilation
+喇叭|horn (automobile etc); loudspeaker
+啦|(onom.) sound of singing, cheering etc; (phonetic)
+来历|history; antecedents
+来源|source (of information etc); origin
+栏目|regular column or segment; program (TV or radio)
+懒惰|idle; lazy
+狼狈|in a difficult situation; to cut a sorry figure
+朗读|to read aloud
+捞|to fish up; to dredge up
+牢固|firm; secure
+牢骚|discontent; complaint
+唠叨|to prattle; to chatter away
+乐谱|a musical score; sheet music
+乐趣|delight; pleasure
+乐意|to be willing to do sth; to be ready to do sth
+雷达|radar (loanword)
+类似|similar; analogous
+冷淡|cold; indifferent
+冷酷|unfeeling; callous
+冷却|to cool (lit. and fig.)
+愣|to look distracted; to stare blankly
+黎明|dawn; daybreak
+礼节|etiquette
+里程碑|milestone
+理睬|to heed; to pay attention to
+理所当然|as it should be by rights; proper and to be expect
+理直气壮|in the right and self-confident; bold and confiden
+理智|reason; intellect
+力所能及|as far as one's capabilities extend; to the best o
+力图|to try hard to; to strive to
+力争|to work hard for; to do all one can
+历代|successive generations; successive dynasties
+历来|always; throughout (a period of time)
+立场|position; standpoint
+立交桥|overpass; flyover
+立体|three-dimensional; solid
+立足|to stand; to have a footing
+利害|pros and cons; advantages and disadvantages
+利率|interest rates
+例外|exception; to be an exception
+连年|successive years; over many years
+连锁|to interlock; to be linked
+连同|together with; along with
+联欢|to have a get-together; celebration
+联络|to get in touch with; to contact
+联盟|alliance; union
+联想|Lenovo
+廉洁|incorruptible; unbribable
+良心|conscience
+谅解|to understand; to make allowances for
+晾|to dry in the air; (fig.) to cold-shoulder
+辽阔|vast; extensive
+列举|a list; to list
+临床|clinical
+淋|to sprinkle; to drip
+吝啬|stingy; mean
+灵感|inspiration; insight
+灵魂|soul; spirit
+灵敏|smart; clever
+凌晨|very early in the morning; in the wee hours
+零星|fragmentary; random
+领会|to understand; to comprehend
+领事馆|consulate
+领土|territory
+领悟|to understand; to comprehend
+领先|to lead; to be in front
+领袖|leader
+伶俐|clever; witty
+溜|to slip away; to escape in stealth
+流浪|to drift about; to wander
+流露|to reveal (indirectly, implicitly); to show by mea
+流氓|rogue; hoodlum
+流通|to circulate; to distribute
+留恋|reluctant to leave; to hate to have to go
+留念|to keep as a souvenir; to recall fondly
+留神|to take care; to be careful
+笼罩|to envelop; to shroud
+聋哑|deaf and dumb
+隆重|grand; prosperous
+垄断|to monopolize
+搂|to draw towards oneself; to gather
+炉灶|stove
+屡次|repeatedly; time and again
+履行|to fulfill (one's obligations); to carry out (a ta
+率领|to lead; to command
+轮船|steamship; steamer
+轮廓|an outline; silhouette
+轮胎|tire; pneumatic tire
+论坛|forum (for discussion)
+论证|to prove a point; to expound on
+螺丝钉|screw
+络绎不绝|(idiom) continuously; in an endless stream
+落成|to complete a construction project
+落实|practical; workable
+麻痹|paralysis; palsy
+麻木|numb; insensitive
+麻醉|anesthesia; to anesthetize
+码头|dock; pier
+嘛|(Tw) (coll.) what?
+埋伏|to ambush; to lie in wait for
+埋没|to engulf; to bury
+埋怨|to complain; to grumble (about)
+埋葬|to bury
+迈|to take a step; to stride
+脉搏|pulse (both medical and figurative)
+慢性|slow and patient; chronic (disease)
+漫画|caricature; cartoon
+漫长|very long; endless
+蔓延|to extend; to spread
+忙碌|busy; bustling
+盲目|blind; blindly
+茫茫|boundless; vast and obscure
+茫然|blankly; vacantly
+茂盛|lush
+冒充|to feign; to pretend to be
+没辙|at one's wit's end; unable to find a way out
+媒介|intermediary; vehicle
+媒体|media, esp. news media
+美观|pleasing to the eye; beautiful
+美满|happy; blissful
+美妙|beautiful; wonderful
+门诊|outpatient service
+萌芽|to sprout (lit. or fig.); to bud
+蒙|drizzle; mist
+猛烈|fierce; violent
+梦想|(fig.) to dream of; dream
+眯|to blind (as with dust); Taiwan pr. [mǐ]
+弥补|to complement; to make up for a deficiency
+弥漫|to pervade; to fill the air
+迷惑|to puzzle; to confuse
+迷人|fascinating; enchanting
+迷失|to lose (one's bearings); to get lost
+迷信|superstition; to have a superstitious belief (in s
+密度|density; thickness
+密封|to seal up
+免得|so as not to; so as to avoid
+免疫|immunity (to disease)
+勉励|to encourage
+勉强|to do with difficulty; to force sb to do sth
+面貌|face; features
+面子|outer surface; the outside of sth
+描绘|to describe; to portray
+渺小|minute; tiny
+灭亡|to be destroyed; to become extinct
+蔑视|to loathe; to despise
+民间|among the people; popular
+民用|(for) civilian use
+敏感|sensitive; susceptible
+敏捷|nimble; quick
+敏锐|keen; sharp
+名次|position in a ranking of names; place
+名额|quota; number of places
+名副其实|not just in name only, but also in reality; aptly 
+名誉|fame; reputation
+明明|obviously; plainly
+命名|to give a name to; to dub
+摸索|to feel about; to grope about
+模范|model; fine example
+模式|mode; method
+模型|model; mold
+模样|look; style
+膜|membrane; film
+摩擦|friction; rubbing
+磨合|to break in; to wear in
+魔鬼|devil
+魔术|magic
+抹杀|to erase; to cover traces
+莫名其妙|baffling; bizarre
+墨水儿|erhua variant of 墨水; ink
+默默|in silence; not speaking
+谋求|to seek; to strive for
+母语|native language; mother tongue
+目睹|to witness; to see at first hand
+目光|gaze; (fig.) attention
+沐浴|to take a bath; to bathe
+嗯|(a groaning sound)
+拿手|expert in; good at
+纳闷儿|erhua variant of 纳闷; puzzled
+耐用|durable
+难得|seldom; rare
+难堪|hard to take; embarrassed
+难免|hard to avoid; difficult to escape from
+难能可贵|rare and precious; valuable
+恼火|annoyed; riled
+内涵|meaningful content; implication
+内幕|inside story; non-public information
+内在|inner; internal
+能量|energy; capabilities
+拟定|to draw up; to draft
+年度|year (e.g. school year, fiscal year); annual
+捏|to hold between the thumb and fingers; to pinch
+宁肯|would rather...; it would be better...
+宁愿|would rather ... (than ...)
+拧|to pinch; wring
+凝固|to freeze; to solidify
+凝聚|to condense; to coagulate
+凝视|to gaze at; to fix one's eyes on
+扭转|to reverse; to turn around (an undesirable situati
+纽扣儿|button; erhua variant of 纽扣
+农历|the traditional Chinese calendar; the lunar calend
+浓厚|dense; thick (fog, clouds etc)
+奴隶|slave
+虐待|to mistreat; to maltreat
+挪|to shift; to move
+哦|to chant
+欧洲|Europe (abbr. for 欧罗巴洲)
+殴打|to beat up; to come to blows
+呕吐|to vomit
+趴|to lie on one's stomach; to lean forward, resting 
+徘徊|to pace back and forth; to dither
+排斥|to reject; to exclude
+排除|to eliminate; to remove
+排放|to arrange in order; to emit
+派别|group; sect
+派遣|to send (on a mission); to dispatch
+攀登|to climb; to pull oneself up
+盘旋|to spiral; to circle
+判决|judgment (by a court of law); to pass judgment on
+畔|(bound form) side; edge
+庞大|huge; enormous
+抛弃|to abandon; to discard
+泡沫|foam; (soap) bubble
+培训|to cultivate; to train
+培育|to train; to breed
+配备|to allocate; to provide
+配偶|spouse
+配套|to form a complete set; compatible
+盆地|(geography) basin; depression
+烹饪|cooking; culinary arts
+捧|to clasp; to cup the hands
+批发|wholesale; bulk trade
+批判|to criticize; critique
+劈|to hack; to chop
+皮革|leather
+疲惫|beaten; exhausted
+疲倦|to tire; tired
+屁股|buttocks; bottom
+譬如|for example; for instance
+偏差|bias; deviation
+偏见|prejudice; bias
+偏僻|remote; desolate
+偏偏|unfortunately; as it happened
+片断|section; fragment
+片刻|short period of time; a moment
+飘扬|to wave; to flutter
+漂浮|to float; to hover
+拼搏|to struggle; to wrestle
+拼命|to do one's utmost; with all one's might
+贫乏|impoverished; lacking
+贫困|impoverished; poverty
+频繁|frequently; often
+频率|frequency
+品尝|to taste a small amount; to sample
+品德|moral character
+品行|behavior; moral conduct
+品质|character; intrinsic quality (of a person)
+平凡|commonplace; ordinary
+平面|plane (flat surface); print media
+平坦|level; even
+平行|parallel; of equal rank
+平原|field; plain
+评估|to evaluate; to assess
+评论|to comment on; to discuss
+屏障|barrier
+坡|slope; sloping
+颇|Taiwan pr. [Pǒ]
+迫不及待|impatient (idiom); in a hurry
+迫害|to persecute
+破例|to make an exception
+魄力|courage; daring
+泼|to splash; to spill
+扑|to throw oneself at; to pounce on
+朴实|plain; simple
+普及|to spread extensively; to generalize
+铺|store
+瀑布|waterfall
+曝光|to expose (photography); (fig.) to expose (a scand
+凄凉|mournful; miserable
+期望|to have expectations; to earnestly hope
+期限|time limit; deadline
+欺负|to bully
+欺骗|to deceive; to cheat
+齐全|complete; comprehensive
+齐心协力|to work with a common purpose; to make concerted e
+奇妙|fantastic; wonderful
+歧视|to discriminate against; discrimination
+旗袍|Chinese-style dress; cheongsam
+旗帜|ensign; flag
+乞丐|beggar
+岂有此理|how can this be so? (idiom); preposterous
+启程|to set out on a journey
+启示|to reveal; to enlighten
+启事|announcement; to post information
+起草|to make a draft; to draw up (plans)
+起初|originally; at first
+起伏|to move up and down; to undulate
+起哄|to heckle; rowdy jeering
+起码|at the minimum; at the very least
+起义|uprising; insurrection
+起源|origin; to originate
+气概|lofty quality; mettle
+气功|qigong, a traditional Chinese system of cultivatin
+气魄|spirit; boldness
+气色|complexion
+气势|imposing manner; loftiness
+气味|odor; scent
+气象|meteorological feature; meteorology
+气压|atmospheric pressure; barometric pressure
+迄今为止|so far; up to now
+器材|equipment; material
+器官|(physiology) organ; apparatus
+掐|to pick (flowers); to pinch
+恰当|appropriate; suitable
+恰到好处|it's just perfect; it's just right
+恰巧|by chance; as chance would have it
+洽谈|to discuss
+千方百计|lit. thousand ways, a hundred plans; by every poss
+迁就|to yield; to adapt to
+迁徙|to migrate; to move
+牵扯|to involve; to implicate
+牵制|to control; to curb
+谦逊|humble; modest
+签订|to agree to and sign (a treaty etc)
+签署|to sign (an agreement)
+前景|foreground; vista
+前提|premise; precondition
+潜力|potential; capacity
+潜水|to dive; to go under water
+潜移默化|imperceptible influence; to influence secretly
+谴责|to denounce; to condemn
+强迫|to compel; to force
+强制|to force; to compel
+抢劫|to rob; looting
+抢救|to rescue
+桥梁|bridge (lit. and fig.)
+翘|outstanding; to raise
+切实|feasible; realistic
+锲而不舍|to chip away at a task and not abandon it; to chis
+亲热|affectionate; intimate
+亲身|personal; oneself
+侵犯|to infringe on; to encroach on
+钦佩|to admire; to look up to
+勤俭|hardworking and frugal
+勤恳|diligent and attentive; assiduous
+氢|hydrogen (chemistry)
+轻而易举|easy; with no difficulty
+倾听|to listen attentively
+倾向|trend; tendency
+倾斜|to incline; to lean
+清澈|clear; limpid
+清晨|early morning
+清除|to clear away; to eliminate
+清洁|clean; to clean
+清理|to clear up; to tidy up
+清晰|clear; distinct
+清醒|clear-headed; sober
+清真|Islamic; Muslim
+情报|information; intelligence
+情节|circumstances; plot
+情理|reason; sense
+情形|circumstances; situation
+晴朗|sunny and cloudless
+请柬|invitation card; written invitation
+请教|to ask for guidance; to consult
+请示|to ask for instructions
+请帖|invitation card; written invitation
+丘陵|hills
+区分|to differentiate; to draw a distinction
+区域|area; region
+曲折|winding; (fig.) complicated
+曲子|poem for singing; tune
+驱逐|to expel; to deport
+屈服|to surrender; to succumb
+渠道|irrigation ditch; (fig.) channel
+取缔|to suppress; to crack down on
+趣味|fun; interest
+圈套|trap; snare
+全局|overall situation
+全力以赴|to do at all costs; to make an all-out effort
+权衡|to consider; to weigh (a matter)
+权威|authority; authoritative
+权益|rights; interests
+拳头|fist; clenched fist
+犬|dog; Kangxi radical 94
+缺口|nick; jag
+缺席|to be absent
+缺陷|defect; flaw
+瘸|lame
+确保|to ensure; to guarantee
+确立|to establish; to institute
+确切|definite; exact
+确信|to be convinced; to be sure
+群众|mass; multitude
+染|to dye; to catch (a disease)
+让步|to concede; to give in
+饶恕|to forgive; to pardon
+扰乱|to disturb; to perturb
+惹祸|to stir up trouble; to invite disaster
+热泪盈眶|eyes brimming with tears of excitement; extremely 
+热门|popular; hot
+人道|human sympathy; humanitarianism
+人格|personality; integrity
+人工|artificial; manpower
+人家|household; dwelling
+人间|the human world; the earth
+人士|person; figure
+人为|artificial; man-made
+人性|human nature; humanity
+人质|hostage
+仁慈|benevolent; charitable
+忍耐|to endure; to bear with
+忍受|to bear; to endure
+认定|to maintain (that sth is true); to determine (a fa
+认可|to approve; approval
+任命|to appoint; (job) appointment
+任性|willful; headstrong
+任意|any; arbitrary
+任重道远|a heavy load and a long road; fig. to bear heavy r
+仍旧|still (remaining); to remain (the same)
+日新月异|daily renewal, monthly change (idiom); every day s
+日益|day by day; more and more
+容貌|one's appearance; one's aspect
+容纳|to hold; to contain
+容器|receptacle; vessel
+容忍|to put up with; to tolerate
+溶解|to dissolve
+融洽|harmonious; friendly relations
+柔和|gentle; soft
+揉|to knead; to massage
+若干|a certain number or amount; how many?
+弱点|weak point; failing
+撒谎|to tell lies
+腮|cheek
+三角|triangle
+散布|to disseminate
+散发|to distribute; to emit
+散文|prose; essay
+丧失|to lose; to forfeit
+嫂子|(coll.) older brother's wife; sister-in-law
+色彩|tint; coloring
+刹车|to brake (when driving); to stop
+刹那|an instant; split second
+啥|dialectal equivalent of 什么; also pr. [shà]
+筛选|to filter
+山脉|mountain range
+闪烁|flickering; twinkling
+擅长|to be good at; to be expert in
+擅自|without permission
+伤脑筋|to be a real headache; to find sth a real headache
+商标|trademark; logo
+上级|higher authorities; superiors
+上进心|motivation; ambition
+上任|to take office; previous (incumbent)
+上瘾|to get into a habit; to become addicted
+上游|upper reaches (of a river); upper level
+捎|to bring sth to sb; to deliver
+梢|tip of branch
+哨|a whistle; sentry
+奢侈|luxurious; extravagant
+设立|to set up; to establish
+设想|to imagine; to assume
+设置|to set up; to install
+社区|community; neighborhood
+涉及|to involve; to touch upon (a topic)
+摄取|to absorb (nutrients etc); to assimilate
+摄氏度|°C (degrees Celsius)
+申报|to report (to the authorities); to declare (to cus
+呻吟|to moan; to groan
+绅士|gentleman
+深奥|profound; abstruse
+深沉|deep; profound
+深情厚谊|deep friendship
+神奇|magical; mystical
+神气|expression; manner
+神情|look; expression
+神色|expression; look
+神圣|divine; hallow
+神态|appearance; manner
+神仙|Daoist immortal; supernatural entity
+审查|to examine; to investigate
+审理|to hear (a case)
+审美|esthetics; appreciating the arts
+审判|a trial; to try sb
+渗透|(lit. and fig.) to permeate; to seep into
+慎重|cautious; careful
+生存|to exist; to survive
+生机|opportunity to live; to reprieve from death
+生理|physiology
+生疏|unfamiliar; strange
+生态|ecology
+生物|organism; living creature
+生效|to take effect; to go into effect
+生锈|to rust; to grow rusty
+生育|to bear; to give birth
+声明|to state; to declare
+声势|fame and power; prestige
+声誉|reputation; fame
+牲畜|domesticated animals; livestock
+省会|provincial capital
+胜负|victory or defeat; the outcome of a battle
+盛产|to produce in abundance; to be rich in
+盛开|blooming; in full flower
+盛情|great kindness; magnificent hospitality
+盛行|to be in vogue; to be popular
+尸体|dead body; corpse
+失误|lapse; mistake
+失踪|to be missing; to disappear
+师范|teacher-training; pedagogical
+施加|to exert (effort or pressure)
+施展|to use fully; to put to use
+十足|ample; complete
+石油|oil; petroleum
+时差|time difference; time lag
+时常|often; frequently
+时而|occasionally; from time to time
+时光|time; era
+时机|opportunity; opportune moment
+时事|current trends; the present situation
+时装|fashion; fashionable clothes
+实惠|tangible benefit; material advantages
+实力|strength
+实施|to implement; to carry out
+实事求是|lit. to seek truth from facts (idiom); fig. to be 
+实质|substance; essence
+使命|mission; long-term task to which one devotes onese
+世代|for many generations; generation
+世界观|worldview; world outlook
+示范|to demonstrate; to show how to do sth
+示威|to demonstrate (as a protest); a demonstration
+示意|to hint; to indicate (an idea to sb)
+事故|accident
+事迹|deed; past achievement
+事件|event; happening
+事态|situation; existing state of affairs
+事务|(political, economic etc) affairs; work
+事项|matter; item
+事业|undertaking; project
+势必|to be bound to; undoubtedly will
+势力|power; influence
+视力|vision; eyesight
+视线|line of sight
+视野|field of view; (fig.) outlook
+试图|to attempt; to try
+试验|experiment; test
+是非|right and wrong; quarrel
+适宜|suitable; appropriate
+逝世|to pass away; to die
+释放|to release; to set free
+识别|to distinguish; to discern
+拾|to ascend in light steps
+收藏|to collect; to put away for safekeeping
+收缩|to pull back; to shrink
+收益|earnings; profit
+收音机|radio
+手法|technique; trick
+手势|gesture; sign
+手艺|craftmanship; workmanship
+守护|to guard; to protect
+首要|the most important; of chief importance
+受罪|to endure; to suffer
+授予|to award; to confer
+书法|calligraphy; handwriting
+书籍|books; works
+书记|secretary; clerk
+书面|in writing; written
+疏忽|to neglect; to overlook
+舒畅|happy; entirely free from worry
+束缚|to bind; to restrict
+树立|to set up; to establish
+数|to count; to count as
+数额|amount; sum of money
+数目|amount; number
+衰老|to age; to deteriorate with age
+衰退|to decline; to fall
+涮|to rinse; to trick
+双胞胎|twin
+爽快|refreshed; rejuvenated
+水利|water conservancy; irrigation works
+水龙头|faucet; tap
+水泥|cement
+司法|judicial; (administration of) justice
+司令|commanding officer
+私自|private; personal
+思念|to think of; to long for
+思索|to think deeply; to ponder
+思维|(line of) thought; thinking
+思绪|train of thought; emotional state
+斯文|refined; educate
+死亡|to die; death
+四肢|the four limbs of the body
+饲养|to raise; to rear
+肆无忌惮|absolutely unrestrained; unbridled
+耸|to excite; to raise up
+搜索|to search (a place); to search (a database)
+艘|Taiwan pr. [sāo]
+苏醒|to come to; to awaken
+俗话|common saying; proverb
+素食|vegetarian food; to eat a vegetarian diet
+素质|inner quality; basic essence
+塑造|to model; to mold
+诉讼|lawsuit
+算了|let it be; let it pass
+算数|to count numbers; to keep to one's word
+随即|immediately; presently
+随身|to (carry) on one's person; to (take) with one
+随手|conveniently; without extra trouble
+随意|as one wishes; according to one's wishes
+岁月|years; time
+隧道|tunnel
+损坏|to damage; to injure
+索赔|to ask for compensation; to claim damages
+索性|you might as well (do it); simply
+塌|to collapse; to droop
+踏实|firmly-based; steady
+台风|stage presence, poise
+太空|outer space
+泰斗|(abbr. for 斗) distinguished figure; doyen
+贪婪|avaricious; greedy
+贪污|to be corrupt; corruption
+摊儿|erhua variant of 摊; vendor's stand
+瘫痪|paralysis; be paralyzed (body, transportation, etc
+坦白|honest; forthcoming
+叹气|to sigh; to heave a sigh
+探测|to probe; to survey
+探索|to explore; to probe
+探讨|to investigate; to probe
+探望|to visit; to call on sb
+糖葫芦|sugar-coated Chinese hawthorn or other fruit on a 
+倘若|if; supposing
+掏|to fish out (from pocket); to scoop
+滔滔不绝|unceasing torrent (idiom); talking non-stop
+陶瓷|pottery and porcelain; ceramics
+淘气|naughty; mischievous
+淘汰|to wash out; (fig.) to cull
+讨价还价|to haggle over price; to bargain
+特定|special; specific
+特色|characteristic; distinguishing feature or quality
+特长|personal strength; one's special ability or strong
+提拔|to promote to a higher job; to select for promotio
+提炼|to extract (ore, minerals etc); to refine
+提示|to point out; to remind (sb of sth)
+提议|proposal; suggestion
+题材|subject matter
+体谅|to empathize; to allow (for sth)
+体面|dignity; prestige
+体系|system; setup
+天才|talent; gift
+天伦之乐|family love and joy; domestic bliss
+天然气|natural gas
+天生|nature; disposition
+天堂|paradise; heaven
+天文|astronomy
+田径|track and field (athletics)
+舔|to lick; to lap
+挑拨|to incite disharmony; to instigate
+挑剔|picky; fussy
+挑衅|to provoke; provocation
+条款|clause (of contract or law)
+条理|arrangement; order
+条约|treaty; pact
+跳跃|to jump; to leap
+亭子|pavilion
+停顿|to halt; to break off
+停泊|to anchor; anchorage
+停滞|stagnation; at a standstill
+挺拔|tall and straight
+通货|currency; (old) exchange of goods
+通俗|common; everyday
+通用|to use anywhere, anytime (card, ticket etc); to be
+同胞|born of the same parents; sibling
+同志|comrade; (slang) homosexual
+铜矿|copper mine; copper ore
+童话|children's fairy tales
+统筹兼顾|an overall plan taking into account all factors
+统计|statistics; to count
+统统|totally
+投机|to speculate (on financial markets); opportunistic
+投降|to surrender; surrender
+投票|to vote; vote
+投掷|to throw sth a long distance; to hurl
+秃|bald; blunt
+突破|to break through; to make a breakthrough
+图案|design; pattern
+徒弟|apprentice; disciple
+途径|way; means
+土壤|soil
+涂抹|to paint; to smear
+团结|to unite; unity
+团体|group; organization
+团圆|to have a reunion
+推测|speculation; to conjecture
+推翻|to overthrow
+推理|reasoning; inference
+推论|to infer; inference
+推销|to market; to sell
+吞咽|to swallow; to gulp
+托运|to consign (goods); to check through (baggage)
+拖延|to delay; to put off
+脱离|to separate oneself from; to break away from
+妥当|appropriate; proper
+妥善|appropriate; proper
+妥协|to compromise; to reach terms
+椭圆|oval; ellipse
+唾沫|spittle; saliva
+挖掘|to excavate; to dig
+娃娃|baby; small child
+瓦解|to collapse; to disintegrate
+哇|Wow!; sound of a child's crying
+歪曲|to distort; to misrepresent
+外表|external; outside
+外界|the outside world; external
+外向|extroverted (personality); (economics etc) export-
+外行|layman; amateur
+丸|ball; pellet
+完备|faultless; complete
+完毕|to finish; to end
+玩弄|to play with; to toy with
+玩意儿|erhua variant of 玩意; toy
+顽固|stubborn; obstinate
+顽强|tenacious; hard to defeat
+挽回|to retrieve; to redeem
+挽救|to save; to remedy
+惋惜|to regret; to feel that it is a great pity
+万分|very much; extremely
+网络|Internet
+往常|usual; customary
+往事|past events; former happenings
+妄想|to attempt vainly; a vain attempt
+危机|crisis
+威风|might; awe-inspiring authority
+威力|might; formidable power
+威望|prestige
+威信|Weixin county in Zhaotong 通, Yunnan
+微不足道|negligible; insignificant
+微观|micro-; subatomic
+违背|to go against; to be contrary to
+唯独|only; just (i.e. it is only that...)
+维持|to keep; to maintain
+维生素|vitamin
+维修|maintenance (of equipment); to protect and maintai
+伪造|to forge; to fake
+委员|committee member
+卫星|satellite; moon
+为难|to feel embarrassed or awkward; to make things dif
+为期|(to be done) by (a certain date); lasting (a certa
+为首|head; be headed by
+未免|unavoidably; can't help
+位于|to be located at; to be situated at
+畏惧|to fear; to dread
+胃口|appetite; liking
+慰问|to express sympathy, greetings, consolation etc
+温带|temperate zone
+温和|mild; gentle
+文凭|diploma
+文物|cultural relic; historical relic
+文献|document
+文雅|elegant; refined
+文艺|literature and art
+问世|to be published; to come out
+窝|nest; pit or hollow on the human body
+乌黑|jet-black; dark
+诬陷|to entrap; to frame
+无比|incomparable; matchless
+无偿|free; no charge
+无耻|without any sense of shame; unembarrassed
+无从|not to have access; beyond one's authority or capa
+无动于衷|aloof; indifferent
+无非|only; nothing else
+无精打采|dispirited and downcast (idiom); listless
+无可奉告|(idiom) "no comment"
+无可奈何|have no way out; have no alternative
+无赖|hoodlum; rascal
+无理取闹|to make trouble without reason; to be deliberately
+无能为力|impotent (idiom); powerless
+无穷无尽|endless; boundless
+无微不至|in every possible way (idiom); meticulous
+无忧无虑|carefree and without worries (idiom)
+无知|ignorant; ignorance
+武侠|martial arts chivalry; knight-errant
+武装|arms; equipment
+侮辱|to insult; to humiliate
+舞蹈|dance (performance art); dancing
+勿|do not
+物美价廉|good quality and cheap; a bargain
+物资|goods; supplies
+误差|difference; error
+误解|to misunderstand; misunderstanding
+务必|must; to need to
+务实|pragmatic; dealing with concrete issues
+夕阳|sunset; the setting sun
+吸取|to absorb; to draw (a lesson, insight etc)
+昔日|former days; in the past
+牺牲|to sacrifice one's life; to sacrifice (sth valued)
+溪|creek; rivulet
+熄灭|to stop burning; to go out (of fire)
+膝盖|knee; to kneel down
+习俗|custom; tradition
+袭击|attack (esp. surprise attack); raid
+媳妇|daughter-in-law; wife (of a younger man)
+喜闻乐见|to love to hear and see (idiom); well received
+喜悦|happy; joyous
+系列|series; set
+细胞|cell (biology)
+细菌|bacterium; germ
+细致|delicate; fine
+峡谷|canyon; gill
+狭隘|narrow; tight
+狭窄|narrow
+霞|rose-tinted sky or clouds at sunrise or sunset
+下属|subordinate; underling
+夏令营|summer camp
+先进|advanced (technology); to advance
+先前|before; previously
+纤维|fiber
+掀起|to lift; to raise (a lid etc)
+鲜明|bright; clear-cut
+闲话|casual conversation; chat
+弦|bow string; string of musical instrument
+衔接|to link up; to connect
+嫌|to dislike; suspicion
+嫌疑|suspicion; to have suspicions
+显著|outstanding; notable
+现场|the scene (of a crime, accident etc); (on) the spo
+现成|ready-made; readily available
+现状|current situation
+线索|trail; clues
+宪法|constitution (of a country)
+陷害|to entrap; to set up
+陷入|to sink into; to get caught up in
+馅儿|erhua variant of 馅; (of food) filling
+乡镇|village; township
+相差|to differ; discrepancy between
+相等|equal; equally
+相辅相成|to complement one another (idiom)
+相应|to correspond; answering (one another)
+镶嵌|to inlay; to embed
+响亮|loud and clear; resounding
+响应|to respond to; answer
+想方设法|to think up every possible method; to devise ways 
+向导|guide
+向来|always (previously)
+向往|to yearn for; to look forward to
+巷|lane; alley
+消除|to eliminate; to remove
+消毒|to disinfect; to sterilize
+消防|firefighting; fire control
+消耗|to use up; to consume
+消极|negative; passive
+销毁|to destroy (by melting or burning); to obliterate
+小心翼翼|cautious and solemn (idiom); very carefully
+肖像|portrait (painting, photo etc); representation of 
+效益|benefit; effectiveness
+协会|an association; a society
+协商|to consult with; to talk things over
+协议|agreement; pact
+协助|to provide assistance; to aid
+携带|to carry (on one's person); to support (old)
+写作|to write; to compose
+泄露|to leak (information); to divulge
+泄气|to leak (gas); to be discouraged
+屑|bits; fragments
+谢绝|to refuse politely
+心得|what one has learned; knowledge
+心灵|bright; smart
+心态|attitude (of the heart); state of one's psyche
+心疼|to love dearly; to feel sorry for sb
+心血|heart's blood; expenditure (for some project)
+心眼儿|one's thoughts; mind
+辛勤|hardworking; industrious
+欣慰|to be gratified
+欣欣向荣|(idiom) flourishing; thriving
+新陈代谢|metabolism (biology); the new replaces the old (id
+新郎|bridegroom; groom
+新娘|bride
+新颖|lit. new bud; fig. new and original
+薪水|salary; wage
+信赖|to trust; to have confidence in
+信念|faith; belief
+信仰|to believe in (a religion); firm belief
+信誉|prestige; distinction
+腥|fishy (smell)
+刑事|criminal; penal
+行列|formation; array
+行政|administration; (attributive) administrative
+形态|shape; form
+兴高采烈|happy and excited (idiom); in high spirits
+兴隆|Xinglong county in Chengde 德, Hebei
+兴旺|prosperous; thriving
+兴致勃勃|to become exhilarated; in high spirits
+幸好|fortunately
+性感|sex appeal; eroticism
+性命|life
+性能|function; performance
+性情|nature; temperament
+凶恶|fierce; ferocious
+凶手|murderer; assassin
+胸怀|one's bosom (the seat of emotions); breast
+胸膛|chest
+雄厚|substantial; robust
+休养|to recuperate; to recover
+修复|to restore; to renovate
+修建|to build; to construct
+修理|to repair; to fix
+羞耻|(a feeling of) shame
+嗅觉|sense of smell
+须知|key information; instructions
+虚假|false; phony
+虚荣|vanity
+虚伪|false; hypocritical
+需求|requirement; to require
+许可|to allow; to permit
+序言|preface; introductory remarks
+酗酒|heavy drinking; to get drunk
+宣誓|to swear an oath (of office); to make a vow
+宣扬|to publicize; to advertise
+悬挂|to suspend; to hang
+悬念|suspense in a movie, play etc; concern for sb's we
+悬崖峭壁|sheer cliffs and precipitous rock faces
+旋律|melody
+旋转|to rotate; to revolve
+选拔|to select the best
+选手|athlete; contestant
+削弱|to weaken; to impair
+学历|educational background; academic qualifications
+学说|theory; doctrine
+学位|academic degree; place in school
+雪上加霜|(idiom) to make matters even worse; to add insult 
+血压|blood pressure
+熏陶|to seep in; to influence
+寻觅|to look for
+巡逻|to patrol (police, army or navy)
+循环|to cycle; to circulate
+循序渐进|in sequence, step by step; to make steady progress
+压迫|to oppress; to repress
+压岁钱|money given to children as a gift on Chinese New Y
+压缩|to compress; compression
+压抑|to constrain or repress emotions; oppressive
+压榨|to press; to squeeze
+压制|to suppress; to inhibit
+押金|deposit; down payment
+亚军|second place (in a sports contest); runner-up
+烟花|fireworks; prostitute (esp. in Yuan theater)
+淹没|to submerge; to drown
+延期|to delay; to extend
+延伸|to extend; to spread
+延续|to continue; to go on
+严寒|bitter cold; severe winter
+严禁|to strictly prohibit
+严峻|grim; severe
+严厉|severe; strict
+严密|strict; tight (organization, surveillance etc)
+言论|expression of opinion; views
+岩石|rock
+沿海|coastal
+炎热|blistering hot; sizzling hot (weather)
+掩盖|to conceal; to hide behind
+掩护|to screen; to shield
+掩饰|to cover up; to conceal
+眼光|gaze; insight
+眼色|signal made with one's eyes; meaningful glance
+眼神|expression or emotion showing in one's eyes; meani
+眼下|now; at present
+演变|to develop; to evolve
+演讲|lecture; to make a speech
+演习|maneuver; exercise
+演绎|(of a story etc) to unfold; to play out
+演奏|to perform on a musical instrument
+厌恶|to loathe; to hate
+验收|to inspect and accept; acceptance
+验证|to inspect and verify; experimental verification
+氧气|oxygen
+样品|sample; specimen
+谣言|rumor
+摇摆|to sway; to wobble
+摇滚|rock 'n' roll (music); to rock
+摇晃|to rock; to shake
+遥控|to direct operations from a remote location; to re
+遥远|distant; remote
+咬牙切齿|to gnash one's teeth; to fume with rage
+要不然|otherwise; or else
+要点|main point; essential
+要命|to cause sb's death; extremely
+要素|essential factor; key constituent
+耀眼|to dazzle; dazzling
+野蛮|barbarous; uncivilized
+野心|ambition; wild schemes
+一度|for a time; at one time
+一帆风顺|propitious wind throughout the journey; plain sail
+一贯|consistent; constant
+一举两得|one move, two gains; two birds with one stone
+一流|top quality; front ranking
+一律|same; uniformly
+一目了然|obvious at a glance (idiom)
+一如既往|just as in the past (idiom); as before
+一丝不苟|not one thread loose; strictly according to the ru
+一向|always (previously); a period of time in the recen
+一再|repeatedly
+衣裳|(coll.) clothes
+依次|in order; in succession
+依旧|as before; still
+依据|according to; basis
+依靠|to rely on sth (for support etc); to depend on
+依赖|to depend on; to be dependent on
+依托|to rely on; to depend on
+仪器|instrument; apparatus
+仪式|ceremony
+遗产|heritage; legacy
+遗传|heredity; to inherit (a trait)
+遗留|to leave behind; to hand down
+遗失|to lose; to leave behind (inadvertently)
+疑惑|to doubt; to distrust
+以便|so that; so as to
+以免|in order to avoid; so as not to
+以往|in the past; formerly
+以至|down to; up to
+以致|to such an extent as to; down to
+亦|also
+异常|unusual; abnormal
+抑制|to inhibit; to keep down
+意料|to anticipate; to expect
+意识|consciousness; awareness
+意图|intent; intention
+意味着|to signify; to mean
+意向|intention; purpose
+意志|will; willpower
+毅力|perseverance; willpower
+毅然|firmly; resolutely
+翼|alternative name for 绛 capital of the Jin State du
+阴谋|to conspire; to plot
+音响|sound; acoustics
+引导|to guide; to lead (around)
+引擎|engine (loanword)
+引用|to quote; to cite
+饮食|eating and drinking; food and drink
+隐蔽|to conceal; to hide
+隐患|a danger concealed within sth; hidden damage
+隐瞒|to conceal; to hide (a taboo subject)
+隐私|secrets; private business
+隐约|vague; faint
+印刷|to print; printing
+应酬|to engage in social activities; to socialize
+应邀|at sb's invitation; on invitation
+英明|wise; brilliant
+英勇|heroic; gallant
+婴儿|infant; baby
+迎面|directly; head-on (collision)
+盈利|profit; gain
+荧屏|fluorescent screen; TV screen
+拥护|to endorse; to support
+拥有|to have; to possess
+庸俗|vulgar; tacky
+永恒|eternal; everlasting
+勇于|to dare to; to be brave enough to
+涌现|to emerge in large numbers; to spring up
+踊跃|to leap; to jump
+用功|diligent; industrious (in one's studies)
+用户|user; consumer
+优胜劣汰|survival of the fittest (idiom)
+优先|to have priority; to take precedence
+优异|exceptional; outstandingly good
+优越|superior; superiority
+忧郁|sullen; depressed
+犹如|similar to; like
+油腻|greasy food; oily food
+油漆|oil paints; lacquer
+有条不紊|regular and thorough; methodically arranged
+幼稚|young; childish
+诱惑|to entice; to lure
+渔民|fisherman; fisher folk
+愚蠢|silly; stupid
+愚昧|ignorant; uneducated
+舆论|public opinion
+与日俱增|to increase steadily; to grow with each passing da
+予以|to give; to impose
+羽绒服|down-filled garment
+预料|to forecast; to anticipate
+预期|to expect; to anticipate
+预赛|preliminary competition; to hold preliminary heats
+预算|budget
+预先|beforehand; in advance
+预言|to predict; prophecy
+预兆|omen; sign (of sth yet to occur)
+欲望|desire; longing
+寓言|fable
+愈|the more...(the more...); to recover
+冤枉|to accuse wrongly; to treat unjustly
+元首|head of state
+元素|element (key component of sth); (chemistry) elemen
+元宵节|Lantern Festival, the final event of the Spring Fe
+园林|gardens; park
+原告|complainant; plaintiff
+原理|principle; theory
+原始|first; original
+原先|originally; original
+圆满|satisfactory; consummate
+源泉|fountainhead; well-spring
+约束|to restrict; to limit to
+岳父|wife's father, father-in-law
+孕育|to be pregnant; to produce offspring
+运算|to perform calculations; (mathematical) operation
+运行|to move along one's course; (fig.) to function
+酝酿|(of alcohol) to ferment; (of a crisis) to be brewi
+熨|reconciled; smooth
+蕴藏|to hold in store; to contain (untapped reserves et
+杂技|acrobatics
+杂交|to hybridize; to crossbreed
+砸|to smash; to pound
+咋|dialectal equivalent of 怎么
+灾难|disaster; catastrophe
+栽培|to grow; to cultivate
+宰|to slaughter; to butcher
+再接再厉|to continue the struggle (idiom); to persist
+在乎|to care about; equivalent of 在于
+在意|to care about; to mind
+攒|to bring together
+暂且|for now; for the time being
+赞叹|to exclaim in admiration
+赞同|to approve of; to endorse
+赞扬|to praise; to approve of
+赞助|to support; to assist
+遭受|to suffer; to sustain (loss, misfortune)
+遭殃|to suffer a calamity
+遭遇|to meet with; to encounter
+糟蹋|to waste; to defile
+造反|to rebel; to revolt
+造型|to model; to shape
+噪音|rumble; noise
+责怪|to blame; to rebuke
+贼|thief; traitor
+增添|to add; to increase
+赠送|to present as a gift
+扎|to prick; to run or stick (a needle etc) into
+扎实|strong; solid
+渣|slag (in mining or smelting); dregs
+眨|to blink; to wink
+诈骗|to defraud; to swindle
+摘要|summary; abstract
+债券|bond; debenture
+沾光|to bask in the light; fig. to benefit from associa
+瞻仰|to revere; to admire
+斩钉截铁|lit. to chop the nail and slice the iron; fig. res
+展示|to reveal; to display
+展望|outlook; prospect
+展现|to unfold before one's eyes; to emerge
+崭新|brand new
+占据|to occupy; to hold
+占领|to capture; to seize
+占有|to have; to own
+战斗|to fight; to engage in combat
+战略|strategy
+战术|tactics
+战役|military campaign
+章程|rules; regulations
+长辈|one's elders; older generation
+帐篷|tent
+障碍|barrier; obstruction
+招收|to hire; to recruit
+招投标|bid inviting and bid offering; bidding
+沼泽|marsh; swamp
+照料|to tend; to take care of sb
+照样|as before; (same) as usual
+照耀|to shine; to illuminate
+照应|to correlate with; to correspond to
+遮挡|to shelter; to shelter from
+折|to snap; to break (a stick, a bone etc)
+折磨|to torment; to torture
+折腾|to toss from side to side (e.g. sleeplessly); to r
+着迷|to be fascinated; to be captivated
+着手|to put one's hand to it; to start out on a task
+着想|to give thought (to others); to consider (other pe
+着重|to put emphasis on; to stress
+著作|to write; literary work
+侦探|detective; to do detective work
+珍贵|precious
+珍稀|rare; precious and uncommon
+珍珠|pearl
+真相|the truth about sth; the actual facts
+真挚|sincere; sincerity
+斟酌|to consider; to deliberate
+阵地|(military) position; front
+阵容|troop arrangement; battle formation
+振奋|to stir oneself up; to raise one's spirits
+振兴|Zhengxing district of Dandong city 丹东市, Liaoning
+镇定|calm; unperturbed
+镇静|calm; cool
+镇压|suppression; repression
+震惊|to shock; to astonish
+争端|dispute; controversy
+争夺|to fight over; to contest
+争气|to work hard for sth; to resolve on improvement
+争先恐后|striving to be first and fearing to be last; outdo
+争议|controversy; dispute
+征服|to conquer; to subdue
+征收|to levy (a tax); to expropriate
+挣扎|to struggle
+蒸发|to evaporate; evaporation
+整顿|to tidy up; to reorganize
+正当|timely; just (when needed)
+正负|positive and negative
+正规|regular; according to standards
+正经|decent; honorable
+正气|healthy atmosphere; moral spirit
+正义|justice; righteousness
+正月|first month of the lunar year
+证实|to confirm (sth to be true); to verify
+证书|credentials; certificate
+郑重|serious; solemn
+政权|regime; political power
+症状|symptom (of an illness)
+支撑|to prop up; to support
+支出|to spend; to pay out
+支流|tributary (river)
+支配|to control; to dominate
+支援|to provide assistance; to support
+支柱|mainstay; pillar
+枝|branch
+知觉|perception; consciousness
+知足常乐|satisfied with what one has (idiom)
+脂肪|fat (in the body, in a plant, or in food)
+直播|(TV, radio) to broadcast live; live broadcast
+值班|to work a shift; on duty
+职能|function; role
+职位|position; post
+职务|post; position
+殖民地|colony
+指标|(production) target; quota
+指定|to appoint; to assign
+指甲|fingernail
+指令|order; command
+指南针|compass
+指示|to point out; to indicate
+指望|to count on; to hope for
+指责|to criticize; to find fault with
+志气|ambition; resolve
+制裁|to punish; punishment
+制订|to work out; to formulate
+制服|to subdue; to check
+制约|to restrict; condition
+制止|to curb; to put a stop to
+治安|law and order; public security
+治理|to govern; to administer
+致辞|to express in words or writing; to make a speech
+致力于|Dedicate
+致使|to cause; to result in
+智力|intelligence; intellect
+智能|intelligent; able
+智商|IQ (intelligence quotient)
+滞留|to remain in; to be stranded
+中断|to cut short; to break off
+中立|neutral; neutrality
+中央|central; middle
+忠诚|devoted; loyal
+忠实|faithful
+终点|the end; end point
+终究|in the end; after all is said and done
+终年|entire year; throughout the year
+终身|lifelong; all one's life
+终止|to stop; to terminate
+衷心|heartfelt; wholehearted
+肿瘤|tumor
+种子|seed
+种族|race; ethnicity
+众所周知|as everyone knows (idiom)
+重叠|to overlap; to superimpose
+重心|center of gravity; central core
+重阳节|Double Ninth or Yang Festival; 9th day of 9th luna
+州|prefecture; (old) province
+舟|boat
+周边|periphery; rim
+周密|careful; thorough
+周年|anniversary; annual
+周期|period; cycle
+周折|twists and turns; vicissitude
+周转|to rotate; to circulate (cash, stock etc)
+昼夜|day and night; period of 24 hours
+皱纹|wrinkle
+株|tree trunk; stump (tree root)
+诸位|(pron) everyone; Ladies and Gentlemen
+逐年|year after year; with each passing year
+主办|to organize; to host (a conference or sports event
+主导|leading; dominant
+主管|in charge; responsible for
+主流|main stream (of a river); fig. the essential point
+主权|sovereignty
+主题|theme; subject
+拄|to lean on; to prop on
+住宅|residence; dwelling
+助理|assistant
+助手|assistant; helper
+注射|injection; to inject
+注视|to look attentively at; to closely watch
+注释|to annotate; to add a comment
+注重|to pay attention to; to emphasize
+驻扎|to station; to garrison (troops)
+铸造|to cast (pour metal into a mold)
+拽|to drag; to haul
+专程|specifically; specially (for that purpose)
+专科|specialized subject; branch (of medicine)
+专利|patent; sth uniquely enjoyed by a certain group of
+专题|specific topic; article, report or program etc on 
+专长|specialty; special knowledge or ability
+砖瓦|tiles and bricks
+转达|to pass on; to convey
+转让|to transfer (ownership, rights etc)
+转移|to shift; to relocate
+转折|shift in the trend of events; turnaround
+庄严|solemn; dignified
+庄重|grave; solemn
+装备|equipment; to equip
+装卸|to load or unload; to transfer
+壮观|spectacular; magnificent sight
+壮丽|magnificence; magnificent
+壮烈|brave; heroic
+追悼|to mourn; to pay last respects
+追究|to investigate; to look into
+准则|norm; standard
+卓越|outstanding; surpassing
+姿态|attitude; posture
+资本|capital (economics)
+资产|property; assets
+资深|veteran (journalist etc); senior
+资助|to subsidize; to provide financial aid
+滋味|taste; flavor
+滋长|to grow (usually of abstract things); to yield
+字母|letter (of the alphabet)
+自卑|to have low self-esteem; to abase oneself
+自发|spontaneous
+自力更生|regeneration through one's own effort (idiom); sel
+自满|complacent; self-satisfied
+自主|independent; to act for oneself
+子弹|bullet
+宗旨|objective; aim
+棕色|brown
+踪迹|tracks; trail
+总而言之|in short; in a word
+总和|sum
+纵横|lit. warp and weft in weaving; vertically and hori
+走廊|corridor; aisle
+走漏|to leak (information, secrets etc); to smuggle and
+走私|to smuggle; to have an illicit affair
+揍|to hit; to beat (sb)
+租赁|to rent; to lease
+足以|sufficient to...; so much so that
+阻碍|to obstruct; to hinder
+阻拦|to stop; to obstruct
+阻挠|to thwart; to obstruct (sth)
+祖父|father's father; paternal grandfather
+钻石|diamond
+钻研|to study meticulously; to delve into
+嘴唇|lip
+尊严|dignity; sanctity
+遵循|to follow; to abide by
+琢磨|to carve and polish (jade); to polish and refine a
+左右|left and right; nearby
+作弊|to practice fraud; to cheat
+作废|to become invalid; to cancel
+作风|style; style of work
+作息|to work and rest
+座右铭|motto; maxim
+做东|to act as host`;
+const KODICT={},ENDICT={};
+KO_RAW.split('\n').forEach(l=>{const k=l.indexOf('|');if(k>0)KODICT[l.slice(0,k)]=l.slice(k+1)});
+EN_RAW.split('\n').forEach(l=>{const k=l.indexOf('|');if(k>0)ENDICT[l.slice(0,k)]=l.slice(k+1)});
+const POS_FIX={"几": "대명사", "一起": "부사", "喝": "동사", "忙": "형용사", "本": "양사", "对不起": "기타", "没关系": "기타", "喂": "기타", "再见": "기타", "下": "동사", "在": "동사", "给": "동사", "打篮球": "동사", "可能": "부사", "离": "개사", "包": "명사", "比赛": "명사", "过去": "명사", "花": "명사", "画": "동사", "黄": "형용사", "经过": "동사", "刻": "양사", "南": "명사", "难": "형용사", "努力": "동사", "双": "양사", "一样": "형용사", "翻译": "동사", "烦恼": "명사", "放暑假": "동사", "富": "형용사", "广播": "명사", "过": "동사", "活动": "명사", "假": "형용사", "教育": "명사", "经历": "명사", "肯定": "형용사", "困难": "명사", "礼貌": "명사", "乱": "형용사", "耐心": "명사", "生活": "명사", "省": "동사", "受不了": "동사", "帅": "형용사", "通过": "동사", "通知": "동사", "相反": "형용사", "香": "형용사", "约会": "명사", "著名": "형용사", "圆": "형용사", "正好": "부사", "主动": "형용사", "准时": "형용사", "仔细": "형용사", "组织": "동사", "做生意": "동사", "分": "동사", "打扮": "동사", "高级": "형용사", "海洋": "명사"};Object.assign(POS_FIX,{"比如": "접속사", "必然": "형용사", "编辑": "동사", "不得了": "형용사", "彻底": "형용사", "出口": "명사", "除": "동사", "反复": "동사", "反应": "명사", "革命": "명사", "贡献": "동사", "光明": "형용사", "过敏": "명사", "哈": "기타", "合影": "동사", "记录": "동사", "记忆": "동사", "坚决": "형용사", "建议": "동사", "尽力": "동사", "聚会": "명사", "卷": "동사", "决赛": "명사", "看来": "부사", "空闲": "형용사", "老实": "형용사", "矛盾": "명사", "贸易": "명사", "密切": "형용사", "民主": "명사", "命令": "동사", "平衡": "명사", "迫切": "형용사", "全面": "형용사", "使劲儿": "동사", "是否": "부사", "说不定": "부사", "所谓": "형용사", "锁": "명사", "吻": "명사", "无奈": "형용사", "无数": "형용사", "系": "명사", "系领带": "동사", "瞎": "동사", "相对": "형용사", "象征": "동사", "斜": "형용사", "迅速": "형용사", "移民": "동사", "银": "명사", "优惠": "명사", "油炸": "동사", "娱乐": "명사", "则": "접속사", "照常": "부사", "阵": "양사", "直": "형용사", "专心": "형용사", "装饰": "동사", "自由": "명사", "高速": "형용사"});Object.entries(POS_FIX).forEach(([w,p])=>{if(HSKINFO[w])HSKINFO[w].pos=p});
+const meaningOf=w=>KODICT[w]||(BUILTIN[w]&&BUILTIN[w].ko)||'';
+let editing=null;
+window.editWord=cn=>{const w=words.find(x=>x.cn===cn);if(!w)return;editing=cn;$('edCn').value=w.cn;$('edPy').value=w.py||'';$('edKo').value=w.ko||'';$('edPos').value=w.pos||'기타';$('edHsk').value=w.hsk||'미분류';$('edHint').textContent='';$('editBox').classList.remove('hidden');$('editBox').scrollIntoView({behavior:'smooth',block:'center'})};
+$('edCancel').onclick=()=>{editing=null;$('editBox').classList.add('hidden')};
+$('edDict').onclick=async()=>{const cn=$('edCn').value.trim();if(!cn)return;const d=await lookupOnline(cn);if(d.py)$('edPy').value=d.py;if(d.ko)$('edKo').value=d.ko;$('edPos').value=d.pos;$('edHsk').value=d.hsk;$('edHint').textContent=d.ko?'내장 사전의 뜻을 불러왔어요.':'한국어 뜻이 사전에 없어요.'+(d.en&&d.en[0]?' 영어 사전(참고): '+d.en[0]:'')};
+$('edSave').onclick=()=>{const cn=$('edCn').value.trim(),py=$('edPy').value.trim(),ko=$('edKo').value.trim();if(!cn){alert('한자를 입력해 주세요.');return}
+ const w=words.find(x=>x.cn===editing);if(!w)return;if(cn!==editing&&words.some(x=>x.cn===cn)){alert('이미 등록된 단어예요.');return}
+ const old=w.cn;Object.assign(w,{cn,py,ko,pos:$('edPos').value,hsk:$('edHsk').value});if(cn!==old)delete w.ex;editing=null;$('editBox').classList.add('hidden');save()};
+$('fSearch').oninput=()=>{listPage=1;renderList()};
+$('pgPrev').onclick=()=>{listPage--;renderList();$('list').scrollIntoView({behavior:'smooth'})};
+$('pgNext').onclick=()=>{listPage++;renderList();$('list').scrollIntoView({behavior:'smooth'})};
+$('fixDict').onclick=()=>{if(!confirm('내장 사전에 있는 단어의 뜻·품사·급수를 사전 기준으로 바꿉니다. 직접 고친 뜻도 바뀔 수 있어요. 계속할까요?'))return;let n=0;
+ words.forEach(w=>{const k=meaningOf(w.cn);if(k){const h=HSKINFO[w.cn],b=BUILTIN[w.cn];w.ko=k;if(h){w.pos=h.pos;w.hsk=h.hsk}else if(b)w.pos=b.pos;n++}});save();alert(n+'개 단어를 교정했어요.')};
+reshuffle();
+/* ===== 틀린 뜻 신고 ===== */
+const REPORT_EMAIL='ngc2000ouj@gmail.com';
+const REPORT_ENDPOINT='https://formsubmit.co/ajax/'+REPORT_EMAIL; /* FormSubmit 활성화 후 받는 '숨김 주소'로 바꾸면 메일 주소가 노출되지 않아요 */
+let curCard=null,rpCtx=null,rpLast=0;
+function openReport(w,where){if(!w||!w.cn)return;rpCtx={cn:w.cn,py:w.py||'',ko:w.ko||'',pos:w.pos||'',hsk:w.hsk||'',where:where||''};
+ $('rpWord').textContent=w.cn;$('rpInfo').textContent=[w.py,w.pos,w.hsk].filter(Boolean).join(' · ');$('rpCur').value=w.ko||'(뜻 없음)';$('rpNew').value='';$('rpPos').value='';$('rpNote').value='';$('rpStatus').textContent='';$('rpSend').disabled=false;$('reportModal').classList.remove('hidden')}
+$('rpCancel').onclick=()=>$('reportModal').classList.add('hidden');
+$('reportModal').addEventListener('click',e=>{if(e.target===$('reportModal'))$('reportModal').classList.add('hidden')});
+$('rpSend').onclick=async()=>{const c=rpCtx;if(!c)return;if(Date.now()-rpLast<8000){$('rpStatus').textContent='잠시 후 다시 보내 주세요.';return}
+ const p={_subject:'[중국어 단어장] 뜻 신고: '+c.cn,_template:'table',_captcha:'false',_honey:'',word:c.cn,pinyin:c.py,current_meaning:c.ko,current_pos:c.pos,hsk:c.hsk,suggested_meaning:$('rpNew').value.trim(),suggested_pos:$('rpPos').value,note:$('rpNote').value.trim(),where:c.where,sent_at:new Date().toLocaleString('ko-KR')};
+ $('rpSend').disabled=true;$('rpStatus').textContent='보내는 중…';
+ try{const r=await fetch(REPORT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p)});
+  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw Error(j.message||('HTTP '+r.status));
+  rpLast=Date.now();$('rpStatus').textContent='신고가 접수됐어요. 고마워요! 🙏';setTimeout(()=>$('reportModal').classList.add('hidden'),1400)}
+ catch(e){$('rpStatus').textContent='자동 전송에 실패했어요. 메일 앱으로 보낼게요…';$('rpSend').disabled=false;
+  const body=[['단어',p.word],['병음',p.pinyin],['현재 뜻',p.current_meaning],['현재 품사',p.current_pos],['급수',p.hsk],['올바른 뜻',p.suggested_meaning],['올바른 품사',p.suggested_pos],['메모',p.note],['위치',p.where]].map(a=>a[0]+': '+a[1]).join('\n');
+  location.href='mailto:'+REPORT_EMAIL+'?subject='+encodeURIComponent(p._subject)+'&body='+encodeURIComponent(body)}};
+$('dailyReport').onclick=()=>{if(dailyInfo)openReport(dailyInfo,'오늘의 단어')};
+$('flashReport').onclick=()=>{if(curCard)openReport(curCard,'플래시카드')};
+$('addReport').onclick=()=>{const d=lastData&&lastData.d,t=lastData&&lastData.term;if(d&&t)openReport({cn:t,py:d.py,ko:d.ko,pos:d.pos,hsk:d.hsk},'단어 등록')};
+$('edReport').onclick=()=>{const cn=$('edCn').value.trim();if(cn)openReport({cn,py:$('edPy').value.trim(),ko:meaningOf(cn)||$('edKo').value.trim(),pos:$('edPos').value,hsk:$('edHsk').value},'단어 수정')};
 $('answerPyBtn').onclick=()=>{const el=$('answerResult');el.classList.toggle('hidepy');$('answerPyBtn').textContent=el.classList.contains('hidepy')?'병음 보기':'병음 숨기기'};
 attachTok($('answerResult'));
 $('quizMode').value=localStorage.getItem('cnQuizMode')||'cn2ko';$('quizMode').onchange=()=>{localStorage.setItem('cnQuizMode',$('quizMode').value);qIndex=0;showQuiz()};
